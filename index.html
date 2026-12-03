@@ -1,0 +1,2587 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2854">
+  <title>utpras | Program dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #102956;
+      --navy-deep: #0a1d3f;
+      --blue: #1769d2;
+      --blue-bright: #3184ed;
+      --sky: #eaf3ff;
+      --ink: #182b49;
+      --muted: #66758d;
+      --line: #e7edf5;
+      --surface: #fff;
+      --page: #f3f6fb;
+      --green: #148765;
+      --shadow: 0 10px 28px rgba(20, 45, 83, .07);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--ink); }
+    button, select, input { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, select:focus-visible {
+      outline: 3px solid #78b4ff;
+      outline-offset: 3px;
+    }
+
+    .app { min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      display: flex;
+      width: 246px;
+      flex-direction: column;
+      padding: 27px 17px 20px;
+      overflow-y: auto;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 2% 93%, rgba(32, 132, 212, .55), transparent 44%),
+        linear-gradient(155deg, #102d5c, #0b2148 68%, #091a38);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; padding: 0 12px 37px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 14px;
+      background: rgba(255,255,255,.12);
+      font-size: 15px;
+      font-weight: 850;
+      letter-spacing: -.8px;
+    }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+    .brand-caption { margin-top: 3px; color: #b8c9e5; font-size: 10px; letter-spacing: 1.15px; text-transform: uppercase; }
+    .nav-label { padding: 0 13px 10px; color: #9eb4d5; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; }
+    .nav-list { display: grid; gap: 7px; }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 48px;
+      padding: 0 13px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #d3def0;
+      font-size: 13px;
+      font-weight: 620;
+      transition: background .18s ease, color .18s ease;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.09); color: #fff; }
+    .nav-link.active { border-color: rgba(126,180,255,.18); background: rgba(73,139,226,.22); color: #fff; }
+    .nav-icon { display: grid; width: 22px; place-items: center; color: #a9c8f3; font-size: 17px; }
+    .sidebar-bottom { margin-top: auto; padding: 25px 10px 0; }
+    .help-card { padding: 16px; border: 1px solid rgba(255,255,255,.13); border-radius: 14px; background: rgba(255,255,255,.07); }
+    .help-card strong { display: block; font-size: 12px; }
+    .help-card p { margin: 7px 0 12px; color: #b8c9e5; font-size: 11px; line-height: 1.55; }
+    .help-card a { color: #c9e0ff; font-size: 11px; font-weight: 700; }
+    .sidebar-foot { padding: 19px 6px 0; color: #8fa6c9; font-size: 10px; }
+
+    .main { min-height: 100vh; margin-left: 246px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      min-height: 74px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 38px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(14px);
+    }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--navy); font-weight: 750; }
+    .top-actions { display: flex; align-items: center; gap: 16px; }
+    .today { color: var(--muted); font-size: 12px; }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 16px;
+      border-left: 1px solid var(--line);
+    }
+    .avatar {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 50%;
+      background: #e7f0ff;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .profile-name { color: var(--navy); font-size: 12px; font-weight: 700; }
+    .profile-role { margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+    .content { width: min(1480px, 100%); margin: 0 auto; padding: 32px 38px 42px; }
+    .welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    .dashboard-view[hidden] { display: none !important; }
+    .view-content { display: grid; gap: 18px; }
+    .detail-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .detail-stat { padding: 18px 20px; }
+    .detail-stat span { display: block; color: var(--muted); font-size: 11px; }
+    .detail-stat strong { display: block; margin-top: 8px; color: var(--navy); font-size: 26px; }
+    .detail-note { margin: 0; color: #6b7a91; font-size: 12px; line-height: 1.7; }
+    .registry-table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
+    .registry-table th, .registry-table td { padding: 12px 10px; border-bottom: 1px solid #eff2f6; font-size: 11px; }
+    .registry-table th { color: #8390a3; font-weight: 650; }
+    .registry-table td { color: #41536e; }
+    .status-pill { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eaf7f1; color: #148765; font-size: 9px; font-weight: 750; }
+    .registered-program-layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(220px, .9fr); grid-template-areas: "report metrics" "authority authority"; gap: 18px; }
+    .registered-report { grid-area: report; min-height: 322px; }
+    .registered-report .chart-wrap { margin-top: 14px; }
+    .registered-metrics { grid-area: metrics; display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .registered-kpi { display: flex; min-height: 150px; flex-direction: column; justify-content: space-between; padding: 20px; background: linear-gradient(145deg, #fff, #f3f7fd); }
+    .registered-kpi-label { max-width: 180px; color: var(--navy); font-size: 12px; font-weight: 740; line-height: 1.5; text-transform: uppercase; }
+    .registered-kpi-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+    .registered-kpi-number { color: var(--navy); font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+    .registered-kpi-caption { margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .registered-kpi-icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #e8f1ff; color: var(--blue); font-size: 18px; }
+    .authority-panel { grid-area: authority; }
+    .authority-panel .panel-heading, .program-areas-panel .panel-heading { flex-wrap: wrap; }
+    .area-add-button { min-height: 34px; padding: 7px 11px; border: 1px solid #d6e4f6; border-radius: 9px; background: #f5f9ff; color: var(--blue); font-size: 10px; font-weight: 750; cursor: pointer; }
+    .area-add-button:hover { background: #eaf3ff; }
+    .area-add-button:disabled { cursor: not-allowed; opacity: .55; }
+    .authority-title { max-width: 860px; color: var(--navy); font-size: 17px; font-weight: 790; line-height: 1.4; text-transform: uppercase; }
+    .table-scroll { max-width: 100%; overflow-x: auto; }
+    .authority-table { min-width: 560px; }
+    .authority-table td:first-child { color: var(--navy); font-weight: 700; }
+    .diploma-report { min-height: 300px; }
+    .diploma-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(150px, .72fr) minmax(150px, .72fr) repeat(2, minmax(0, 1.15fr));
+      grid-template-areas: "semester counts enrolled graduate" "semester counts assessed certified";
+      gap: 14px;
+    }
+    .diploma-semester { grid-area: semester; }
+    .diploma-counts { grid-area: counts; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .diploma-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 15px; }
+    .diploma-count-label { color: var(--navy); font-size: 10px; font-weight: 750; text-transform: uppercase; }
+    .diploma-count-value { margin-top: 5px; color: var(--blue); font-size: 22px; font-weight: 800; }
+    .diploma-count-icon { color: #8ca3c4; font-size: 17px; }
+    .semester-list { display: grid; gap: 22px; margin-top: 22px; }
+    .semester-row { display: grid; gap: 8px; }
+    .semester-row-heading { display: flex; justify-content: space-between; gap: 8px; color: #5b6d86; font-size: 10px; }
+    .semester-row-heading strong { color: var(--navy); }
+    .diploma-outcome { min-height: 178px; }
+    .diploma-enrolled { grid-area: enrolled; }
+    .diploma-graduate { grid-area: graduate; }
+    .diploma-assessed { grid-area: assessed; }
+    .diploma-certified { grid-area: certified; }
+    .diploma-outcome-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .diploma-outcome-title { color: var(--navy); font-size: 11px; font-weight: 780; text-transform: uppercase; }
+    .diploma-outcome-period { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .diploma-outcome-total { color: var(--navy); font-size: 25px; font-weight: 800; }
+    .mini-bars { display: flex; min-height: 83px; align-items: stretch; gap: 8px; margin-top: 12px; }
+    .mini-bar-item { display: flex; min-width: 0; flex: 1; flex-direction: column; justify-content: flex-end; gap: 4px; }
+    .mini-bar-track { display: flex; height: 49px; align-items: flex-end; border-bottom: 1px solid #e8edf4; }
+    .mini-bar { display: block; width: 100%; min-height: 1px; border-radius: 4px 4px 0 0; transform-origin: center bottom; }
+    .diploma-enrolled .mini-bar { background: linear-gradient(180deg, #67a8ed, #2476d6); }
+    .diploma-assessed .mini-bar { background: linear-gradient(180deg, #f28a92, #d74753); }
+    .diploma-graduate .mini-bar { background: linear-gradient(180deg, #ffc16b, #e78b19); }
+    .diploma-certified .mini-bar { background: linear-gradient(180deg, #61c5a0, #16865f); }
+    .mini-bar-label { display: grid; justify-items: center; gap: 2px; line-height: 1; }
+    .mini-bar-percent { color: #41536e; font-size: 8px; font-weight: 750; white-space: nowrap; }
+    .mini-bar-quarter { color: #8a97aa; font-size: 7px; }
+    .dashboard-view.is-entering .mini-bars .mini-bar { animation: bar-grow .65s .15s cubic-bezier(.2,.7,.25,1) both; }
+    .dashboard-view.is-entering .mini-bar-item:nth-child(2) .mini-bar { animation-delay: .22s; }
+    .dashboard-view.is-entering .mini-bar-item:nth-child(3) .mini-bar { animation-delay: .29s; }
+    .dashboard-view.is-entering .mini-bar-item:nth-child(4) .mini-bar { animation-delay: .36s; }
+    @keyframes bar-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes welcome-enter {
+      from { opacity: 0; transform: translateY(9px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes feature-enter {
+      from { opacity: 0; transform: translateY(14px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes chart-bar-enter {
+      from { opacity: .45; transform: scaleY(.04); }
+      to { opacity: 1; transform: scaleY(1); }
+    }
+    @keyframes donut-enter {
+      from { opacity: 0; transform: rotate(-24deg) scale(.82); }
+      to { opacity: 1; transform: rotate(0) scale(1); }
+    }
+    @keyframes bar-enter {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @keyframes activity-enter {
+      from { opacity: 0; transform: translateX(8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .dashboard-view.is-entering .welcome { animation: welcome-enter .36s ease-out both; }
+    .dashboard-view.is-entering .card { animation: feature-enter .48s cubic-bezier(.2,.7,.25,1) both; }
+    .dashboard-view.is-entering .stats .card:nth-child(2),
+    .dashboard-view.is-entering .detail-stats .card:nth-child(2),
+    .dashboard-view.is-entering .dashboard-grid .card:nth-child(2),
+    .dashboard-view.is-entering .bottom-grid .card:nth-child(2) { animation-delay: .08s; }
+    .dashboard-view.is-entering .stats .card:nth-child(3),
+    .dashboard-view.is-entering .detail-stats .card:nth-child(3) { animation-delay: .16s; }
+    .dashboard-view.is-entering .chart-svg .chart-bar { transform-box: fill-box; transform-origin: center bottom; animation: chart-bar-enter .55s .2s cubic-bezier(.2,.7,.25,1) both; }
+    .dashboard-view.is-entering .chart-svg .chart-bar-secondary { animation-delay: .28s; }
+    .dashboard-view.is-entering .donut { animation: donut-enter .7s .15s cubic-bezier(.2,.7,.25,1) both; }
+    .dashboard-view.is-entering .bar-fill { transform-origin: left center; animation: bar-enter .7s .2s cubic-bezier(.2,.7,.25,1) both; }
+    .dashboard-view.is-entering .activity { animation: activity-enter .4s ease-out both; }
+    .dashboard-view.is-entering .activity:nth-child(2) { animation-delay: .1s; }
+    .dashboard-view.is-entering .activity:nth-child(3) { animation-delay: .2s; }
+    .eyebrow { margin-bottom: 7px; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--navy); font-size: clamp(24px, 3vw, 31px); font-weight: 790; letter-spacing: -.8px; }
+    .welcome p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+    .select-wrap { position: relative; }
+    .select-wrap::after { position: absolute; top: 50%; right: 13px; color: #657693; content: "⌄"; pointer-events: none; transform: translateY(-57%); }
+    select {
+      min-height: 39px;
+      appearance: none;
+      padding: 0 34px 0 13px;
+      border: 1px solid #dfe7f1;
+      border-radius: 9px;
+      background: #fff;
+      color: #314563;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 19px; }
+    .card { position: relative; border: 1px solid #e8edf4; border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(20, 45, 83, .11); }
+    .dashboard-action, .dashboard-reset {
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border: 1px solid #dfe7f1;
+      border-radius: 9px;
+      background: #fff;
+      color: #355274;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .dashboard-action:hover, .dashboard-reset:hover { border-color: #9dbbe1; background: #f4f8ff; }
+    .dashboard-edit { border-color: #1769d2; background: #1769d2; color: #fff; }
+    .dashboard-edit:hover { border-color: #1258b4; background: #1258b4; color: #fff; }
+    .dashboard-add { color: #148765; }
+    .dashboard-delete { color: #a63c47; }
+    .dashboard-action:disabled { cursor: wait; opacity: .55; }
+    .dashboard-reset { flex: 0 0 auto; color: var(--blue); }
+    .dashboard-page-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 100%; }
+    .dashboard-page-tools [hidden] { display: none; }
+    .live-data-connect, .live-data-template {
+      display: inline-flex;
+      min-height: 39px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      border: 1px solid #dfe7f1;
+      border-radius: 9px;
+      background: #fff;
+      color: #155eb7;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .live-data-connect { border-color: #1769d2; background: #1769d2; color: #fff; }
+    .live-data-connect:hover { border-color: #1258b4; background: #1258b4; }
+    .live-data-template:hover { border-color: #9dbbe1; background: #f4f8ff; }
+    .live-data-status { flex: 1 0 100%; color: var(--muted); font-size: 10px; text-align: right; }
+    .live-data-status[data-state="loaded"] { color: #155eb7; }
+    .live-data-status[data-state="watching"] { color: #148765; font-weight: 700; }
+    .live-data-status[data-state="error"] { color: #a63c47; }
+    select:disabled { background-color: #f3f6fa; color: #7d8ba0; cursor: not-allowed; }
+    .dashboard-view [contenteditable="true"] { border-radius: 3px; outline: 1px dashed #8cb8ee; outline-offset: 2px; cursor: text; }
+    .dashboard-view [contenteditable="true"]:focus { outline: 2px solid #78b4ff; }
+    .custom-panel-list { display: grid; gap: 14px; margin-top: 18px; }
+    .custom-panel-list:empty { display: none; }
+    .custom-panel { min-height: 105px; }
+    .custom-panel-body { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    dialog.panel-delete-dialog { width: min(460px, calc(100% - 32px)); max-height: calc(100vh - 32px); overflow: auto; margin: auto; padding: 22px; border: 1px solid #e3eaf3; border-radius: 16px; background: #fff; box-shadow: 0 20px 60px rgba(8, 24, 48, .22); }
+    dialog.panel-delete-dialog::backdrop { background: rgba(8, 24, 48, .48); }
+    .panel-delete-dialog h2 { margin: 0; color: var(--navy); font-size: 18px; }
+    .panel-delete-dialog > p { margin: 7px 0 15px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .panel-delete-options { display: grid; max-height: min(48vh, 360px); gap: 8px; overflow-y: auto; }
+    .panel-delete-option { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 10px; color: #344967; cursor: pointer; font-size: 12px; line-height: 1.45; }
+    .panel-delete-option:has(input:checked) { border-color: #9dbbe1; background: #f4f8ff; }
+    .panel-delete-option input { margin: 2px 0 0; accent-color: var(--blue); }
+    .panel-delete-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .panel-delete-submit { border-color: #d45860; background: #d45860; color: #fff; }
+    .panel-delete-submit:hover:not(:disabled) { border-color: #b93e48; background: #b93e48; color: #fff; }
+    .panel-delete-submit:disabled { cursor: not-allowed; opacity: .5; }
+    .dashboard-notice {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 20px;
+      max-width: min(420px, calc(100vw - 32px));
+      padding: 12px 16px;
+      border: 1px solid #dce7f5;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(20,45,83,.16);
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .stat-card { position: relative; min-height: 136px; padding: 20px 21px; overflow: hidden; }
+    .stat-card::after { position: absolute; top: -34px; right: -25px; width: 112px; height: 112px; border-radius: 50%; background: #f1f6ff; content: ""; pointer-events: none; }
+    .stat-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stat-label { color: #677792; font-size: 11px; font-weight: 650; }
+    .stat-icon { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 10px; background: #edf4ff; color: var(--blue); font-size: 15px; }
+    .stat-number { position: relative; z-index: 1; margin-top: 12px; color: var(--navy); font-size: 29px; font-weight: 790; letter-spacing: -.8px; }
+    .stat-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 7px; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    .trend { color: var(--green); font-weight: 750; }
+
+    .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, .92fr); gap: 18px; }
+    .panel { padding: 21px 22px; }
+    .panel-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .panel-title { margin: 0; color: var(--navy); font-size: 15px; font-weight: 760; letter-spacing: -.15px; line-height: 1.4; }
+    .panel-subtitle { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .legend { display: flex; align-items: center; gap: 14px; color: #70809a; font-size: 10px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+    .dot.secondary { background: #73b5ec; }
+    .chart-legend { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+    .quarter-legend { flex-direction: row; gap: 9px; }
+    .quarter-legend .dot { border-radius: 3px; }
+    .series-color-note { margin: 0; color: var(--muted); font-size: 9px; text-align: right; white-space: nowrap; }
+    .chart-wrap { margin-top: 21px; }
+    .chart-svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .chart-svg text { fill: #8794a9; font-family: inherit; font-size: 9px; }
+    .chart-svg .gridline { stroke: #edf1f6; stroke-width: 1; }
+    .chart-svg .chart-bar-primary { fill: #2778df; }
+    .chart-svg .chart-bar-secondary { fill: #76b7e9; }
+
+    .sector-body { display: grid; justify-items: center; padding: 19px 0 2px; }
+    .donut {
+      position: relative;
+      display: grid;
+      width: 164px;
+      height: 164px;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(#1769d2 0 34%, #49a1e2 34% 59%, #86c3e9 59% 77%, #f2b84b 77% 89%, #dce7f4 89% 100%);
+    }
+    .donut::before { position: absolute; width: 112px; height: 112px; border-radius: 50%; background: #fff; content: ""; }
+    .donut-center { position: relative; z-index: 1; text-align: center; }
+    .donut-center strong { display: block; color: var(--navy); font-size: 25px; letter-spacing: -.6px; }
+    .donut-center span { color: var(--muted); font-size: 9px; }
+    .sector-legend { display: grid; width: 100%; gap: 10px; margin-top: 17px; }
+    .sector-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #60708a; font-size: 10px; }
+    .sector-name { display: flex; align-items: center; gap: 8px; }
+    .sector-row strong { color: #30425f; font-size: 10px; }
+    .sector-key { width: 8px; height: 8px; border-radius: 3px; background: #1769d2; }
+
+    .bottom-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, .92fr); gap: 18px; margin-top: 18px; }
+    .program-list { display: grid; gap: 17px; margin-top: 20px; }
+    .program-row { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(90px, 1.8fr) 48px; align-items: center; gap: 13px; }
+    .program-label { overflow: hidden; color: #556680; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf2f8; }
+    .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #1769d2, #64a7ef); }
+    .program-value-wrap { display: grid; justify-items: end; gap: 2px; }
+    .program-value { color: var(--navy); font-size: 10px; font-weight: 750; text-align: right; }
+    .program-percent { color: var(--muted); font-size: 8px; line-height: 1; text-align: right; }
+    .registered-overview { display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: 18px; padding: 18px; border: 1px solid #e8edf4; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .registered-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
+    .registered-summary .stat-card:first-child { grid-column: 1 / -1; }
+    .registered-monitoring { min-width: 0; }
+    .registered-monitoring.panel { border: 0; box-shadow: none; }
+    .registered-lower-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(270px, .9fr); gap: 18px; margin-top: 18px; }
+    .activity-list { display: grid; gap: 0; margin-top: 10px; }
+    .activity { display: flex; align-items: flex-start; gap: 11px; padding: 13px 0; border-bottom: 1px solid #eff2f6; }
+    .activity:last-child { padding-bottom: 0; border-bottom: 0; }
+    .activity-mark { width: 8px; height: 8px; flex: 0 0 auto; margin-top: 4px; border-radius: 50%; background: #3687e5; box-shadow: 0 0 0 4px #edf5ff; }
+    .activity-text { color: #41536e; font-size: 10px; line-height: 1.5; }
+    .activity-time { display: block; margin-top: 3px; color: #98a4b5; font-size: 9px; }
+    .report-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 19px; padding-top: 13px; border-top: 1px solid #eff2f6; color: #66758d; font-size: 10px; line-height: 1.5; }
+
+    .mobile-brand, .mobile-nav { display: none; }
+    .table-scroll { overscroll-behavior-x: contain; scrollbar-color: #cbd7e7 #f2f5f9; scrollbar-width: thin; }
+    @media (min-width: 761px) and (max-width: 900px) {
+      .registered-overview { grid-template-columns: 1fr; }
+      .registered-program-layout { grid-template-columns: 1fr; grid-template-areas: "report" "metrics" "authority"; }
+      .registered-program-layout > * { min-width: 0; }
+      .registered-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+      .diploma-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "semester counts" "enrolled graduate" "assessed certified"; }
+      .diploma-counts { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1450px) {
+      .content { padding-right: 48px; padding-left: 48px; }
+      .dashboard-grid, .bottom-grid { gap: 22px; }
+      .panel { padding: 25px 27px; }
+    }
+    @media (max-width: 1050px) {
+      .sidebar { width: 214px; }
+      .main { margin-left: 214px; }
+      .topbar { padding-right: 25px; padding-left: 25px; }
+      .content { padding: 27px 25px 35px; }
+      .dashboard-grid, .bottom-grid { grid-template-columns: minmax(0, 1.35fr) minmax(240px, .9fr); gap: 14px; }
+      .panel { padding: 18px; }
+      .legend { gap: 8px; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding-bottom: 70px; }
+      .topbar { min-height: 61px; padding: 0 18px; }
+      .mobile-brand { display: flex; align-items: center; gap: 9px; color: var(--navy); font-size: 16px; font-weight: 820; }
+      .mobile-brand .brand-mark { width: 32px; height: 32px; border-color: #d5e4f8; border-radius: 10px; background: #edf4ff; color: var(--blue); font-size: 12px; }
+      .crumb, .profile-role, .profile-name, .today { display: none; }
+      .top-actions { gap: 0; }
+      .profile { padding-left: 0; border: 0; }
+      .avatar { width: 33px; height: 33px; }
+      .content { padding: 25px 18px 30px; }
+      .welcome { align-items: flex-start; flex-direction: column; margin-bottom: 18px; }
+      .welcome p { font-size: 12px; }
+      .dashboard-page-tools { width: 100%; justify-content: flex-start; }
+      .live-data-status { text-align: left; }
+      .live-data-connect, .live-data-template, .dashboard-action, .dashboard-reset { min-height: 36px; }
+      .stats { gap: 10px; }
+      .stat-card { min-height: 120px; padding: 14px; }
+      .stat-label { max-width: 95px; font-size: 10px; line-height: 1.4; }
+      .stat-icon { width: 28px; height: 28px; font-size: 13px; }
+      .stat-number { margin-top: 10px; font-size: 24px; }
+      .stat-foot { align-items: flex-start; flex-direction: column; gap: 3px; font-size: 9px; }
+      .dashboard-grid, .bottom-grid { grid-template-columns: 1fr; gap: 13px; }
+      .bottom-grid { margin-top: 13px; }
+      .registered-program-layout { grid-template-columns: 1fr; grid-template-areas: "report" "metrics" "authority"; gap: 13px; }
+      .registered-program-layout > * { min-width: 0; }
+      .registered-overview { grid-template-columns: 1fr; gap: 13px; padding: 13px; }
+      .registered-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .registered-lower-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 13px; }
+      .registered-report { min-height: 0; }
+      .registered-report .panel-heading { flex-wrap: wrap; }
+      .registered-report .panel-heading > div { min-width: 0; }
+      .registered-report .legend { flex-direction: row; flex-wrap: wrap; }
+      .registered-report .chart-legend { align-items: flex-start; }
+      .registered-report .series-color-note { text-align: left; }
+      .registered-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 12px; }
+      .registered-kpi { min-height: 132px; padding: 15px; }
+      .registered-kpi-label { font-size: 10px; }
+      .registered-kpi-number { font-size: 30px; }
+      .authority-title { font-size: 14px; }
+      .diploma-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "semester counts" "enrolled graduate" "assessed certified"; }
+      .diploma-semester { min-height: 250px; }
+      .diploma-counts { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      .diploma-outcome { min-height: 160px; }
+      .panel { padding: 18px; }
+      .mobile-nav {
+        position: fixed;
+        z-index: 6;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding: 7px 5px max(7px, env(safe-area-inset-bottom));
+        border-top: 1px solid #e5ebf3;
+        background: rgba(255,255,255,.97);
+        box-shadow: 0 -7px 22px rgba(20,45,83,.06);
+        backdrop-filter: blur(12px);
+      }
+      .mobile-nav a { display: grid; min-height: 44px; justify-items: center; align-content: center; gap: 4px; padding: 4px 1px; color: #66758d; font-size: 9px; font-weight: 650; text-align: center; }
+      .mobile-nav a span { font-size: 17px; line-height: 1; }
+      .mobile-nav a.active { color: var(--blue); }
+      .dashboard-notice { right: 12px; bottom: 78px; }
+    }
+    @media (max-width: 440px) {
+      .topbar { padding: 0 14px; }
+      .content { padding-right: 13px; padding-left: 13px; }
+      .report-footer { flex-wrap: wrap; font-size: 9px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat-card:first-child { grid-column: 1 / -1; min-height: 112px; }
+      .stat-card:first-child .stat-foot { flex-direction: row; }
+      .panel { padding: 16px; }
+      .panel-title { font-size: 13px; }
+      .legend { flex-direction: column; align-items: flex-start; gap: 5px; }
+      .registered-report .quarter-legend { flex-direction: row; align-items: center; }
+      .program-row { grid-template-columns: minmax(86px, 1fr) minmax(55px, 1.3fr) 48px; gap: 8px; }
+      .registered-metrics { grid-template-columns: 1fr; }
+      .registered-kpi { min-height: 110px; }
+      .diploma-detail-grid { grid-template-columns: 1fr; grid-template-areas: "semester" "counts" "enrolled" "graduate" "assessed" "certified"; }
+      .diploma-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+    }
+    @media (max-width: 350px) {
+      .topbar { padding-right: 12px; padding-left: 12px; }
+      .profile { display: none; }
+      .mobile-brand { gap: 7px; font-size: 15px; }
+      .top-actions select { min-height: 37px; padding-left: 9px; font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#registered-programs" aria-label="utpras dashboard">
+        <span class="brand-mark" aria-hidden="true">UT</span>
+        <span><span class="brand-name">utpras</span><span class="brand-caption">Program monitoring</span></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#registered-programs" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Registered Programs</a>
+        <a class="nav-link" href="#mcc-rpl"><span class="nav-icon" aria-hidden="true">▣</span>MCC and RPL</a>
+        <a class="nav-link" href="#registered-diploma"><span class="nav-icon" aria-hidden="true">▧</span>Registered Diploma</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <strong>Need a hand?</strong>
+          <p>Get help understanding your program monitoring dashboard.</p>
+          <a href="mailto:support@utpras.example">Contact support&nbsp; →</a>
+        </div>
+        <div class="sidebar-foot">© 2026 utpras · Regional training overview</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <a class="mobile-brand" href="#registered-programs" aria-label="utpras dashboard"><span class="brand-mark" aria-hidden="true">UT</span>utpras</a>
+        <div class="crumb">Workspace&nbsp; / &nbsp;<strong>Dashboard</strong></div>
+        <div class="top-actions">
+          <label class="select-wrap">
+            <span class="sr-only" hidden>Reporting period</span>
+            <select id="period" aria-label="Reporting period">
+              <option value="2026">Reporting year: 2026</option>
+              <option value="2025">Reporting year: 2025</option>
+              <option value="2024">Reporting year: 2024</option>
+            </select>
+          </label>
+          <span class="today" id="current-date"></span>
+          <div class="profile" aria-label="Signed in as Dashboard Admin">
+            <span class="avatar" aria-hidden="true">DA</span>
+            <span><span class="profile-name">Dashboard Admin</span><span class="profile-role">Program office</span></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="dashboard-view" id="registered-programs" data-dashboard-view aria-labelledby="programs-title" hidden>
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">Registered programs</div>
+              <h1 id="programs-title">Registered programs</h1>
+              <p>RTC – Calabarzon program registered monitoring report.</p>
+            </div>
+          </div>
+          <section class="registered-overview" aria-label="Registered program summary and monitoring report">
+            <div class="stats registered-summary" aria-label="Program summary">
+              <article class="card stat-card">
+                <div class="stat-top"><span class="stat-label">No. of registered programs</span><span class="stat-icon" aria-hidden="true">▤</span></div>
+                <div class="stat-number" data-stat="programs">128</div>
+                <div class="stat-foot"><span class="trend">↑ 8.4%</span><span>compared with last year</span></div>
+              </article>
+              <article class="card stat-card">
+                <div class="stat-top"><span class="stat-label">No. of WTR</span><span class="stat-icon" aria-hidden="true">✓</span></div>
+                <div class="stat-number" data-stat="wtr">74</div>
+                <div class="stat-foot"><span>With training regulations</span></div>
+              </article>
+              <article class="card stat-card">
+                <div class="stat-top"><span class="stat-label">No. of NTR</span><span class="stat-icon" aria-hidden="true">◇</span></div>
+                <div class="stat-number" data-stat="ntr">54</div>
+                <div class="stat-foot"><span>Without training regulations</span></div>
+              </article>
+            </div>
+            <article class="card panel registered-monitoring">
+              <div class="panel-heading">
+                <div><h2 class="panel-title">RTC – Calabarzon program registered monitoring report</h2><p class="panel-subtitle">Program registrations by quarter</p></div>
+                <div class="chart-legend">
+                  <div class="legend quarter-legend" aria-label="Quarter color legend">
+                    <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
+                    <span><i class="dot quarter-color"></i><span>Q3</span></span><span><i class="dot quarter-color"></i><span>Q4</span></span>
+                  </div>
+                  <p class="series-color-note">Darker: With TR · lighter: Without TR</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart-svg" data-live-chart="registered-programs" viewBox="0 0 680 235" role="img" aria-labelledby="chart-title chart-desc">
+                  <title id="chart-title">Quarterly program registration trend</title>
+                  <desc id="chart-desc">Illustrative quarterly registration trends for programs with and without training regulations.</desc>
+                  <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
+                  <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
+                  <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
+                  <text data-axis-label x="12" y="28">40</text><text data-axis-label x="12" y="70">30</text><text data-axis-label x="12" y="112">20</text><text data-axis-label x="12" y="154">10</text><text data-axis-label x="19" y="196">0</text>
+                  <g class="chart-bars" aria-hidden="true"></g>
+                  <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
+                </svg>
+              </div>
+              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+            </article>
+          </section>
+          <section class="registered-lower-grid" aria-label="Training programs and industry sectors">
+            <article class="card panel program-areas-panel">
+              <div class="panel-heading"><div><h2 class="panel-title">Certificate of training programs registered</h2><p class="panel-subtitle">Most represented program areas</p></div><button type="button" class="area-add-button" data-add-program-area="registered-programs">Add program area</button></div>
+              <div class="program-list">
+                <div class="program-row"><span class="program-label">Tourism &amp; hospitality</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="tourism">32</span><span class="program-percent" data-program-percent>0%</span></div></div>
+                <div class="program-row"><span class="program-label">Information technology</span><div class="bar-track"><div class="bar-fill" style="width:67%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="ict">26</span><span class="program-percent" data-program-percent>0%</span></div></div>
+                <div class="program-row"><span class="program-label">Construction &amp; trades</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="construction">21</span><span class="program-percent" data-program-percent>0%</span></div></div>
+                <div class="program-row"><span class="program-label">Agriculture &amp; fisheries</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="agriculture">15</span><span class="program-percent" data-program-percent>0%</span></div></div>
+                <div class="program-row"><span class="program-label">Other program areas</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="other">11</span><span class="program-percent" data-program-percent>0%</span></div></div>
+              </div>
+              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span>Top program areas</span></div>
+            </article>
+            <article class="card panel">
+              <div class="panel-heading"><div><h2 class="panel-title">Industry sectors</h2><p class="panel-subtitle">Registered programs by sector</p></div></div>
+              <div class="sector-body">
+                <div class="donut" role="img" aria-label="Industry sector distribution: Tourism 34%, ICT 25%, Construction 18%, Agriculture and other 23%">
+                  <div class="donut-center"><strong data-sector-total>128</strong><span>programs</span></div>
+                </div>
+                <div class="sector-legend">
+                  <div class="sector-row"><span class="sector-name"><i class="sector-key"></i><span>Tourism &amp; hospitality</span></span><strong>34%</strong></div>
+                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#49a1e2"></i><span>ICT &amp; digital</span></span><strong>25%</strong></div>
+                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#86c3e9"></i><span>Construction</span></span><strong>18%</strong></div>
+                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#f2b84b"></i><span>Agriculture &amp; other</span></span><strong>23%</strong></div>
+                </div>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="dashboard-view" id="mcc-rpl" data-dashboard-view aria-labelledby="mcc-title" hidden>
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">MCC and RPL</div>
+              <h1 id="mcc-title">Micro-credential recognition report</h1>
+              <p>Monitor micro-credential and recognition of prior learning programs.</p>
+            </div>
+          </div>
+          <div class="registered-program-layout">
+            <article class="card panel registered-report">
+              <div class="panel-heading">
+                <div><h2 class="panel-title" id="mcc-report-title">Micro-credential recognition monitoring report</h2><p class="panel-subtitle">Quarterly program activity · 2026</p></div>
+                <div class="chart-legend">
+                  <div class="legend quarter-legend" aria-label="Quarter color legend">
+                    <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
+                    <span><i class="dot quarter-color"></i><span>Q3</span></span><span><i class="dot quarter-color"></i><span>Q4</span></span>
+                  </div>
+                  <p class="series-color-note">Darker: MCC · lighter: RPL</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart-svg" data-live-chart="mcc-rpl" viewBox="0 0 680 235" role="img" aria-labelledby="mcc-report-chart-title mcc-report-chart-desc">
+                  <title id="mcc-report-chart-title">Micro-credential and RPL program activity</title>
+                  <desc id="mcc-report-chart-desc">Illustrative quarterly program activity for micro-credentials and recognition of prior learning.</desc>
+                  <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
+                  <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
+                  <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
+                  <text data-axis-label x="12" y="28">40</text><text data-axis-label x="12" y="70">30</text><text data-axis-label x="12" y="112">20</text><text data-axis-label x="12" y="154">10</text><text data-axis-label x="19" y="196">0</text>
+                  <g class="chart-bars" aria-hidden="true"></g>
+                  <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
+                </svg>
+              </div>
+              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+            </article>
+
+            <div class="registered-metrics" aria-label="Micro-credential and RPL summary">
+              <article class="card registered-kpi">
+                <div class="registered-kpi-label">Programs with micro-credential</div>
+                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="mcc">18</div><div class="registered-kpi-caption">MCC registered programs</div></div><span class="registered-kpi-icon" aria-hidden="true">▤</span></div>
+              </article>
+              <article class="card registered-kpi">
+                <div class="registered-kpi-label">Programs with recognition of prior learning</div>
+                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="rpl">32</div><div class="registered-kpi-caption">RPL-authorized programs</div></div><span class="registered-kpi-icon" aria-hidden="true">✓</span></div>
+              </article>
+            </div>
+
+            <article class="card panel authority-panel">
+              <div class="panel-heading">
+                <div><h2 class="authority-title">Programs with certificate of authority to implement recognition of prior learning</h2><p class="panel-subtitle">Program areas with an active authority to implement RPL.</p></div>
+                <button type="button" class="area-add-button" data-add-program-area="mcc-rpl">Add program area</button>
+              </div>
+              <div class="table-scroll">
+                <table class="registry-table authority-table">
+                  <thead><tr><th>Program area</th><th>Programs</th><th>Certificate status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Tourism and hospitality</td><td data-rpl-area="tourism">12</td><td><span class="status-pill">Active</span></td></tr>
+                    <tr><td>Information and communications technology</td><td data-rpl-area="ict">9</td><td><span class="status-pill">Active</span></td></tr>
+                    <tr><td>Construction and trades</td><td data-rpl-area="construction">7</td><td><span class="status-pill">Active</span></td></tr>
+                    <tr><td>Agriculture and fisheries</td><td data-rpl-area="agriculture">4</td><td><span class="status-pill">Active</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-rpl-area-count>4 program areas</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="dashboard-view" id="registered-diploma" data-dashboard-view aria-labelledby="diploma-title" hidden>
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">Registered diploma</div>
+              <h1 id="diploma-title">Diploma registered monitoring report</h1>
+              <p>Track diploma enrollment, graduation, assessment, and certification.</p>
+            </div>
+          </div>
+          <div class="view-content">
+            <article class="card panel diploma-report">
+              <div class="panel-heading">
+                <div><h2 class="panel-title">Diploma registered monitoring report</h2><p class="panel-subtitle">Quarterly diploma program outcomes · 2026</p></div>
+                <div class="chart-legend">
+                  <div class="legend quarter-legend" aria-label="Quarter color legend">
+                    <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
+                    <span><i class="dot quarter-color"></i><span>Q3</span></span><span><i class="dot quarter-color"></i><span>Q4</span></span>
+                  </div>
+                  <p class="series-color-note">Darker: Enrolled · lighter: Graduated</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <svg class="chart-svg" data-live-chart="registered-diploma" viewBox="0 0 680 235" role="img" aria-labelledby="diploma-chart-title diploma-chart-desc">
+                  <title id="diploma-chart-title">Quarterly diploma program outcomes</title>
+                  <desc id="diploma-chart-desc">Illustrative quarterly enrollment and graduation figures for registered diploma programs.</desc>
+                  <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
+                  <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
+                  <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
+                  <text data-axis-label x="12" y="28">400</text><text data-axis-label x="12" y="70">300</text><text data-axis-label x="12" y="112">200</text><text data-axis-label x="12" y="154">100</text><text data-axis-label x="19" y="196">0</text>
+                  <g class="chart-bars" aria-hidden="true"></g>
+                  <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
+                </svg>
+              </div>
+              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+            </article>
+
+            <div class="diploma-detail-grid">
+              <article class="card panel diploma-semester">
+                <div class="panel-heading"><div><h2 class="panel-title">Semester</h2><p class="panel-subtitle">Enrolled candidates by semester</p></div></div>
+                <div class="semester-list">
+                  <div class="semester-row">
+                    <div class="semester-row-heading"><span>First semester</span><strong data-diploma-semester="first">142</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+                  </div>
+                  <div class="semester-row">
+                    <div class="semester-row-heading"><span>Second semester</span><strong data-diploma-semester="second">104</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:42%"></div></div>
+                  </div>
+                </div>
+                <div class="report-footer"><span>Total enrolled</span><strong data-enrolled-total>246</strong></div>
+              </article>
+
+              <div class="diploma-counts" aria-label="Diploma outcome totals">
+                <article class="card diploma-count"><div><div class="diploma-count-label">Enrolled</div><div class="diploma-count-value" data-diploma-metric="enrolled">246</div></div><span class="diploma-count-icon" aria-hidden="true">▤</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Graduate</div><div class="diploma-count-value" data-diploma-metric="graduate">184</div></div><span class="diploma-count-icon" aria-hidden="true">◇</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Assessed</div><div class="diploma-count-value" data-diploma-metric="assessed">312</div></div><span class="diploma-count-icon" aria-hidden="true">✓</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Certified</div><div class="diploma-count-value" data-diploma-metric="certified">286</div></div><span class="diploma-count-icon" aria-hidden="true">▣</span></article>
+              </div>
+
+              <article class="card panel diploma-outcome diploma-enrolled">
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Enrolled</h2><p class="diploma-outcome-period">Candidate enrollment by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="enrolled">246</strong></div>
+                <div class="mini-bars" role="img" aria-label="Enrollment by quarter"></div>
+                <div class="report-footer"><span>Year to date</span><span>↑ 8.4%</span></div>
+              </article>
+              <article class="card panel diploma-outcome diploma-graduate">
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Graduate</h2><p class="diploma-outcome-period">Graduates by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="graduate">184</strong></div>
+                <div class="mini-bars" role="img" aria-label="Graduation by quarter"></div>
+                <div class="report-footer"><span>Year to date</span><span>↑ 6.1%</span></div>
+              </article>
+              <article class="card panel diploma-outcome diploma-assessed">
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Assessed</h2><p class="diploma-outcome-period">Candidates assessed by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="assessed">312</strong></div>
+                <div class="mini-bars" role="img" aria-label="Assessment by quarter"></div>
+                <div class="report-footer"><span>Year to date</span><span>↑ 9.2%</span></div>
+              </article>
+              <article class="card panel diploma-outcome diploma-certified">
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Certified</h2><p class="diploma-outcome-period">Candidates certified by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="certified">286</strong></div>
+                <div class="mini-bars" role="img" aria-label="Certification by quarter"></div>
+                <div class="report-footer"><span>Year to date</span><span>↑ 7.8%</span></div>
+              </article>
+            </div>
+            <p class="detail-note" data-source-note>Sample figures · connect a file for automatic updates.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="active" href="#registered-programs" aria-current="page"><span aria-hidden="true">▤</span>Registered Programs</a>
+      <a href="#mcc-rpl"><span aria-hidden="true">▣</span>MCC / RPL</a>
+      <a href="#registered-diploma"><span aria-hidden="true">▧</span>Diploma</a>
+    </nav>
+  </div>
+  <script>
+    (function () {
+      var dateNode = document.getElementById("current-date");
+      var period = document.getElementById("period");
+      var date = new Date();
+      dateNode.textContent = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(date);
+
+      var yearlyStats = {
+        "2026": { programs: "128", wtr: "74", ntr: "54" },
+        "2025": { programs: "118", wtr: "68", ntr: "50" },
+        "2024": { programs: "109", wtr: "61", ntr: "48" }
+      };
+      period.addEventListener("change", function () {
+        var stats = yearlyStats[period.value];
+        Object.keys(stats).forEach(function (key) {
+          var stat = document.querySelector('[data-stat="' + key + '"]');
+          if (stat) {
+            stat.textContent = stats[key];
+          }
+        });
+        updateDashboardCharts();
+      });
+
+      var storageKey = "utpras-dashboard-panels-v1";
+      var dashboardState = {
+        deleted: [],
+        edits: {},
+        deletedDashboards: [],
+        customPanels: {},
+        customProgramAreas: [],
+        customRplAreas: []
+      };
+      var notice = document.createElement("div");
+      notice.className = "dashboard-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      notice.hidden = true;
+      document.body.appendChild(notice);
+      var noticeTimer;
+
+      function showNotice(message) {
+        notice.textContent = message;
+        notice.hidden = false;
+        window.clearTimeout(noticeTimer);
+        noticeTimer = window.setTimeout(function () {
+          notice.hidden = true;
+        }, 4500);
+      }
+
+      try {
+        var savedState = window.localStorage.getItem(storageKey);
+        if (savedState) {
+          var parsedState = JSON.parse(savedState);
+          if (!parsedState || !Array.isArray(parsedState.deleted) || !parsedState.edits || typeof parsedState.edits !== "object") {
+            throw new Error("The saved dashboard data has an invalid format.");
+          }
+          if (!Array.isArray(parsedState.deletedDashboards)) {
+            parsedState.deletedDashboards = [];
+          }
+          if (!parsedState.customPanels || typeof parsedState.customPanels !== "object" || Array.isArray(parsedState.customPanels)) {
+            parsedState.customPanels = {};
+          }
+          if (!Array.isArray(parsedState.customProgramAreas)) {
+            parsedState.customProgramAreas = [];
+          }
+          if (!Array.isArray(parsedState.customRplAreas)) {
+            parsedState.customRplAreas = [];
+          }
+          dashboardState = parsedState;
+        }
+      } catch (error) {
+        showNotice("Could not load saved dashboard changes: " + error.message);
+      }
+
+      function saveDashboardState() {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(dashboardState));
+          return true;
+        } catch (error) {
+          showNotice("Could not save dashboard changes: " + error.message);
+          return false;
+        }
+      }
+
+      var chartInputWarning = false;
+      var customPanelCounter = 0;
+      var activePanelDeleteDialog = null;
+      var quarterWeights = [0.18, 0.22, 0.27, 0.33];
+      var liveDataset = null;
+      var liveFileName = "";
+      var liveFileError = "";
+      var activeFileHandle = null;
+      var liveFilePollTimer = null;
+      var lastFileSignature = "";
+      var liveFileInput = null;
+
+      function displayedNumber(node) {
+        if (!node) {
+          return 0;
+        }
+        var text = node.textContent.replace(/,/g, "").trim();
+        if (!text) {
+          return null;
+        }
+        var value = Number(text);
+        return isFinite(value) && value >= 0 ? value : null;
+      }
+
+      function metricNumber(selector) {
+        return displayedNumber(document.querySelector(selector));
+      }
+
+      function quarterValues(total) {
+        return quarterWeights.map(function (weight) {
+          return total * weight;
+        });
+      }
+
+      function quarterSeries(section, key, total) {
+        var series = liveDataset && liveDataset[section] && liveDataset[section].quarterly[key];
+        return series ? series.slice() : quarterValues(total);
+      }
+
+      function hasQuarterSeries(section, key) {
+        return !!(liveDataset && liveDataset[section] && liveDataset[section].quarterly[key]);
+      }
+
+      function chartDataDescription(section, keys, fallback) {
+        var available = keys.filter(function (key) { return hasQuarterSeries(section, key); }).length;
+        if (available === keys.length) {
+          return "Quarterly counts loaded from " + liveFileName + ".";
+        }
+        if (available) {
+          return "Quarterly counts are partly from " + liveFileName + "; missing series are estimated from totals.";
+        }
+        return fallback;
+      }
+
+      function renderBarChart(svg, firstSeries, secondSeries, firstLabel, secondLabel, description) {
+        if (!svg) {
+          return;
+        }
+        var quarterCenters = [124, 284, 444, 604];
+        var quarterColors = ["#2778df", "#df4a54", "#ee9b35", "#21966f"];
+        var baseline = 193;
+        var top = 25;
+        var highest = Math.max.apply(null, firstSeries.concat(secondSeries));
+        var axisMax = Math.max(4, Math.ceil(highest / 4) * 4);
+        var bars = svg.querySelector(".chart-bars");
+        function displayValue(value) {
+          return Number(value.toFixed(1)).toString();
+        }
+        while (bars.firstChild) {
+          bars.removeChild(bars.firstChild);
+        }
+        [firstSeries, secondSeries].forEach(function (series, seriesIndex) {
+          series.forEach(function (value, index) {
+            var height = value / axisMax * (baseline - top);
+            var bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            bar.setAttribute("class", seriesIndex === 0 ? "chart-bar chart-bar-primary" : "chart-bar chart-bar-secondary");
+            bar.style.fill = quarterColors[index];
+            bar.style.opacity = seriesIndex === 0 ? "1" : "0.58";
+            bar.setAttribute("x", quarterCenters[index] - 34 + seriesIndex * 38);
+            bar.setAttribute("y", baseline - height);
+            bar.setAttribute("width", "30");
+            bar.setAttribute("height", height);
+            bar.setAttribute("rx", "4");
+            var title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+            title.textContent = "Q" + (index + 1) + " " + (seriesIndex === 0 ? firstLabel : secondLabel) + ": " + displayValue(value);
+            bar.appendChild(title);
+            bars.appendChild(bar);
+          });
+        });
+        Array.prototype.forEach.call(svg.closest(".card").querySelectorAll(".quarter-color"), function (dot, index) {
+          dot.style.backgroundColor = quarterColors[index];
+        });
+        Array.prototype.forEach.call(svg.querySelectorAll(".quarter-label"), function (label, index) {
+          label.style.fill = quarterColors[index];
+        });
+        Array.prototype.forEach.call(svg.querySelectorAll("[data-axis-label]"), function (label, index) {
+          label.textContent = Math.round(axisMax * (4 - index) / 4);
+        });
+        var descriptionNode = svg.querySelector("desc");
+        if (descriptionNode) {
+          var quarterlyValues = firstSeries.map(function (value, index) {
+            return "Q" + (index + 1) + ": " + firstLabel + " " + displayValue(value) + ", " + secondLabel + " " + displayValue(secondSeries[index]);
+          }).join("; ");
+          descriptionNode.textContent = description + " Colors identify quarters; lighter bars indicate the second series. " + quarterlyValues + ".";
+        }
+      }
+
+      function updateDashboardCharts() {
+        var programs = metricNumber('[data-stat="programs"]');
+        var wtr = metricNumber('[data-stat="wtr"]');
+        var ntr = metricNumber('[data-stat="ntr"]');
+        var mcc = metricNumber('[data-mcc-metric="mcc"]');
+        var rpl = metricNumber('[data-mcc-metric="rpl"]');
+        var enrolled = metricNumber('[data-diploma-metric="enrolled"]');
+        var graduate = metricNumber('[data-diploma-metric="graduate"]');
+        var assessed = metricNumber('[data-diploma-metric="assessed"]');
+        var certified = metricNumber('[data-diploma-metric="certified"]');
+        var programRows = Array.prototype.slice.call(document.querySelectorAll("#registered-programs .program-row"));
+        var areaValues = programRows.map(function (row) {
+          return displayedNumber(row.querySelector(".program-value"));
+        });
+        var semesterRows = Array.prototype.slice.call(document.querySelectorAll("#registered-diploma .semester-row"));
+        var semesterValues = semesterRows.map(function (row) {
+          return displayedNumber(row.querySelector("[data-diploma-semester]"));
+        });
+        var allValues = [programs, wtr, ntr, mcc, rpl, enrolled, graduate, assessed, certified]
+          .concat(areaValues, semesterValues);
+        if (allValues.some(function (value) { return value === null; })) {
+          if (!chartInputWarning) {
+            showNotice("Charts need non-negative numbers. Correct the edited value to refresh them.");
+            chartInputWarning = true;
+          }
+          return false;
+        }
+        chartInputWarning = false;
+
+        renderBarChart(
+          document.querySelector('[data-live-chart="registered-programs"]'),
+          quarterSeries("registeredPrograms", "wtr", wtr),
+          quarterSeries("registeredPrograms", "ntr", ntr),
+          "With TR",
+          "Without TR",
+          chartDataDescription("registeredPrograms", ["wtr", "ntr"], "Estimated quarterly distribution based on the displayed totals for programs with and without training regulations.")
+        );
+        renderBarChart(
+          document.querySelector('[data-live-chart="mcc-rpl"]'),
+          quarterSeries("mccRpl", "mcc", mcc),
+          quarterSeries("mccRpl", "rpl", rpl),
+          "MCC",
+          "RPL",
+          chartDataDescription("mccRpl", ["mcc", "rpl"], "Estimated quarterly distribution based on the displayed micro-credential and RPL program totals.")
+        );
+        renderBarChart(
+          document.querySelector('[data-live-chart="registered-diploma"]'),
+          quarterSeries("registeredDiploma", "enrolled", enrolled),
+          quarterSeries("registeredDiploma", "graduate", graduate),
+          "Enrolled",
+          "Graduated",
+          chartDataDescription("registeredDiploma", ["enrolled", "graduate"], "Estimated quarterly distribution based on the displayed diploma enrollment and graduate totals.")
+        );
+
+        var maxAreaValue = Math.max.apply(null, areaValues);
+        programRows.forEach(function (row, index) {
+          var fill = row.querySelector(".bar-fill");
+          if (fill) {
+            fill.style.width = maxAreaValue ? (areaValues[index] / maxAreaValue * 100) + "%" : "0%";
+          }
+          var percentage = row.querySelector("[data-program-percent]");
+          if (percentage) {
+            percentage.textContent = programs ? Math.round(areaValues[index] / programs * 100) + "%" : "0%";
+          }
+        });
+
+        var topSectorTotal = (areaValues[0] || 0) + (areaValues[1] || 0) + (areaValues[2] || 0);
+        var otherAreaTotal = areaValues.slice(3).reduce(function (sum, value) { return sum + value; }, 0);
+        var sectorValues = [
+          areaValues[0] || 0,
+          areaValues[1] || 0,
+          areaValues[2] || 0,
+          Math.max(otherAreaTotal, programs - topSectorTotal)
+        ];
+        var sectorTotal = sectorValues.reduce(function (sum, value) { return sum + value; }, 0);
+        var sectorColors = ["#1769d2", "#49a1e2", "#86c3e9", "#f2b84b"];
+        var sectorNames = ["Tourism and hospitality", "ICT and digital", "Construction", "Agriculture and other"];
+        var sectorPercentages = sectorValues.map(function (value) {
+          return sectorTotal ? Math.round(value / sectorTotal * 100) : 0;
+        });
+        if (sectorTotal) {
+          sectorPercentages[3] = 100 - sectorPercentages[0] - sectorPercentages[1] - sectorPercentages[2];
+        }
+        var cumulative = 0;
+        var stops = sectorValues.map(function (value, index) {
+          var start = cumulative;
+          cumulative += sectorTotal ? value / sectorTotal * 100 : 0;
+          return sectorColors[index] + " " + start.toFixed(2) + "% " + cumulative.toFixed(2) + "%";
+        });
+        var donut = document.querySelector("#registered-programs .donut");
+        if (donut) {
+          donut.style.background = sectorTotal ? "conic-gradient(" + stops.join(", ") + ")" : "conic-gradient(#dce7f4 0% 100%)";
+          donut.setAttribute("aria-label", "Industry sector distribution: " + sectorNames.map(function (name, index) {
+            return name + " " + sectorPercentages[index] + "%";
+          }).join(", "));
+        }
+        var sectorTotalNode = document.querySelector("[data-sector-total]");
+        if (sectorTotalNode) {
+          sectorTotalNode.textContent = sectorTotal;
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#registered-programs .sector-row strong"), function (label, index) {
+          label.textContent = sectorPercentages[index] + "%";
+        });
+
+        var diplomaMetrics = { enrolled: enrolled, graduate: graduate, assessed: assessed, certified: certified };
+        Object.keys(diplomaMetrics).forEach(function (key) {
+          var outcome = document.querySelector("#registered-diploma .diploma-" + key + " .mini-bars");
+          if (!outcome) {
+            return;
+          }
+          var values = quarterSeries("registeredDiploma", key, diplomaMetrics[key]);
+          var maxQuarter = Math.max.apply(null, values);
+          var quarterTotal = values.reduce(function (sum, value) { return sum + value; }, 0);
+          var percentages = values.map(function (value) {
+            return quarterTotal ? Math.round(value / quarterTotal * 100) : 0;
+          });
+          if (quarterTotal) {
+            percentages[3] = 100 - percentages[0] - percentages[1] - percentages[2];
+          }
+          outcome.textContent = "";
+          values.forEach(function (value, index) {
+            var displayValue = Math.round(value * 10) / 10;
+            var item = document.createElement("span");
+            item.className = "mini-bar-item";
+            var track = document.createElement("span");
+            track.className = "mini-bar-track";
+            var bar = document.createElement("span");
+            bar.className = "mini-bar";
+            bar.style.height = maxQuarter ? (value / maxQuarter * 100) + "%" : "0%";
+            bar.title = "Q" + (index + 1) + ": " + displayValue + " (" + percentages[index] + "%)";
+            track.appendChild(bar);
+            var label = document.createElement("span");
+            label.className = "mini-bar-label";
+            var percent = document.createElement("span");
+            percent.className = "mini-bar-percent";
+            percent.textContent = percentages[index] + "%";
+            var quarter = document.createElement("span");
+            quarter.className = "mini-bar-quarter";
+            quarter.textContent = "Q" + (index + 1);
+            label.appendChild(percent);
+            label.appendChild(quarter);
+            item.appendChild(track);
+            item.appendChild(label);
+            outcome.appendChild(item);
+          });
+          outcome.setAttribute("aria-label", hasQuarterSeries("registeredDiploma", key)
+            ? key + " quarterly values from " + liveFileName + ": " + values.map(function (value, index) {
+              return "Q" + (index + 1) + " " + Math.round(value * 10) / 10 + " (" + percentages[index] + "%)";
+            }).join(", ") + "."
+            : key + " quarterly distribution estimated from total " + diplomaMetrics[key] + ": " + values.map(function (value, index) {
+              return "Q" + (index + 1) + " " + Math.round(value * 10) / 10 + " (" + percentages[index] + "%)";
+            }).join(", ") + ".");
+        });
+
+        var semesterTotal = semesterValues.reduce(function (sum, value) { return sum + value; }, 0);
+        semesterRows.forEach(function (row, index) {
+          var fill = row.querySelector(".bar-fill");
+          fill.style.width = semesterTotal ? (semesterValues[index] / semesterTotal * 100) + "%" : "0%";
+        });
+        var enrolledTotal = document.querySelector("[data-enrolled-total]");
+        if (enrolledTotal) {
+          enrolledTotal.textContent = semesterTotal;
+        }
+        updateLiveDataLabels();
+        return true;
+      }
+
+      function syncMetricPeers(node) {
+        ["data-mcc-metric", "data-diploma-metric"].forEach(function (attribute) {
+          var metric = node.getAttribute(attribute);
+          if (!metric) {
+            return;
+          }
+          Array.prototype.forEach.call(document.querySelectorAll("[" + attribute + '="' + metric + '"]'), function (peer) {
+            if (peer !== node) {
+              peer.textContent = node.textContent;
+            }
+          });
+        });
+      }
+
+      function persistDashboardEdits(dashboardId) {
+        var dashboard = document.getElementById(dashboardId);
+        var welcome = dashboard.querySelector(".welcome");
+        dashboardState.edits[dashboardId + "-welcome"] = editableTextNodes(welcome).map(function (node) {
+          return node.textContent;
+        });
+        Array.prototype.forEach.call(dashboard.querySelectorAll(".card[data-panel-key]"), function (card) {
+          dashboardState.edits[card.dataset.panelKey] = editableTextNodes(card).map(function (node) {
+            return node.textContent;
+          });
+        });
+        var customPanels = dashboardState.customPanels[dashboardId] || [];
+        customPanels.forEach(function (panel) {
+          var card = null;
+          Array.prototype.forEach.call(dashboard.querySelectorAll(".custom-panel[data-panel-key]"), function (candidate) {
+            if (candidate.dataset.panelKey === customPanelKey(dashboardId, panel.id)) {
+              card = candidate;
+            }
+          });
+          if (card) {
+            panel.title = card.querySelector(".custom-panel-title").textContent;
+            panel.body = card.querySelector(".custom-panel-body").textContent;
+          }
+        });
+        if (dashboardId === "registered-programs") {
+          dashboardState.customProgramAreas.forEach(function (area) {
+            var row = dashboard.querySelector('.custom-program-area-row[data-custom-program-area-id="' + area.id + '"]');
+            if (row) {
+              area.label = row.querySelector(".program-label").textContent;
+              area.value = row.querySelector(".program-value").textContent;
+            }
+          });
+        }
+        if (dashboardId === "mcc-rpl") {
+          dashboardState.customRplAreas.forEach(function (area) {
+            var row = dashboard.querySelector('.custom-rpl-area-row[data-custom-rpl-area-id="' + area.id + '"]');
+            if (row) {
+              area.label = row.querySelector(".custom-rpl-area-label").textContent;
+              area.value = row.querySelector(".custom-rpl-area-value").textContent;
+              area.status = row.querySelector(".custom-rpl-area-status").textContent;
+            }
+          });
+        }
+      }
+
+      var liveBaseFields = [
+        ["registeredPrograms.programs", 128],
+        ["registeredPrograms.wtr", 74],
+        ["registeredPrograms.ntr", 54],
+        ["registeredPrograms.areas.tourism", 32],
+        ["registeredPrograms.areas.ict", 26],
+        ["registeredPrograms.areas.construction", 21],
+        ["registeredPrograms.areas.agriculture", 15],
+        ["registeredPrograms.areas.other", 11],
+        ["mccRpl.mcc", 18],
+        ["mccRpl.rpl", 32],
+        ["mccRpl.areas.tourism", 12],
+        ["mccRpl.areas.ict", 9],
+        ["mccRpl.areas.construction", 7],
+        ["mccRpl.areas.agriculture", 4],
+        ["registeredDiploma.enrolled", 246],
+        ["registeredDiploma.graduate", 184],
+        ["registeredDiploma.assessed", 312],
+        ["registeredDiploma.certified", 286],
+        ["registeredDiploma.semester.first", 142],
+        ["registeredDiploma.semester.second", 104]
+      ];
+      var liveSeriesDefaults = [
+        { path: "registeredPrograms.quarterly.wtr", values: [12, 16, 20, 26] },
+        { path: "registeredPrograms.quarterly.ntr", values: [8, 12, 15, 19] },
+        { path: "mccRpl.quarterly.mcc", values: [3, 4, 5, 6] },
+        { path: "mccRpl.quarterly.rpl", values: [5, 7, 9, 11] },
+        { path: "registeredDiploma.quarterly.enrolled", values: [40, 55, 67, 84] },
+        { path: "registeredDiploma.quarterly.graduate", values: [30, 39, 50, 65] },
+        { path: "registeredDiploma.quarterly.assessed", values: [60, 70, 82, 100] },
+        { path: "registeredDiploma.quarterly.certified", values: [52, 65, 78, 91] }
+      ];
+
+      function isDataObject(value) {
+        return value !== null && typeof value === "object" && !Array.isArray(value);
+      }
+
+      function valueAtPath(root, path) {
+        var current = root;
+        path.split(".").forEach(function (part) {
+          current = current === undefined || current === null ? undefined : current[part];
+        });
+        return current;
+      }
+
+      function requiredDataCount(value, path) {
+        var count = typeof value === "number" ? value : Number(String(value).trim());
+        if (!isFinite(count) || count < 0 || Math.floor(count) !== count) {
+          throw new Error(path + " must be a non-negative whole number.");
+        }
+        return count;
+      }
+
+      function requiredDataObject(value, label) {
+        if (!isDataObject(value)) {
+          throw new Error("The data file is missing the " + label + " object.");
+        }
+        return value;
+      }
+
+      function normalizeQuarterSeries(section, key, label) {
+        var quarterly = section.quarterly;
+        var rawSeries = quarterly && quarterly[key];
+        if (rawSeries === undefined || rawSeries === null) {
+          return null;
+        }
+        var values;
+        if (Array.isArray(rawSeries)) {
+          values = rawSeries;
+        } else if (isDataObject(rawSeries)) {
+          values = ["q1", "q2", "q3", "q4"].map(function (quarter) {
+            return rawSeries[quarter];
+          });
+        } else {
+          throw new Error(label + " must contain four quarterly values.");
+        }
+        if (values.length !== 4) {
+          throw new Error(label + " must contain exactly four quarterly values.");
+        }
+        return values.map(function (value, index) {
+          return requiredDataCount(value, label + " Q" + (index + 1));
+        });
+      }
+
+      function normalizeLiveData(raw) {
+        requiredDataObject(raw, "root");
+        var programs = requiredDataObject(raw.registeredPrograms, "registeredPrograms");
+        var programAreas = requiredDataObject(programs.areas, "registeredPrograms.areas");
+        var mccRpl = requiredDataObject(raw.mccRpl, "mccRpl");
+        var rplAreas = requiredDataObject(mccRpl.areas, "mccRpl.areas");
+        var diploma = requiredDataObject(raw.registeredDiploma, "registeredDiploma");
+        var semesters = requiredDataObject(diploma.semester, "registeredDiploma.semester");
+
+        return {
+          registeredPrograms: {
+            programs: requiredDataCount(programs.programs, "registeredPrograms.programs"),
+            wtr: requiredDataCount(programs.wtr, "registeredPrograms.wtr"),
+            ntr: requiredDataCount(programs.ntr, "registeredPrograms.ntr"),
+            areas: {
+              tourism: requiredDataCount(programAreas.tourism, "registeredPrograms.areas.tourism"),
+              ict: requiredDataCount(programAreas.ict, "registeredPrograms.areas.ict"),
+              construction: requiredDataCount(programAreas.construction, "registeredPrograms.areas.construction"),
+              agriculture: requiredDataCount(programAreas.agriculture, "registeredPrograms.areas.agriculture"),
+              other: requiredDataCount(programAreas.other, "registeredPrograms.areas.other")
+            },
+            quarterly: {
+              wtr: normalizeQuarterSeries(programs, "wtr", "registeredPrograms.quarterly.wtr"),
+              ntr: normalizeQuarterSeries(programs, "ntr", "registeredPrograms.quarterly.ntr")
+            }
+          },
+          mccRpl: {
+            mcc: requiredDataCount(mccRpl.mcc, "mccRpl.mcc"),
+            rpl: requiredDataCount(mccRpl.rpl, "mccRpl.rpl"),
+            areas: {
+              tourism: requiredDataCount(rplAreas.tourism, "mccRpl.areas.tourism"),
+              ict: requiredDataCount(rplAreas.ict, "mccRpl.areas.ict"),
+              construction: requiredDataCount(rplAreas.construction, "mccRpl.areas.construction"),
+              agriculture: requiredDataCount(rplAreas.agriculture, "mccRpl.areas.agriculture")
+            },
+            quarterly: {
+              mcc: normalizeQuarterSeries(mccRpl, "mcc", "mccRpl.quarterly.mcc"),
+              rpl: normalizeQuarterSeries(mccRpl, "rpl", "mccRpl.quarterly.rpl")
+            }
+          },
+          registeredDiploma: {
+            enrolled: requiredDataCount(diploma.enrolled, "registeredDiploma.enrolled"),
+            graduate: requiredDataCount(diploma.graduate, "registeredDiploma.graduate"),
+            assessed: requiredDataCount(diploma.assessed, "registeredDiploma.assessed"),
+            certified: requiredDataCount(diploma.certified, "registeredDiploma.certified"),
+            semester: {
+              first: requiredDataCount(semesters.first, "registeredDiploma.semester.first"),
+              second: requiredDataCount(semesters.second, "registeredDiploma.semester.second")
+            },
+            quarterly: {
+              enrolled: normalizeQuarterSeries(diploma, "enrolled", "registeredDiploma.quarterly.enrolled"),
+              graduate: normalizeQuarterSeries(diploma, "graduate", "registeredDiploma.quarterly.graduate"),
+              assessed: normalizeQuarterSeries(diploma, "assessed", "registeredDiploma.quarterly.assessed"),
+              certified: normalizeQuarterSeries(diploma, "certified", "registeredDiploma.quarterly.certified")
+            }
+          }
+        };
+      }
+
+      function parseCsvRow(line) {
+        var fields = [];
+        var value = "";
+        var quoted = false;
+        for (var index = 0; index < line.length; index += 1) {
+          var character = line.charAt(index);
+          if (character === '"') {
+            if (quoted && line.charAt(index + 1) === '"') {
+              value += '"';
+              index += 1;
+            } else {
+              quoted = !quoted;
+            }
+          } else if (character === "," && !quoted) {
+            fields.push(value);
+            value = "";
+          } else {
+            value += character;
+          }
+        }
+        if (quoted) {
+          throw new Error("The CSV file contains an unclosed quoted field.");
+        }
+        fields.push(value);
+        return fields;
+      }
+
+      function setObjectPath(root, path, value) {
+        var parts = path.split(".");
+        var current = root;
+        parts.slice(0, -1).forEach(function (part) {
+          if (!isDataObject(current[part])) {
+            current[part] = {};
+          }
+          current = current[part];
+        });
+        current[parts[parts.length - 1]] = value;
+      }
+
+      function parseLiveCsv(text) {
+        var lines = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(function (line) {
+          return line.trim().length > 0;
+        });
+        if (lines.length < 2) {
+          throw new Error("The CSV file needs a key,value header and data rows.");
+        }
+        var header = parseCsvRow(lines.shift()).map(function (value) { return value.trim().toLowerCase(); });
+        if (header.length !== 2 || header[0] !== "key" || header[1] !== "value") {
+          throw new Error("The CSV header must be: key,value");
+        }
+        var allowed = {};
+        var seen = {};
+        liveBaseFields.forEach(function (field) { allowed[field[0]] = true; });
+        liveSeriesDefaults.forEach(function (series) {
+          for (var quarter = 1; quarter <= 4; quarter += 1) {
+            allowed[series.path + ".q" + quarter] = true;
+          }
+        });
+        var raw = {
+          registeredPrograms: { areas: {}, quarterly: {} },
+          mccRpl: { areas: {}, quarterly: {} },
+          registeredDiploma: { semester: {}, quarterly: {} }
+        };
+        lines.forEach(function (line, index) {
+          var row = parseCsvRow(line);
+          if (row.length !== 2) {
+            throw new Error("CSV row " + (index + 2) + " must have exactly two columns.");
+          }
+          var key = row[0].trim();
+          if (!allowed[key]) {
+            throw new Error("CSV row " + (index + 2) + " has an unrecognized key: " + key);
+          }
+          if (seen[key]) {
+            throw new Error("The CSV file contains a duplicate key: " + key);
+          }
+          seen[key] = true;
+          setObjectPath(raw, key, row[1].trim());
+        });
+        return raw;
+      }
+
+      function parseXlsxXml(bytes, label) {
+        var documentNode = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(bytes), "application/xml");
+        if (documentNode.getElementsByTagName("parsererror").length) {
+          throw new Error("The Excel workbook contains invalid " + label + ".");
+        }
+        return documentNode;
+      }
+
+      function openXlsxArchive(buffer) {
+        var bytes = new Uint8Array(buffer);
+        if (bytes.length > 20 * 1024 * 1024) {
+          throw new Error("Excel workbooks must be 20 MB or smaller.");
+        }
+        var view = new DataView(buffer);
+        var minimumOffset = Math.max(0, bytes.length - 22 - 65535);
+        var endOffset = -1;
+        for (var index = bytes.length - 22; index >= minimumOffset; index -= 1) {
+          if (view.getUint32(index, true) === 0x06054b50) {
+            endOffset = index;
+            break;
+          }
+        }
+        if (endOffset < 0) {
+          throw new Error("The selected file is not a valid .xlsx workbook.");
+        }
+        if (view.getUint16(endOffset + 4, true) !== 0 ||
+            view.getUint16(endOffset + 6, true) !== 0 ||
+            view.getUint16(endOffset + 8, true) !== view.getUint16(endOffset + 10, true)) {
+          throw new Error("Multi-disk Excel workbooks are not supported.");
+        }
+        var entryCount = view.getUint16(endOffset + 10, true);
+        var directorySize = view.getUint32(endOffset + 12, true);
+        var directoryOffset = view.getUint32(endOffset + 16, true);
+        if (entryCount > 10000 || directoryOffset + directorySize > endOffset) {
+          throw new Error("The Excel workbook has an invalid or oversized ZIP directory.");
+        }
+        var decoder = new TextDecoder("utf-8");
+        var entries = {};
+        var cursor = directoryOffset;
+        for (var entryIndex = 0; entryIndex < entryCount; entryIndex += 1) {
+          if (cursor + 46 > bytes.length || view.getUint32(cursor, true) !== 0x02014b50) {
+            throw new Error("The Excel workbook has a damaged ZIP directory.");
+          }
+          var flags = view.getUint16(cursor + 8, true);
+          var nameLength = view.getUint16(cursor + 28, true);
+          var extraLength = view.getUint16(cursor + 30, true);
+          var commentLength = view.getUint16(cursor + 32, true);
+          var nameStart = cursor + 46;
+          if (nameStart + nameLength + extraLength + commentLength > bytes.length) {
+            throw new Error("The Excel workbook has a damaged ZIP entry.");
+          }
+          var entryName = decoder.decode(bytes.slice(nameStart, nameStart + nameLength));
+          if (flags & 1) {
+            throw new Error("Encrypted Excel workbooks are not supported.");
+          }
+          entries[entryName] = {
+            compression: view.getUint16(cursor + 10, true),
+            compressedSize: view.getUint32(cursor + 20, true),
+            uncompressedSize: view.getUint32(cursor + 24, true),
+            localOffset: view.getUint32(cursor + 42, true)
+          };
+          cursor = nameStart + nameLength + extraLength + commentLength;
+        }
+        return { bytes: bytes, view: view, entries: entries };
+      }
+
+      function readXlsxEntry(archive, path, optional) {
+        var entry = archive.entries[path];
+        if (!entry) {
+          if (optional) {
+            return Promise.resolve(null);
+          }
+          return Promise.reject(new Error("The Excel workbook is missing " + path + "."));
+        }
+        if (entry.uncompressedSize > 20 * 1024 * 1024) {
+          return Promise.reject(new Error("The Excel workbook contains an oversized " + path + "."));
+        }
+        var offset = entry.localOffset;
+        if (offset + 30 > archive.bytes.length || archive.view.getUint32(offset, true) !== 0x04034b50) {
+          return Promise.reject(new Error("The Excel workbook contains a damaged " + path + "."));
+        }
+        var dataStart = offset + 30 + archive.view.getUint16(offset + 26, true) + archive.view.getUint16(offset + 28, true);
+        var dataEnd = dataStart + entry.compressedSize;
+        if (dataEnd > archive.bytes.length) {
+          return Promise.reject(new Error("The Excel workbook contains a truncated " + path + "."));
+        }
+        var compressed = archive.bytes.slice(dataStart, dataEnd);
+        if (entry.compression === 0) {
+          if (compressed.length !== entry.uncompressedSize) {
+            return Promise.reject(new Error("The Excel workbook contains an invalid " + path + "."));
+          }
+          return Promise.resolve(compressed);
+        }
+        if (entry.compression !== 8) {
+          return Promise.reject(new Error("The Excel workbook uses an unsupported compression method."));
+        }
+        if (typeof DecompressionStream !== "function") {
+          return Promise.reject(new Error("This browser cannot decompress .xlsx files. Use the CSV template instead."));
+        }
+        try {
+          var stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+          return new Response(stream).arrayBuffer().then(function (result) {
+            var expanded = new Uint8Array(result);
+            if (expanded.length !== entry.uncompressedSize) {
+              throw new Error("The Excel workbook contains an invalid " + path + ".");
+            }
+            return expanded;
+          });
+        } catch (error) {
+          return Promise.reject(new Error("Could not decompress the Excel workbook: " + error.message));
+        }
+      }
+
+      function resolveXlsxTarget(target) {
+        var parts = (target.charAt(0) === "/" ? target.slice(1) : "xl/" + target).split("/");
+        var resolved = [];
+        parts.forEach(function (part) {
+          if (part === "..") {
+            resolved.pop();
+          } else if (part && part !== ".") {
+            resolved.push(part);
+          }
+        });
+        return resolved.join("/");
+      }
+
+      function xlsxCellColumn(reference) {
+        var match = /^([A-Z]+)/i.exec(reference);
+        if (!match) {
+          return -1;
+        }
+        var column = 0;
+        for (var index = 0; index < match[1].length; index += 1) {
+          column = column * 26 + match[1].toUpperCase().charCodeAt(index) - 64;
+        }
+        return column - 1;
+      }
+
+      function xlsxCellText(cell, sharedStrings) {
+        var type = cell.getAttribute("t");
+        var values = cell.getElementsByTagNameNS("*", "v");
+        if (type === "inlineStr") {
+          var inlineText = cell.getElementsByTagNameNS("*", "t");
+          var combined = "";
+          for (var inlineIndex = 0; inlineIndex < inlineText.length; inlineIndex += 1) {
+            combined += inlineText[inlineIndex].textContent;
+          }
+          return combined;
+        }
+        if (!values.length) {
+          return "";
+        }
+        var text = values[0].textContent;
+        if (type === "s") {
+          var sharedIndex = Number(text);
+          if (!isFinite(sharedIndex) || sharedIndex < 0 || Math.floor(sharedIndex) !== sharedIndex || sharedIndex >= sharedStrings.length) {
+            throw new Error("The Excel workbook has an invalid shared string reference.");
+          }
+          return sharedStrings[sharedIndex];
+        }
+        return text;
+      }
+
+      function parseLiveXlsx(buffer) {
+        var archive;
+        try {
+          archive = openXlsxArchive(buffer);
+        } catch (error) {
+          return Promise.reject(error);
+        }
+        return Promise.all([
+          readXlsxEntry(archive, "xl/workbook.xml", false),
+          readXlsxEntry(archive, "xl/_rels/workbook.xml.rels", false)
+        ]).then(function (parts) {
+          var workbook = parseXlsxXml(parts[0], "workbook XML");
+          var relationships = parseXlsxXml(parts[1], "workbook relationships");
+          var sheets = workbook.getElementsByTagNameNS("*", "sheet");
+          if (!sheets.length) {
+            throw new Error("The Excel workbook has no worksheets.");
+          }
+          var relationshipId = sheets[0].getAttribute("r:id") ||
+            sheets[0].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+          var relationshipNodes = relationships.getElementsByTagNameNS("*", "Relationship");
+          var target = "";
+          for (var index = 0; index < relationshipNodes.length; index += 1) {
+            if (relationshipNodes[index].getAttribute("Id") === relationshipId) {
+              if (relationshipNodes[index].getAttribute("TargetMode") === "External") {
+                throw new Error("External worksheets are not supported.");
+              }
+              target = relationshipNodes[index].getAttribute("Target");
+              break;
+            }
+          }
+          if (!target) {
+            throw new Error("Could not locate the first worksheet in the Excel workbook.");
+          }
+          var sheetPath = resolveXlsxTarget(target);
+          return Promise.all([
+            readXlsxEntry(archive, sheetPath, false),
+            readXlsxEntry(archive, "xl/sharedStrings.xml", true)
+          ]);
+        }).then(function (parts) {
+          var worksheet = parseXlsxXml(parts[0], "worksheet XML");
+          var sharedStrings = [];
+          if (parts[1]) {
+            var sharedDocument = parseXlsxXml(parts[1], "shared strings XML");
+            var stringNodes = sharedDocument.getElementsByTagNameNS("*", "si");
+            for (var stringIndex = 0; stringIndex < stringNodes.length; stringIndex += 1) {
+              var textNodes = stringNodes[stringIndex].getElementsByTagNameNS("*", "t");
+              var text = "";
+              for (var textIndex = 0; textIndex < textNodes.length; textIndex += 1) {
+                text += textNodes[textIndex].textContent;
+              }
+              sharedStrings.push(text);
+            }
+          }
+          var rowNodes = worksheet.getElementsByTagNameNS("*", "row");
+          var rows = [];
+          for (var rowIndex = 0; rowIndex < rowNodes.length; rowIndex += 1) {
+            var cells = rowNodes[rowIndex].getElementsByTagNameNS("*", "c");
+            var values = [];
+            for (var cellIndex = 0; cellIndex < cells.length; cellIndex += 1) {
+              var columnIndex = xlsxCellColumn(cells[cellIndex].getAttribute("r"));
+              if (columnIndex >= 0) {
+                values[columnIndex] = xlsxCellText(cells[cellIndex], sharedStrings);
+              }
+            }
+            rows.push({
+              number: Number(rowNodes[rowIndex].getAttribute("r")) || rowIndex + 1,
+              values: values
+            });
+          }
+          var headerIndex = -1;
+          var keyColumn = -1;
+          var valueColumn = -1;
+          rows.some(function (row, index) {
+            var normalized = row.values.map(function (value) { return String(value || "").trim().toLowerCase(); });
+            keyColumn = normalized.indexOf("key");
+            valueColumn = normalized.indexOf("value");
+            if (keyColumn !== -1 && valueColumn !== -1 && keyColumn !== valueColumn) {
+              headerIndex = index;
+              return true;
+            }
+            return false;
+          });
+          if (headerIndex < 0) {
+            throw new Error("The first Excel worksheet must contain key and value columns. Start with the CSV template.");
+          }
+          var csvLines = ["key,value"];
+          for (var dataIndex = headerIndex + 1; dataIndex < rows.length; dataIndex += 1) {
+            var row = rows[dataIndex];
+            var key = String(row.values[keyColumn] || "").trim();
+            var value = String(row.values[valueColumn] || "").trim();
+            if (!key && !value) {
+              continue;
+            }
+            if (!key || !value) {
+              throw new Error("Excel worksheet row " + row.number + " must have both a key and a value.");
+            }
+            csvLines.push('"' + key.replace(/"/g, '""') + '","' + value.replace(/"/g, '""') + '"');
+          }
+          return parseLiveCsv(csvLines.join("\n"));
+        });
+      }
+
+      function parseLiveDataFile(fileName, content) {
+        var extension = fileName.slice(fileName.lastIndexOf(".")).toLowerCase();
+        var raw;
+        if (extension === ".csv") {
+          raw = parseLiveCsv(content);
+        } else if (extension === ".json") {
+          raw = JSON.parse(content.replace(/^\uFEFF/, ""));
+        } else if (extension === ".xlsx") {
+          return parseLiveXlsx(content).then(normalizeLiveData);
+        } else {
+          throw new Error("Choose an .xlsx, .json, or .csv data file.");
+        }
+        return Promise.resolve(normalizeLiveData(raw));
+      }
+
+      function readFileText(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(String(reader.result || "")); };
+          reader.onerror = function () { reject(reader.error || new Error("The selected file could not be read.")); };
+          reader.readAsText(file);
+        });
+      }
+
+      function readFileBuffer(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = function () { reject(reader.error || new Error("The selected file could not be read.")); };
+          reader.readAsArrayBuffer(file);
+        });
+      }
+
+      function readLiveFileContent(file) {
+        return file.name.slice(file.name.lastIndexOf(".")).toLowerCase() === ".xlsx"
+          ? readFileBuffer(file)
+          : readFileText(file);
+      }
+
+      function setDisplayedValues(selector, value) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), function (node) {
+          node.textContent = String(value);
+        });
+      }
+
+      function applyLiveDataToPage(data) {
+        var programs = data.registeredPrograms;
+        var diploma = data.registeredDiploma;
+        setDisplayedValues('[data-stat="programs"]', programs.programs);
+        setDisplayedValues('[data-stat="wtr"]', programs.wtr);
+        setDisplayedValues('[data-stat="ntr"]', programs.ntr);
+        Object.keys(programs.areas).forEach(function (area) {
+          setDisplayedValues('[data-program-area="' + area + '"]', programs.areas[area]);
+        });
+        setDisplayedValues('[data-mcc-metric="mcc"]', data.mccRpl.mcc);
+        setDisplayedValues('[data-mcc-metric="rpl"]', data.mccRpl.rpl);
+        Object.keys(data.mccRpl.areas).forEach(function (area) {
+          setDisplayedValues('[data-rpl-area="' + area + '"]', data.mccRpl.areas[area]);
+        });
+        Object.keys(diploma).forEach(function (key) {
+          if (key !== "quarterly" && key !== "semester") {
+            setDisplayedValues('[data-diploma-metric="' + key + '"]', diploma[key]);
+          }
+        });
+        setDisplayedValues('[data-diploma-semester="first"]', diploma.semester.first);
+        setDisplayedValues('[data-diploma-semester="second"]', diploma.semester.second);
+      }
+
+      function updateLiveDataLabels() {
+        var status = "Sample data · connect Excel (.xlsx), CSV, or JSON for live updates";
+        var state = "sample";
+        if (liveFileError) {
+          status = "Data file issue · previous figures are unchanged";
+          state = "error";
+        } else if (liveDataset && activeFileHandle) {
+          status = "Live · watching " + liveFileName + " (checks every 2 seconds)";
+          state = "watching";
+        } else if (liveDataset) {
+          status = "Loaded " + liveFileName + " · reconnect to resume live updates";
+          state = "loaded";
+        }
+        Array.prototype.forEach.call(document.querySelectorAll(".live-data-status"), function (node) {
+          node.textContent = status;
+          node.dataset.state = state;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-source-note]"), function (node) {
+          node.textContent = liveDataset
+            ? activeFileHandle ? "Live file data · refreshed automatically" : "Imported file data · reconnect for automatic refresh"
+            : "Sample figures · connect a file for automatic updates";
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-quarterly-note]"), function (node) {
+          var view = node.closest("[data-dashboard-view]");
+          var series = view && view.id === "registered-programs" ? ["registeredPrograms:wtr", "registeredPrograms:ntr"]
+            : view && view.id === "mcc-rpl" ? ["mccRpl:mcc", "mccRpl:rpl"]
+              : ["registeredDiploma:enrolled", "registeredDiploma:graduate"];
+          var available = series.filter(function (item) {
+            var pair = item.split(":");
+            return hasQuarterSeries(pair[0], pair[1]);
+          }).length;
+          node.textContent = available === series.length && liveDataset
+            ? activeFileHandle ? "Live quarterly data" : "Imported quarterly data"
+            : available ? "Some quarterly values estimated" : "Quarterly split estimated";
+        });
+        period.disabled = !!liveDataset;
+      }
+
+      function persistLiveData(dataset, fileName) {
+        liveDataset = dataset;
+        liveFileName = fileName;
+        liveFileError = "";
+        dashboardState.liveData = dataset;
+        dashboardState.liveDataFileName = fileName;
+        applyLiveDataToPage(dataset);
+        ["registered-programs", "mcc-rpl", "registered-diploma"].forEach(persistDashboardEdits);
+        updateDashboardCharts();
+        saveDashboardState();
+      }
+
+      function reportLiveFileError(error, stopWatching) {
+        liveFileError = error && error.message ? error.message : String(error);
+        if (stopWatching) {
+          stopLiveFileWatch();
+        }
+        updateLiveDataLabels();
+        showNotice("Live data file error: " + liveFileError);
+      }
+
+      function stopLiveFileWatch() {
+        if (liveFilePollTimer !== null) {
+          window.clearInterval(liveFilePollTimer);
+          liveFilePollTimer = null;
+        }
+        activeFileHandle = null;
+        lastFileSignature = "";
+      }
+
+      function refreshLiveFile() {
+        var handle = activeFileHandle;
+        if (!handle) {
+          return Promise.resolve(false);
+        }
+        return handle.getFile().then(function (file) {
+          var signature = file.lastModified + ":" + file.size;
+          if (signature === lastFileSignature) {
+            updateLiveDataLabels();
+            return false;
+          }
+          lastFileSignature = signature;
+          return readLiveFileContent(file).then(function (content) {
+            return parseLiveDataFile(file.name, content);
+          }).then(function (data) {
+            persistLiveData(data, file.name);
+            return true;
+          }).catch(function (error) {
+            reportLiveFileError(error, false);
+            return false;
+          });
+        }).catch(function (error) {
+          reportLiveFileError(error, true);
+          return false;
+        });
+      }
+
+      function connectLiveData() {
+        if (typeof window.showOpenFilePicker !== "function") {
+          liveFileInput.click();
+          return;
+        }
+        window.showOpenFilePicker({
+          multiple: false,
+          types: [{
+            description: "UTPRAS live data (Excel, JSON, or CSV)",
+            accept: {
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+              "application/json": [".json"],
+              "text/csv": [".csv"]
+            }
+          }]
+        }).then(function (handles) {
+          if (!handles || !handles.length) {
+            return;
+          }
+          stopLiveFileWatch();
+          activeFileHandle = handles[0];
+          liveFileName = activeFileHandle.name;
+          liveFileError = "";
+          updateLiveDataLabels();
+          return refreshLiveFile().then(function () {
+            if (activeFileHandle) {
+              liveFilePollTimer = window.setInterval(refreshLiveFile, 2000);
+            }
+          });
+        }).catch(function (error) {
+          if (error && error.name === "AbortError") {
+            return;
+          }
+          reportLiveFileError(error, false);
+        });
+      }
+
+      function downloadLiveCsvTemplate() {
+        var lines = ["key,value"];
+        liveBaseFields.forEach(function (field) {
+          lines.push(field[0] + "," + field[1]);
+        });
+        liveSeriesDefaults.forEach(function (series) {
+          series.values.forEach(function (value, index) {
+            lines.push(series.path + ".q" + (index + 1) + "," + value);
+          });
+        });
+        var url = window.URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = "utpras-live-data-template.csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function editableTextNodes(container) {
+        return Array.prototype.slice.call(container.querySelectorAll(
+          "h1, h2, h3, p, span, strong, td, th, label, small, .eyebrow, .stat-label, .stat-number, .program-label, .program-value, .registered-kpi-label, .registered-kpi-number, .registered-kpi-caption, .diploma-count-label, .diploma-count-value, .diploma-outcome-title, .diploma-outcome-period, .diploma-outcome-total"
+        )).filter(function (node) {
+          return node.children.length === 0 &&
+            node.textContent.trim().length > 0 &&
+            node.namespaceURI !== "http://www.w3.org/2000/svg" &&
+            !node.closest(".dashboard-page-tools, .quarter-legend, .series-color-note, .mini-bars") &&
+            !node.matches("[data-source-note], [data-quarterly-note], [data-axis-label], [data-program-percent], [data-rpl-area-count], .quarter-label");
+        });
+      }
+
+      function applySavedTextEdits(container, key) {
+        var savedEdits = dashboardState.edits[key];
+        if (!Array.isArray(savedEdits)) {
+          return;
+        }
+        editableTextNodes(container).forEach(function (node, index) {
+          if (typeof savedEdits[index] === "string") {
+            node.textContent = savedEdits[index];
+          }
+        });
+      }
+
+      function customPanelsFor(dashboardId) {
+        var panels = dashboardState.customPanels[dashboardId];
+        if (!Array.isArray(panels)) {
+          dashboardState.customPanels[dashboardId] = [];
+          return dashboardState.customPanels[dashboardId];
+        }
+        dashboardState.customPanels[dashboardId] = panels.filter(function (panel) {
+          return panel && typeof panel.id === "string";
+        });
+        return dashboardState.customPanels[dashboardId];
+      }
+
+      function customPanelKey(dashboardId, panelId) {
+        return dashboardId + "-panel-custom-" + panelId;
+      }
+
+      function nextCustomAreaId(prefix) {
+        return prefix + "-" + Date.now().toString(36) + "-" + (++customPanelCounter).toString(36);
+      }
+
+      function createCustomProgramAreaRow(area) {
+        var row = document.createElement("div");
+        row.className = "program-row custom-program-area-row";
+        row.dataset.customProgramAreaId = area.id;
+        var label = document.createElement("span");
+        label.className = "program-label";
+        label.textContent = area.label || "New program area";
+        var track = document.createElement("div");
+        track.className = "bar-track";
+        var fill = document.createElement("div");
+        fill.className = "bar-fill";
+        track.appendChild(fill);
+        var values = document.createElement("div");
+        values.className = "program-value-wrap";
+        var value = document.createElement("span");
+        value.className = "program-value";
+        value.textContent = typeof area.value === "string" ? area.value : "0";
+        var percent = document.createElement("span");
+        percent.className = "program-percent";
+        percent.setAttribute("data-program-percent", "");
+        percent.textContent = "0%";
+        values.appendChild(value);
+        values.appendChild(percent);
+        row.appendChild(label);
+        row.appendChild(track);
+        row.appendChild(values);
+        return row;
+      }
+
+      function createCustomRplAreaRow(area) {
+        var row = document.createElement("tr");
+        row.className = "custom-rpl-area-row";
+        row.dataset.customRplAreaId = area.id;
+        var label = document.createElement("td");
+        label.className = "custom-rpl-area-label";
+        label.textContent = area.label || "New program area";
+        var value = document.createElement("td");
+        value.className = "custom-rpl-area-value";
+        value.textContent = typeof area.value === "string" ? area.value : "0";
+        var statusCell = document.createElement("td");
+        var status = document.createElement("span");
+        status.className = "status-pill custom-rpl-area-status";
+        status.textContent = area.status || "Active";
+        statusCell.appendChild(status);
+        row.appendChild(label);
+        row.appendChild(value);
+        row.appendChild(statusCell);
+        return row;
+      }
+
+      function renderCustomProgramAreas(dashboard) {
+        var list = dashboard.querySelector(".program-areas-panel .program-list");
+        if (!list) {
+          return;
+        }
+        dashboardState.customProgramAreas = dashboardState.customProgramAreas.filter(function (area) {
+          return area && typeof area.id === "string";
+        });
+        dashboardState.customProgramAreas.forEach(function (area) {
+          list.appendChild(createCustomProgramAreaRow(area));
+        });
+      }
+
+      function updateRplAreaCount(dashboard) {
+        var body = dashboard.querySelector(".authority-table tbody");
+        var count = dashboard.querySelector("[data-rpl-area-count]");
+        if (body && count) {
+          count.textContent = body.querySelectorAll("tr").length + " program areas";
+        }
+      }
+
+      function renderCustomRplAreas(dashboard) {
+        var body = dashboard.querySelector(".authority-table tbody");
+        if (!body) {
+          return;
+        }
+        dashboardState.customRplAreas = dashboardState.customRplAreas.filter(function (area) {
+          return area && typeof area.id === "string";
+        });
+        dashboardState.customRplAreas.forEach(function (area) {
+          body.appendChild(createCustomRplAreaRow(area));
+        });
+        updateRplAreaCount(dashboard);
+      }
+
+      function addProgramArea(dashboardId) {
+        var dashboard = document.getElementById(dashboardId);
+        var isRplArea = dashboardId === "mcc-rpl";
+        var area = {
+          id: nextCustomAreaId(isRplArea ? "rpl" : "program"),
+          label: "New program area",
+          value: "0",
+          status: "Active"
+        };
+        var row;
+        var container;
+        var areas;
+        if (isRplArea) {
+          container = dashboard.querySelector(".authority-table tbody");
+          areas = dashboardState.customRplAreas;
+          row = createCustomRplAreaRow(area);
+        } else {
+          container = dashboard.querySelector(".program-areas-panel .program-list");
+          areas = dashboardState.customProgramAreas;
+          row = createCustomProgramAreaRow(area);
+        }
+        if (!container) {
+          showNotice("The program area panel is not available on this dashboard.");
+          return;
+        }
+        areas.push(area);
+        container.appendChild(row);
+        if (!saveDashboardState()) {
+          areas.pop();
+          row.remove();
+          updateRplAreaCount(dashboard);
+          updateDashboardCharts();
+          return;
+        }
+        updateRplAreaCount(dashboard);
+        updateDashboardCharts();
+        startDashboardEditing(dashboard);
+        (isRplArea ? row.querySelector(".custom-rpl-area-label") : row.querySelector(".program-label")).focus();
+      }
+
+      function createCustomPanelCard(dashboardId, panel) {
+        var card = document.createElement("article");
+        card.className = "card panel custom-panel";
+        card.dataset.panelKey = customPanelKey(dashboardId, panel.id);
+        card.dataset.customPanelId = panel.id;
+        var heading = document.createElement("h2");
+        heading.className = "panel-title custom-panel-title";
+        heading.textContent = typeof panel.title === "string" ? panel.title : "New panel";
+        var body = document.createElement("p");
+        body.className = "custom-panel-body";
+        body.textContent = typeof panel.body === "string" ? panel.body : "Add your content here.";
+        card.appendChild(heading);
+        card.appendChild(body);
+        applySavedTextEdits(card, card.dataset.panelKey);
+        return card;
+      }
+
+      function addPanelControls() {
+        ["registered-programs", "mcc-rpl", "registered-diploma"].forEach(function (dashboardId) {
+          var dashboard = document.getElementById(dashboardId);
+          if (dashboardId === "registered-programs") {
+            renderCustomProgramAreas(dashboard);
+          } else if (dashboardId === "mcc-rpl") {
+            renderCustomRplAreas(dashboard);
+          }
+          var welcome = dashboard.querySelector(".welcome");
+          var pageTools = document.createElement("div");
+          pageTools.className = "dashboard-page-tools";
+          var editButton = document.createElement("button");
+          editButton.type = "button";
+          editButton.className = "dashboard-action dashboard-edit";
+          editButton.dataset.editDashboard = dashboardId;
+          editButton.textContent = "Edit all";
+          var cancelButton = document.createElement("button");
+          cancelButton.type = "button";
+          cancelButton.className = "dashboard-action dashboard-cancel";
+          cancelButton.dataset.cancelDashboardEdit = dashboardId;
+          cancelButton.textContent = "Cancel";
+          cancelButton.hidden = true;
+          var addButton = document.createElement("button");
+          addButton.type = "button";
+          addButton.className = "dashboard-action dashboard-add";
+          addButton.dataset.addPanel = dashboardId;
+          addButton.textContent = "Add panel";
+          var deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "dashboard-action dashboard-delete";
+          deleteButton.dataset.openPanelDelete = dashboardId;
+          deleteButton.textContent = "Delete panel";
+          var connectButton = document.createElement("button");
+          connectButton.type = "button";
+          connectButton.className = "live-data-connect";
+          connectButton.dataset.connectLiveData = "true";
+          connectButton.textContent = "Connect live data";
+          connectButton.title = "Import an Excel workbook with key and value columns on its first worksheet, or choose CSV or JSON.";
+          var templateButton = document.createElement("button");
+          templateButton.type = "button";
+          templateButton.className = "live-data-template";
+          templateButton.dataset.downloadLiveTemplate = "true";
+          templateButton.textContent = "CSV template";
+          templateButton.title = "Open this template in Excel, update the values, and save it as .xlsx or .csv.";
+          var resetButton = document.createElement("button");
+          resetButton.type = "button";
+          resetButton.className = "dashboard-reset";
+          resetButton.dataset.resetDashboard = dashboardId;
+          resetButton.textContent = "Restore dashboard";
+          var liveStatus = document.createElement("span");
+          liveStatus.className = "live-data-status";
+          liveStatus.setAttribute("role", "status");
+          liveStatus.setAttribute("aria-live", "polite");
+          pageTools.appendChild(editButton);
+          pageTools.appendChild(cancelButton);
+          pageTools.appendChild(addButton);
+          pageTools.appendChild(deleteButton);
+          pageTools.appendChild(connectButton);
+          pageTools.appendChild(templateButton);
+          pageTools.appendChild(resetButton);
+          pageTools.appendChild(liveStatus);
+          welcome.appendChild(pageTools);
+
+          applySavedTextEdits(welcome, dashboardId + "-welcome");
+          var cards = Array.prototype.slice.call(dashboard.querySelectorAll(".card"));
+          cards.forEach(function (card, index) {
+            var panelKey = dashboardId + "-panel-" + (index + 1);
+            card.dataset.panelKey = panelKey;
+            applySavedTextEdits(card, panelKey);
+
+            if (dashboardState.deletedDashboards.indexOf(dashboardId) !== -1 || dashboardState.deleted.indexOf(panelKey) !== -1) {
+              card.remove();
+            }
+          });
+
+          var customPanelList = document.createElement("div");
+          customPanelList.className = "custom-panel-list";
+          dashboard._customPanelList = customPanelList;
+          customPanelsFor(dashboardId).forEach(function (panel) {
+            customPanelList.appendChild(createCustomPanelCard(dashboardId, panel));
+          });
+          dashboard.appendChild(customPanelList);
+        });
+      }
+
+      function updateDashboardEditControls(dashboard, editing) {
+        dashboard.querySelector("[data-edit-dashboard]").textContent = editing ? "Save changes" : "Edit all";
+        dashboard.querySelector("[data-cancel-dashboard-edit]").hidden = !editing;
+        ["[data-add-panel]", "[data-add-program-area]", "[data-open-panel-delete]", "[data-reset-dashboard]", "[data-connect-live-data]", "[data-download-live-template]"].forEach(function (selector) {
+          var control = dashboard.querySelector(selector);
+          if (control) {
+            control.disabled = editing;
+          }
+        });
+      }
+
+      function startDashboardEditing(dashboard) {
+        if (dashboard._editingNodes) {
+          return;
+        }
+        var nodes = editableTextNodes(dashboard);
+        dashboard._editingNodes = nodes;
+        dashboard._editBackup = nodes.map(function (node) { return node.textContent; });
+        nodes.forEach(function (node) {
+          node.contentEditable = "true";
+          node.spellcheck = false;
+        });
+        updateDashboardEditControls(dashboard, true);
+        showNotice("Edit any dashboard text or figure, then save. Charts update from their figures.");
+      }
+
+      function finishDashboardEditing(dashboard, cancel) {
+        var nodes = dashboard._editingNodes;
+        if (!nodes) {
+          return;
+        }
+        if (cancel) {
+          nodes.forEach(function (node, index) {
+            node.textContent = dashboard._editBackup[index];
+            syncMetricPeers(node);
+          });
+        }
+        nodes.forEach(function (node) {
+          node.removeAttribute("contenteditable");
+        });
+        delete dashboard._editingNodes;
+        delete dashboard._editBackup;
+        updateDashboardEditControls(dashboard, false);
+        updateDashboardCharts();
+      }
+
+      function addCustomPanel(dashboardId) {
+        var dashboard = document.getElementById(dashboardId);
+        var panel = {
+          id: Date.now().toString(36) + "-" + (++customPanelCounter).toString(36),
+          title: "New panel",
+          body: "Add your content here."
+        };
+        var panels = customPanelsFor(dashboardId);
+        panels.push(panel);
+        var card = createCustomPanelCard(dashboardId, panel);
+        dashboard._customPanelList.appendChild(card);
+        if (!saveDashboardState()) {
+          panels.pop();
+          card.remove();
+          return;
+        }
+        startDashboardEditing(dashboard);
+        card.querySelector(".custom-panel-title").focus();
+      }
+
+      function panelDeleteLabel(card, index) {
+        var title = card.querySelector(".custom-panel-title, .panel-title, .diploma-outcome-title, .stat-label, .registered-kpi-label, .diploma-count-label, h2, h3");
+        return title && title.textContent.trim() ? title.textContent.trim() : "Panel " + (index + 1);
+      }
+
+      function openPanelDeleteDialog(dashboardId, triggerButton) {
+        var dashboard = document.getElementById(dashboardId);
+        var cards = Array.prototype.slice.call(dashboard.querySelectorAll(".card[data-panel-key]"));
+        if (!cards.length) {
+          showNotice("There are no panels to delete on this dashboard.");
+          return;
+        }
+        if (activePanelDeleteDialog && activePanelDeleteDialog.open) {
+          activePanelDeleteDialog.close();
+        }
+
+        var dialog = document.createElement("dialog");
+        dialog.className = "panel-delete-dialog";
+        dialog.setAttribute("aria-modal", "true");
+        dialog.setAttribute("aria-labelledby", "panel-delete-title-" + dashboardId);
+        dialog.setAttribute("aria-describedby", "panel-delete-help-" + dashboardId);
+        var heading = document.createElement("h2");
+        heading.id = "panel-delete-title-" + dashboardId;
+        heading.textContent = "Choose a panel to delete";
+        var help = document.createElement("p");
+        help.id = "panel-delete-help-" + dashboardId;
+        help.textContent = "Select one panel. The other panels in this dashboard will stay.";
+        var options = document.createElement("div");
+        options.className = "panel-delete-options";
+        var deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "dashboard-action panel-delete-submit";
+        deleteButton.textContent = "Delete selected panel";
+        deleteButton.disabled = true;
+        cards.forEach(function (card, index) {
+          var option = document.createElement("label");
+          option.className = "panel-delete-option";
+          var radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "panel-to-delete-" + dashboardId;
+          radio.value = card.dataset.panelKey;
+          radio.addEventListener("change", function () {
+            deleteButton.disabled = false;
+          });
+          var label = document.createElement("span");
+          label.textContent = panelDeleteLabel(card, index);
+          option.appendChild(radio);
+          option.appendChild(label);
+          options.appendChild(option);
+        });
+        var cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.className = "dashboard-action";
+        cancelButton.textContent = "Cancel";
+        var actions = document.createElement("div");
+        actions.className = "panel-delete-actions";
+        actions.appendChild(cancelButton);
+        actions.appendChild(deleteButton);
+        dialog.appendChild(heading);
+        dialog.appendChild(help);
+        dialog.appendChild(options);
+        dialog.appendChild(actions);
+
+        dialog.addEventListener("close", function () {
+          if (activePanelDeleteDialog === dialog) {
+            activePanelDeleteDialog = null;
+          }
+          dialog.remove();
+          if (document.body.contains(triggerButton)) {
+            triggerButton.focus();
+          }
+        });
+        cancelButton.addEventListener("click", function () {
+          dialog.close();
+        });
+        deleteButton.addEventListener("click", function () {
+          var selected = dialog.querySelector('input[type="radio"]:checked');
+          if (!selected) {
+            return;
+          }
+          var selectedCard = cards.filter(function (card) {
+            return card.dataset.panelKey === selected.value;
+          })[0];
+          if (!selectedCard) {
+            return;
+          }
+          var panelKey = selectedCard.dataset.panelKey;
+          var previousEdit = dashboardState.edits[panelKey];
+          var customPanelId = selectedCard.dataset.customPanelId;
+          var customPanels = customPanelsFor(dashboardId);
+          var customPanelIndex = -1;
+          var removedCustomPanel = null;
+          if (customPanelId) {
+            customPanelIndex = customPanels.findIndex(function (panel) {
+              return panel.id === customPanelId;
+            });
+            if (customPanelIndex !== -1) {
+              removedCustomPanel = customPanels.splice(customPanelIndex, 1)[0];
+            }
+          } else if (dashboardState.deleted.indexOf(panelKey) === -1) {
+            dashboardState.deleted.push(panelKey);
+          }
+          delete dashboardState.edits[panelKey];
+          if (!saveDashboardState()) {
+            if (customPanelId && removedCustomPanel) {
+              customPanels.splice(customPanelIndex, 0, removedCustomPanel);
+            } else if (!customPanelId) {
+              dashboardState.deleted = dashboardState.deleted.filter(function (key) {
+                return key !== panelKey;
+              });
+            }
+            if (previousEdit !== undefined) {
+              dashboardState.edits[panelKey] = previousEdit;
+            }
+            return;
+          }
+          var label = panelDeleteLabel(selectedCard, cards.indexOf(selectedCard));
+          selectedCard.remove();
+          dialog.close();
+          updateDashboardCharts();
+          showNotice('Deleted "' + label + '" from this dashboard.');
+        });
+
+        document.body.appendChild(dialog);
+        activePanelDeleteDialog = dialog;
+        dialog.showModal();
+        var firstRadio = dialog.querySelector('input[type="radio"]');
+        if (firstRadio) {
+          firstRadio.focus();
+        }
+      }
+
+      if (dashboardState.liveData) {
+        try {
+          liveDataset = normalizeLiveData(dashboardState.liveData);
+          liveFileName = typeof dashboardState.liveDataFileName === "string" ? dashboardState.liveDataFileName : "data file";
+        } catch (error) {
+          delete dashboardState.liveData;
+          delete dashboardState.liveDataFileName;
+          showNotice("Could not restore the saved live data: " + error.message);
+        }
+      }
+
+      liveFileInput = document.createElement("input");
+      liveFileInput.type = "file";
+      liveFileInput.accept = ".xlsx,.json,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json,text/csv";
+      liveFileInput.hidden = true;
+      document.body.appendChild(liveFileInput);
+
+      addPanelControls();
+      if (liveDataset) {
+        applyLiveDataToPage(liveDataset);
+      }
+      updateDashboardCharts();
+      liveFileInput.addEventListener("change", function () {
+        var file = liveFileInput.files && liveFileInput.files[0];
+        if (!file) {
+          return;
+        }
+        stopLiveFileWatch();
+        liveFileName = file.name;
+        liveFileError = "";
+        readLiveFileContent(file).then(function (content) {
+          return parseLiveDataFile(file.name, content);
+        }).then(function (dataset) {
+          persistLiveData(dataset, file.name);
+        }).catch(function (error) {
+          reportLiveFileError(error, false);
+        });
+        liveFileInput.value = "";
+      });
+
+      document.addEventListener("input", function (event) {
+        var node = event.target;
+        if (!node.isContentEditable) {
+          return;
+        }
+        if (liveDataset && node.matches("[data-stat], [data-mcc-metric], [data-diploma-metric], [data-program-area], [data-rpl-area], [data-diploma-semester]")) {
+          stopLiveFileWatch();
+          liveDataset = null;
+          liveFileName = "";
+          liveFileError = "";
+          delete dashboardState.liveData;
+          delete dashboardState.liveDataFileName;
+          showNotice("Manual edits paused live-file updates. Reconnect the file to resume.");
+        }
+        syncMetricPeers(node);
+        updateDashboardCharts();
+      });
+
+      document.addEventListener("click", function (event) {
+        var target = event.target.closest ? event.target : event.target.parentElement;
+        var connectButton = target.closest("[data-connect-live-data]");
+        if (connectButton) {
+          connectLiveData();
+          return;
+        }
+        var templateButton = target.closest("[data-download-live-template]");
+        if (templateButton) {
+          downloadLiveCsvTemplate();
+          return;
+        }
+        var resetButton = target.closest("[data-reset-dashboard]");
+        if (resetButton) {
+          var dashboardId = resetButton.dataset.resetDashboard;
+          if (!window.confirm("Restore the default panels and content for this dashboard?")) {
+            return;
+          }
+          var prefix = dashboardId + "-panel-";
+          dashboardState.deletedDashboards = dashboardState.deletedDashboards.filter(function (id) {
+            return id !== dashboardId;
+          });
+          dashboardState.deleted = dashboardState.deleted.filter(function (key) {
+            return key.indexOf(prefix) !== 0;
+          });
+          Object.keys(dashboardState.edits).forEach(function (key) {
+            if (key.indexOf(prefix) === 0 || key === dashboardId + "-welcome") {
+              delete dashboardState.edits[key];
+            }
+          });
+          dashboardState.customPanels[dashboardId] = [];
+          if (dashboardId === "registered-programs") {
+            dashboardState.customProgramAreas = [];
+          } else if (dashboardId === "mcc-rpl") {
+            dashboardState.customRplAreas = [];
+          }
+          if (saveDashboardState()) {
+            window.location.reload();
+          }
+          return;
+        }
+
+        var editButton = target.closest("[data-edit-dashboard]");
+        if (editButton) {
+          var dashboard = document.getElementById(editButton.dataset.editDashboard);
+          if (dashboard._editingNodes) {
+            persistDashboardEdits(dashboard.id);
+            if (saveDashboardState()) {
+              finishDashboardEditing(dashboard, false);
+              showNotice("Dashboard changes saved in this browser.");
+            }
+          } else {
+            startDashboardEditing(dashboard);
+          }
+          return;
+        }
+
+        var cancelEditButton = target.closest("[data-cancel-dashboard-edit]");
+        if (cancelEditButton) {
+          var cancelDashboard = document.getElementById(cancelEditButton.dataset.cancelDashboardEdit);
+          finishDashboardEditing(cancelDashboard, true);
+          return;
+        }
+
+        var addProgramAreaButton = target.closest("[data-add-program-area]");
+        if (addProgramAreaButton) {
+          addProgramArea(addProgramAreaButton.dataset.addProgramArea);
+          return;
+        }
+
+        var addPanelButton = target.closest("[data-add-panel]");
+        if (addPanelButton) {
+          addCustomPanel(addPanelButton.dataset.addPanel);
+          return;
+        }
+
+        var deletePanelButton = target.closest("[data-open-panel-delete]");
+        if (deletePanelButton) {
+          openPanelDeleteDialog(deletePanelButton.dataset.openPanelDelete, deletePanelButton);
+        }
+      });
+
+      var links = document.querySelectorAll(".nav-link, .mobile-nav a");
+      var views = document.querySelectorAll("[data-dashboard-view]");
+
+      function showDashboard() {
+        var target = window.location.hash.slice(1) || "registered-programs";
+        var selectedView = document.getElementById(target);
+        if (!selectedView || !selectedView.hasAttribute("data-dashboard-view")) {
+          target = "registered-programs";
+          selectedView = document.getElementById(target);
+        }
+
+        views.forEach(function (view) {
+          view.hidden = view !== selectedView;
+          view.classList.remove("is-entering");
+        });
+        void selectedView.offsetWidth;
+        selectedView.classList.add("is-entering");
+        links.forEach(function (link) {
+          var isActive = link.getAttribute("href") === "#" + target;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+        window.scrollTo(0, 0);
+      }
+
+      window.addEventListener("hashchange", showDashboard);
+      showDashboard();
+    }());
+  </script>
+</body>
+</html>
