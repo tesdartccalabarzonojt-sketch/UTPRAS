@@ -2091,6 +2091,7 @@
         var page = Math.max(0, Math.min(featureWorkbookPages[featureId] || 0, pageCount - 1));
         featureWorkbookPages[featureId] = page;
         status.textContent = sources.length + " workbook" + (sources.length === 1 ? "" : "s") + " loaded for this feature | showing " + source.fileName +
+          (source.updatedAt ? " | dashboard synced " + new Date(source.updatedAt).toLocaleTimeString("en-PH") : "") +
           (source.handle ? " | live sync every 2 seconds" : featureWorkbookFallbackMode[featureId]
             ? " | browser blocked live access; re-upload to refresh"
             : " | saved preview; reselect with file access for live sync");
@@ -2156,6 +2157,14 @@
         return "";
       }
 
+      function featureWorkbookIdentity(fileName) {
+        return String(fileName || "").trim().toLowerCase()
+          .replace(/\.xlsx$/i, "")
+          .replace(/\s*\(\d+\)\s*$/i, "")
+          .replace(/[-_ ](?:edited|updated|revised|latest|copy(?:[-_ ]?\d+)?)$/i, "")
+          .replace(/[^a-z0-9]/g, "");
+      }
+
       function importFeatureWorkbook(featureId, files, handles) {
         files = Array.prototype.slice.call(files || []);
         if (!files.length) { return; }
@@ -2180,6 +2189,7 @@
                   fileName: file.name,
                   handle: handles && handles[fileIndex] ? handles[fileIndex] : null,
                   signature: file.lastModified + ":" + file.size,
+                  updatedAt: Date.now(),
                   workbook: { sheets: parsed.workbook.sheets.map(function (sheet) {
                     return { name: sheet.name, rows: sheet.rows.map(function (row) {
                       return { number: row.number, values: row.values };
@@ -2205,7 +2215,7 @@
             featureWorkbooks[destination] = featureWorkbooks[destination] || [];
             destinations[destination].forEach(function (source) {
               var existingIndex = featureWorkbooks[destination].findIndex(function (existing) {
-                return existing.fileName.toLowerCase() === source.fileName.toLowerCase();
+                return featureWorkbookIdentity(existing.fileName) === featureWorkbookIdentity(source.fileName);
               });
               if (existingIndex < 0) {
                 existingIndex = featureWorkbooks[destination].length;
@@ -2238,10 +2248,7 @@
               return destinationLabels[destination] || destination;
             }).join(", ") + ". Their reports have been updated.";
           }
-          refreshReportingYears();
-          applyImportedWorkbookMappings();
-          saveFeatureWorkbooks();
-          Object.keys(destinations).forEach(renderFeatureWorkbook);
+          refreshFeatureWorkbookDashboard();
           startFeatureWorkbookPolling();
         }).catch(function (error) {
           if (status) { status.textContent = "Could not import workbook: " + error.message; }
@@ -2299,6 +2306,7 @@
                   throw new Error("The updated file is not a readable Excel workbook.");
                 }
                 item.source.signature = signature;
+                item.source.updatedAt = Date.now();
                 item.source.workbook = { sheets: parsed.workbook.sheets.map(function (sheet) {
                   return { name: sheet.name, rows: sheet.rows.map(function (row) {
                     return { number: row.number, values: row.values };
@@ -2315,10 +2323,7 @@
           });
         }, Promise.resolve()).then(function () {
           if (!Object.keys(changedFeatures).length) { return; }
-          refreshReportingYears();
-          applyImportedWorkbookMappings();
-          saveFeatureWorkbooks();
-          Object.keys(changedFeatures).forEach(renderFeatureWorkbook);
+          refreshFeatureWorkbookDashboard();
           Object.keys(changedFeatures).forEach(function (featureId) {
             var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
             var status = panel && panel.querySelector("[data-feature-workbook-status]");
@@ -2734,12 +2739,21 @@
         }
       }
 
+      function refreshFeatureWorkbookDashboard() {
+        refreshReportingYears();
+        applyImportedWorkbookMappings();
+        saveFeatureWorkbooks();
+        Object.keys(featureWorkbooks).forEach(function (featureId) {
+          renderFeatureWorkbook(featureId);
+        });
+      }
+
       function applyImportedWorkbookMappings() {
         var statuses = { "registered-programs": [], "mcc-rpl": [], "registered-diploma": [] };
         sectorWorkbookData = null;
         Object.keys(featureWorkbooks).forEach(function (featureId) {
           (featureWorkbooks[featureId] || []).slice().sort(function (left, right) {
-            return Number(workbookHasIssueDate(left)) - Number(workbookHasIssueDate(right));
+            return Number(left.updatedAt || 0) - Number(right.updatedAt || 0);
           }).forEach(function (source) {
             if (!statuses[featureId]) { statuses[featureId] = []; }
             applyWorkbookToFeature(source, statuses[featureId], featureId);
@@ -2759,6 +2773,7 @@
           saved[featureId] = featureWorkbooks[featureId].map(function (source) {
             return {
               fileName: source.fileName,
+              updatedAt: source.updatedAt || 0,
               sheets: source.workbook.sheets.map(function (sheet) {
                 return { name: sheet.name, rows: sheet.rows.map(function (row) {
                   return { number: row.number, values: row.values };
@@ -2884,9 +2899,8 @@
           if (removeButton) { removeButton.disabled = true; }
         }
         removeWorkbookMapping(featureId, removedSource);
-        saveFeatureWorkbooks();
-        refreshReportingYears();
-        applyImportedWorkbookMappings();
+        refreshFeatureWorkbookDashboard();
+        showNotice("Removed " + removedSource.fileName + ". The dashboard has been refreshed from the remaining workbooks.");
       }
 
       function restoreFeatureWorkbooks() {
@@ -2897,6 +2911,7 @@
             featureWorkbooks[featureId] = saved[featureId].map(function (source) {
               return {
                 fileName: String(source.fileName || "Imported workbook"),
+                updatedAt: Number(source.updatedAt) || 0,
                 workbook: { sheets: (source.sheets || []).map(function (sheet) {
                   return { name: String(sheet.name || "Worksheet"), rows: Array.isArray(sheet.rows) ? sheet.rows : [] };
                 }) }
