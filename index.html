@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b2854">
-  <title>utpras | Program dashboard</title>
+  <title>UTPRAS | Program dashboard</title>
   <style>
     :root {
       color-scheme: light;
@@ -62,6 +62,7 @@
       font-weight: 850;
       letter-spacing: -.8px;
     }
+    .brand-mark img { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fff; object-fit: cover; }
     .brand-name { font-size: 19px; font-weight: 800; letter-spacing: .2px; }
     .brand-caption { margin-top: 3px; color: #b8c9e5; font-size: 10px; letter-spacing: 1.15px; text-transform: uppercase; }
     .nav-label { padding: 0 13px 10px; color: #9eb4d5; font-size: 10px; font-weight: 750; letter-spacing: 1.4px; }
@@ -138,6 +139,8 @@
     .detail-stat span { display: block; color: var(--muted); font-size: 11px; }
     .detail-stat strong { display: block; margin-top: 8px; color: var(--navy); font-size: 26px; }
     .detail-note { margin: 0; color: #6b7a91; font-size: 12px; line-height: 1.7; }
+    .empty-data-hint { margin: 12px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .authority-table .empty-data-hint { padding: 18px; text-align: center; }
     .registry-table { width: 100%; margin-top: 18px; border-collapse: collapse; text-align: left; }
     .registry-table th, .registry-table td { padding: 12px 10px; border-bottom: 1px solid #eff2f6; font-size: 11px; }
     .registry-table th { color: #8390a3; font-weight: 650; }
@@ -310,6 +313,33 @@
     .live-data-status[data-state="loaded"] { color: #155eb7; }
     .live-data-status[data-state="watching"] { color: #148765; font-weight: 700; }
     .live-data-status[data-state="error"] { color: #a63c47; }
+    .workbook-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .workbook-tools select { min-height: 39px; max-width: min(420px, 100%); padding: 0 12px; border: 1px solid #dfe7f1; border-radius: 9px; background: #fff; color: var(--ink); font-size: 11px; }
+    .workbook-save { min-height: 39px; padding: 0 12px; border: 1px solid #1769d2; border-radius: 9px; background: #1769d2; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .workbook-save:disabled, .workbook-tools select:disabled { opacity: .55; cursor: not-allowed; }
+    .workbook-help { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .feature-workbook-panel { margin: 0 0 18px; }
+    .feature-workbook-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .feature-workbook-tools select { min-height: 39px; max-width: min(420px, 100%); padding: 0 12px; border: 1px solid #dfe7f1; border-radius: 9px; background: #fff; color: var(--ink); font-size: 11px; }
+    .feature-workbook-remove { min-height: 39px; padding: 0 11px; border: 1px solid #e5b9bd; border-radius: 9px; background: #fff8f8; color: #a63c47; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .feature-workbook-remove:disabled { opacity: .5; cursor: not-allowed; }
+    .feature-workbook-toggle { min-height: 34px; padding: 0 10px; border: 1px solid #d6e4f6; border-radius: 9px; background: #f5f9ff; color: var(--blue); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .feature-workbook-status { color: var(--muted); font-size: 12px; }
+    .feature-workbook-table { max-height: 420px; overflow: auto; margin-top: 14px; }
+    .feature-workbook-table table { min-width: 640px; }
+    .feature-workbook-table td { max-width: 280px; overflow-wrap: anywhere; }
+    .feature-workbook-pagination { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .workbook-table-scroll { max-width: 100%; overflow: auto; max-height: min(66vh, 760px); border: 1px solid var(--line); border-radius: 10px; }
+    .workbook-table { width: max-content; min-width: 100%; border-collapse: collapse; text-align: left; }
+    .workbook-table th, .workbook-table td { min-width: 150px; padding: 0; border-right: 1px solid #eff2f6; border-bottom: 1px solid #eff2f6; }
+    .workbook-table th { position: sticky; top: 0; z-index: 1; padding: 9px 10px; background: #f7f9fc; color: #718099; font-size: 10px; font-weight: 700; }
+    .workbook-table th:first-child, .workbook-table td:first-child { position: sticky; left: 0; z-index: 2; min-width: 60px; width: 60px; background: #f7f9fc; color: #718099; text-align: center; }
+    .workbook-table th:first-child { z-index: 3; }
+    .workbook-table td input { width: 100%; min-width: 150px; padding: 8px 10px; border: 0; background: #fff; color: #41536e; font-size: 11px; }
+    .workbook-table td input:focus { outline: 2px solid #78b4ff; outline-offset: -2px; }
+    .workbook-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 11px; }
+    .workbook-pagination button { min-height: 32px; padding: 0 10px; border: 1px solid #dfe7f1; border-radius: 8px; background: #fff; color: var(--blue); cursor: pointer; }
+    .workbook-pagination button:disabled { opacity: .5; cursor: not-allowed; }
     select:disabled { background-color: #f3f6fa; color: #7d8ba0; cursor: not-allowed; }
     .dashboard-view [contenteditable="true"] { border-radius: 3px; outline: 1px dashed #8cb8ee; outline-offset: 2px; cursor: text; }
     .dashboard-view [contenteditable="true"]:focus { outline: 2px solid #78b4ff; }
@@ -380,7 +410,7 @@
       height: 164px;
       place-items: center;
       border-radius: 50%;
-      background: conic-gradient(#1769d2 0 34%, #49a1e2 34% 59%, #86c3e9 59% 77%, #f2b84b 77% 89%, #dce7f4 89% 100%);
+      background: conic-gradient(#dce7f4 0% 100%);
     }
     .donut::before { position: absolute; width: 112px; height: 112px; border-radius: 50%; background: #fff; content: ""; }
     .donut-center { position: relative; z-index: 1; text-align: center; }
@@ -394,6 +424,16 @@
 
     .bottom-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, .92fr); gap: 18px; margin-top: 18px; }
     .program-list { display: grid; gap: 17px; margin-top: 20px; }
+    .imported-program-scroll { max-height: min(62vh, 560px); overflow: auto; border: 1px solid #e8edf4; border-radius: 10px; overscroll-behavior: contain; }
+    .imported-program-summary { margin: 0 0 9px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .imported-program-table { width: 100%; min-width: 520px; border-collapse: collapse; }
+    .imported-program-table th { position: sticky; top: 0; z-index: 2; background: #f7f9fc; }
+    .imported-program-table th, .imported-program-table td { padding: 9px 11px; text-align: left; }
+    .imported-program-table td { overflow-wrap: anywhere; }
+    .sector-row { min-width: 0; }
+    .sector-name { min-width: 0; }
+    .sector-name > span { min-width: 0; overflow-wrap: anywhere; }
+    .sector-row > strong { flex: 0 0 auto; white-space: nowrap; }
     .program-row { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(90px, 1.8fr) 48px; align-items: center; gap: 13px; }
     .program-label { overflow: hidden; color: #556680; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
     .bar-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf2f8; }
@@ -468,6 +508,7 @@
       .registered-overview { grid-template-columns: 1fr; gap: 13px; padding: 13px; }
       .registered-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .registered-lower-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 13px; }
+      .imported-program-scroll { max-height: min(54vh, 440px); }
       .registered-report { min-height: 0; }
       .registered-report .panel-heading { flex-wrap: wrap; }
       .registered-report .panel-heading > div { min-width: 0; }
@@ -491,7 +532,7 @@
         bottom: 0;
         left: 0;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         padding: 7px 5px max(7px, env(safe-area-inset-bottom));
         border-top: 1px solid #e5ebf3;
         background: rgba(255,255,255,.97);
@@ -534,15 +575,16 @@
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Main navigation">
-      <a class="brand" href="#registered-programs" aria-label="utpras dashboard">
-        <span class="brand-mark" aria-hidden="true">UT</span>
-        <span><span class="brand-name">utpras</span><span class="brand-caption">Program monitoring</span></span>
+      <a class="brand" href="#registered-programs" aria-label="UTPRAS dashboard">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/tesda-logo.png" alt=""></span>
+        <span><span class="brand-name">UTPRAS</span><span class="brand-caption">UTPRAS</span></span>
       </a>
       <div class="nav-label">WORKSPACE</div>
       <nav class="nav-list">
         <a class="nav-link active" href="#registered-programs" aria-current="page"><span class="nav-icon" aria-hidden="true">▤</span>Registered Programs</a>
         <a class="nav-link" href="#mcc-rpl"><span class="nav-icon" aria-hidden="true">▣</span>MCC and RPL</a>
         <a class="nav-link" href="#registered-diploma"><span class="nav-icon" aria-hidden="true">▧</span>Registered Diploma</a>
+        <a class="nav-link" href="#excel-data"><span class="nav-icon" aria-hidden="true">▦</span>Excel Database</a>
       </nav>
       <div class="sidebar-bottom">
         <div class="help-card">
@@ -550,28 +592,20 @@
           <p>Get help understanding your program monitoring dashboard.</p>
           <a href="mailto:support@utpras.example">Contact support&nbsp; →</a>
         </div>
-        <div class="sidebar-foot">© 2026 utpras · Regional training overview</div>
+        <div class="sidebar-foot">© 2026 UTPRAS · Regional training overview</div>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <a class="mobile-brand" href="#registered-programs" aria-label="utpras dashboard"><span class="brand-mark" aria-hidden="true">UT</span>utpras</a>
+        <a class="mobile-brand" href="#registered-programs" aria-label="UTPRAS dashboard"><span class="brand-mark" aria-hidden="true"><img src="assets/tesda-logo.png" alt=""></span>UTPRAS</a>
         <div class="crumb">Workspace&nbsp; / &nbsp;<strong>Dashboard</strong></div>
         <div class="top-actions">
           <label class="select-wrap">
             <span class="sr-only" hidden>Reporting period</span>
-            <select id="period" aria-label="Reporting period">
-              <option value="2026">Reporting year: 2026</option>
-              <option value="2025">Reporting year: 2025</option>
-              <option value="2024">Reporting year: 2024</option>
-            </select>
+            <select id="period" aria-label="Reporting year"></select>
           </label>
           <span class="today" id="current-date"></span>
-          <div class="profile" aria-label="Signed in as Dashboard Admin">
-            <span class="avatar" aria-hidden="true">DA</span>
-            <span><span class="profile-name">Dashboard Admin</span><span class="profile-role">Program office</span></span>
-          </div>
         </div>
       </header>
 
@@ -584,27 +618,36 @@
               <p>RTC – Calabarzon program registered monitoring report.</p>
             </div>
           </div>
+          <article class="card panel feature-workbook-panel" data-feature-workbook="registered-programs">
+            <div class="panel-heading"><div><h2 class="panel-title">Registered Programs workbooks</h2><p class="panel-subtitle">Add ALL REGISTERED PROGRAMS, REGISTERED PROGRAMS, CTPR, and Industry Sectors workbooks here.</p></div>
+              <button type="button" class="feature-workbook-toggle" data-toggle-workbook-content="registered-programs-workbook-content" aria-controls="registered-programs-workbook-content" aria-expanded="true">Hide workbooks</button>
+            </div>
+            <div id="registered-programs-workbook-content" data-workbook-content>
+              <div class="feature-workbook-tools"><button type="button" class="live-data-connect" data-import-feature-workbook="registered-programs">Add Excel workbook</button><select aria-label="Registered Programs workbook" data-feature-book disabled><option>No workbook loaded</option></select><select aria-label="Registered Programs worksheet" data-feature-sheet disabled><option>Choose a workbook first</option></select><button type="button" class="feature-workbook-remove" data-remove-feature-workbook="registered-programs" disabled>Remove selected workbook</button></div>
+              <p class="feature-workbook-status" data-feature-workbook-status role="status" aria-live="polite">No workbook imported for Registered Programs.</p><p class="feature-workbook-status" data-feature-mapping-status></p><div class="feature-workbook-table" data-feature-workbook-table></div>
+            </div>
+          </article>
           <section class="registered-overview" aria-label="Registered program summary and monitoring report">
             <div class="stats registered-summary" aria-label="Program summary">
               <article class="card stat-card">
-                <div class="stat-top"><span class="stat-label">No. of registered programs</span><span class="stat-icon" aria-hidden="true">▤</span></div>
-                <div class="stat-number" data-stat="programs">128</div>
-                <div class="stat-foot"><span class="trend">↑ 8.4%</span><span>compared with last year</span></div>
+                <div class="stat-top"><span class="stat-label">Registered programs</span><span class="stat-icon" aria-hidden="true">▤</span></div>
+                <div class="stat-number" data-stat="programs">—</div>
+                <div class="stat-foot"><span>Records in the registered programs workbooks</span></div>
               </article>
               <article class="card stat-card">
                 <div class="stat-top"><span class="stat-label">No. of WTR</span><span class="stat-icon" aria-hidden="true">✓</span></div>
-                <div class="stat-number" data-stat="wtr">74</div>
+                <div class="stat-number" data-stat="wtr">—</div>
                 <div class="stat-foot"><span>With training regulations</span></div>
               </article>
               <article class="card stat-card">
                 <div class="stat-top"><span class="stat-label">No. of NTR</span><span class="stat-icon" aria-hidden="true">◇</span></div>
-                <div class="stat-number" data-stat="ntr">54</div>
+                <div class="stat-number" data-stat="ntr">—</div>
                 <div class="stat-foot"><span>Without training regulations</span></div>
               </article>
             </div>
             <article class="card panel registered-monitoring">
               <div class="panel-heading">
-                <div><h2 class="panel-title">RTC – Calabarzon program registered monitoring report</h2><p class="panel-subtitle">Program registrations by quarter</p></div>
+                <div><h2 class="panel-title">RTC – Calabarzon program registered monitoring report</h2><p class="panel-subtitle">Summary of programs in the uploaded workbooks</p></div>
                 <div class="chart-legend">
                   <div class="legend quarter-legend" aria-label="Quarter color legend">
                     <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
@@ -616,42 +659,31 @@
               <div class="chart-wrap">
                 <svg class="chart-svg" data-live-chart="registered-programs" viewBox="0 0 680 235" role="img" aria-labelledby="chart-title chart-desc">
                   <title id="chart-title">Quarterly program registration trend</title>
-                  <desc id="chart-desc">Illustrative quarterly registration trends for programs with and without training regulations.</desc>
+                  <desc id="chart-desc">No dashboard data has been entered.</desc>
                   <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
                   <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
                   <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
-                  <text data-axis-label x="12" y="28">40</text><text data-axis-label x="12" y="70">30</text><text data-axis-label x="12" y="112">20</text><text data-axis-label x="12" y="154">10</text><text data-axis-label x="19" y="196">0</text>
+                  <text data-axis-label x="12" y="28"></text><text data-axis-label x="12" y="70"></text><text data-axis-label x="12" y="112"></text><text data-axis-label x="12" y="154"></text><text data-axis-label x="19" y="196"></text>
                   <g class="chart-bars" aria-hidden="true"></g>
                   <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
                 </svg>
               </div>
-              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+              <div class="report-footer"><span data-source-note>No figures entered yet</span><span data-quarterly-note>No quarterly data</span></div>
             </article>
           </section>
           <section class="registered-lower-grid" aria-label="Training programs and industry sectors">
             <article class="card panel program-areas-panel">
-              <div class="panel-heading"><div><h2 class="panel-title">Certificate of training programs registered</h2><p class="panel-subtitle">Most represented program areas</p></div><button type="button" class="area-add-button" data-add-program-area="registered-programs">Add program area</button></div>
-              <div class="program-list">
-                <div class="program-row"><span class="program-label">Tourism &amp; hospitality</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="tourism">32</span><span class="program-percent" data-program-percent>0%</span></div></div>
-                <div class="program-row"><span class="program-label">Information technology</span><div class="bar-track"><div class="bar-fill" style="width:67%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="ict">26</span><span class="program-percent" data-program-percent>0%</span></div></div>
-                <div class="program-row"><span class="program-label">Construction &amp; trades</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="construction">21</span><span class="program-percent" data-program-percent>0%</span></div></div>
-                <div class="program-row"><span class="program-label">Agriculture &amp; fisheries</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="agriculture">15</span><span class="program-percent" data-program-percent>0%</span></div></div>
-                <div class="program-row"><span class="program-label">Other program areas</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><div class="program-value-wrap"><span class="program-value" data-program-area="other">11</span><span class="program-percent" data-program-percent>0%</span></div></div>
-              </div>
-              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span>Top program areas</span></div>
+              <div class="panel-heading"><div><h2 class="panel-title">Certificate of training programs registered</h2><p class="panel-subtitle">Program titles and WTR/NTR status from the registered program workbooks</p></div></div>
+              <div class="program-list"><p class="empty-data-hint" data-empty-program-areas>No program records imported yet.</p></div>
+              <div class="report-footer"><span data-source-note>No figures entered yet</span><span>Program areas</span></div>
             </article>
             <article class="card panel">
               <div class="panel-heading"><div><h2 class="panel-title">Industry sectors</h2><p class="panel-subtitle">Registered programs by sector</p></div></div>
               <div class="sector-body">
-                <div class="donut" role="img" aria-label="Industry sector distribution: Tourism 34%, ICT 25%, Construction 18%, Agriculture and other 23%">
-                  <div class="donut-center"><strong data-sector-total>128</strong><span>programs</span></div>
+                <div class="donut" role="img" aria-label="No industry sector data has been entered.">
+                  <div class="donut-center"><strong data-sector-total>—</strong><span>programs</span></div>
                 </div>
-                <div class="sector-legend">
-                  <div class="sector-row"><span class="sector-name"><i class="sector-key"></i><span>Tourism &amp; hospitality</span></span><strong>34%</strong></div>
-                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#49a1e2"></i><span>ICT &amp; digital</span></span><strong>25%</strong></div>
-                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#86c3e9"></i><span>Construction</span></span><strong>18%</strong></div>
-                  <div class="sector-row"><span class="sector-name"><i class="sector-key" style="background:#f2b84b"></i><span>Agriculture &amp; other</span></span><strong>23%</strong></div>
-                </div>
+                <div class="sector-legend"><p class="empty-data-hint">No sector data yet.</p></div>
               </div>
             </article>
           </section>
@@ -665,10 +697,19 @@
               <p>Monitor micro-credential and recognition of prior learning programs.</p>
             </div>
           </div>
+          <article class="card panel feature-workbook-panel" data-feature-workbook="mcc-rpl">
+            <div class="panel-heading"><div><h2 class="panel-title">MCC / RPL workbooks</h2><p class="panel-subtitle">Add MICRO CREDENTIAL RECOGNITION and RPL workbooks here.</p></div>
+              <button type="button" class="feature-workbook-toggle" data-toggle-workbook-content="mcc-rpl-workbook-content" aria-controls="mcc-rpl-workbook-content" aria-expanded="true">Hide workbooks</button>
+            </div>
+            <div id="mcc-rpl-workbook-content" data-workbook-content>
+              <div class="feature-workbook-tools"><button type="button" class="live-data-connect" data-import-feature-workbook="mcc-rpl">Add Excel workbook</button><select aria-label="MCC / RPL workbook" data-feature-book disabled><option>No workbook loaded</option></select><select aria-label="MCC / RPL worksheet" data-feature-sheet disabled><option>Choose a workbook first</option></select><button type="button" class="feature-workbook-remove" data-remove-feature-workbook="mcc-rpl" disabled>Remove selected workbook</button></div>
+              <p class="feature-workbook-status" data-feature-workbook-status role="status" aria-live="polite">No workbook imported for MCC / RPL.</p><p class="feature-workbook-status" data-feature-mapping-status></p><div class="feature-workbook-table" data-feature-workbook-table></div>
+            </div>
+          </article>
           <div class="registered-program-layout">
             <article class="card panel registered-report">
               <div class="panel-heading">
-                <div><h2 class="panel-title" id="mcc-report-title">Micro-credential recognition monitoring report</h2><p class="panel-subtitle">Quarterly program activity · 2026</p></div>
+                <div><h2 class="panel-title" id="mcc-report-title">Micro-credential recognition monitoring report</h2><p class="panel-subtitle">MCC and RPL totals from uploaded workbooks</p></div>
                 <div class="chart-legend">
                   <div class="legend quarter-legend" aria-label="Quarter color legend">
                     <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
@@ -680,46 +721,42 @@
               <div class="chart-wrap">
                 <svg class="chart-svg" data-live-chart="mcc-rpl" viewBox="0 0 680 235" role="img" aria-labelledby="mcc-report-chart-title mcc-report-chart-desc">
                   <title id="mcc-report-chart-title">Micro-credential and RPL program activity</title>
-                  <desc id="mcc-report-chart-desc">Illustrative quarterly program activity for micro-credentials and recognition of prior learning.</desc>
+                  <desc id="mcc-report-chart-desc">No dashboard data has been entered.</desc>
                   <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
                   <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
                   <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
-                  <text data-axis-label x="12" y="28">40</text><text data-axis-label x="12" y="70">30</text><text data-axis-label x="12" y="112">20</text><text data-axis-label x="12" y="154">10</text><text data-axis-label x="19" y="196">0</text>
+                  <text data-axis-label x="12" y="28"></text><text data-axis-label x="12" y="70"></text><text data-axis-label x="12" y="112"></text><text data-axis-label x="12" y="154"></text><text data-axis-label x="19" y="196"></text>
                   <g class="chart-bars" aria-hidden="true"></g>
                   <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
                 </svg>
               </div>
-              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+              <div class="report-footer"><span data-source-note>No figures entered yet</span><span data-quarterly-note>No quarterly data</span></div>
             </article>
 
             <div class="registered-metrics" aria-label="Micro-credential and RPL summary">
               <article class="card registered-kpi">
                 <div class="registered-kpi-label">Programs with micro-credential</div>
-                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="mcc">18</div><div class="registered-kpi-caption">MCC registered programs</div></div><span class="registered-kpi-icon" aria-hidden="true">▤</span></div>
+                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="mcc">—</div><div class="registered-kpi-caption">MCC registered programs</div></div><span class="registered-kpi-icon" aria-hidden="true">▤</span></div>
               </article>
               <article class="card registered-kpi">
                 <div class="registered-kpi-label">Programs with recognition of prior learning</div>
-                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="rpl">32</div><div class="registered-kpi-caption">RPL-authorized programs</div></div><span class="registered-kpi-icon" aria-hidden="true">✓</span></div>
+                <div class="registered-kpi-bottom"><div><div class="registered-kpi-number" data-mcc-metric="rpl">—</div><div class="registered-kpi-caption">RPL-authorized programs</div></div><span class="registered-kpi-icon" aria-hidden="true">✓</span></div>
               </article>
             </div>
 
             <article class="card panel authority-panel">
-              <div class="panel-heading">
+                <div class="panel-heading">
                 <div><h2 class="authority-title">Programs with certificate of authority to implement recognition of prior learning</h2><p class="panel-subtitle">Program areas with an active authority to implement RPL.</p></div>
-                <button type="button" class="area-add-button" data-add-program-area="mcc-rpl">Add program area</button>
               </div>
               <div class="table-scroll">
                 <table class="registry-table authority-table">
                   <thead><tr><th>Program area</th><th>Programs</th><th>Certificate status</th></tr></thead>
                   <tbody>
-                    <tr><td>Tourism and hospitality</td><td data-rpl-area="tourism">12</td><td><span class="status-pill">Active</span></td></tr>
-                    <tr><td>Information and communications technology</td><td data-rpl-area="ict">9</td><td><span class="status-pill">Active</span></td></tr>
-                    <tr><td>Construction and trades</td><td data-rpl-area="construction">7</td><td><span class="status-pill">Active</span></td></tr>
-                    <tr><td>Agriculture and fisheries</td><td data-rpl-area="agriculture">4</td><td><span class="status-pill">Active</span></td></tr>
+                    <tr data-empty-row><td colspan="3" class="empty-data-hint">No RPL records imported yet.</td></tr>
                   </tbody>
                 </table>
               </div>
-              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-rpl-area-count>4 program areas</span></div>
+              <div class="report-footer"><span data-source-note>No figures entered yet</span><span data-rpl-area-count>No data yet</span></div>
             </article>
           </div>
         </section>
@@ -729,13 +766,25 @@
             <div>
               <div class="eyebrow">Registered diploma</div>
               <h1 id="diploma-title">Diploma registered monitoring report</h1>
-              <p>Track diploma enrollment, graduation, assessment, and certification.</p>
+              <p>Track diploma outcomes; certified-candidate figures can sync from the assessment workbook.</p>
             </div>
           </div>
+          <article class="card panel feature-workbook-panel" data-feature-workbook="registered-diploma">
+            <div class="panel-heading"><div><h2 class="panel-title">Registered Diploma workbook</h2><p class="panel-subtitle">Add the workbook you want connected to this Diploma feature.</p></div>
+              <button type="button" class="feature-workbook-toggle" data-toggle-workbook-content="registered-diploma-workbook-content" aria-controls="registered-diploma-workbook-content" aria-expanded="true">Hide workbooks</button>
+            </div>
+            <div id="registered-diploma-workbook-content" data-workbook-content>
+              <div class="feature-workbook-tools"><button type="button" class="live-data-connect" data-import-feature-workbook="registered-diploma">Add Excel workbook</button><select aria-label="Registered Diploma workbook" data-feature-book disabled><option>No workbook loaded</option></select><select aria-label="Registered Diploma worksheet" data-feature-sheet disabled><option>Choose a workbook first</option></select><button type="button" class="feature-workbook-remove" data-remove-feature-workbook="registered-diploma" disabled>Remove selected workbook</button></div>
+              <p class="feature-workbook-status" data-feature-workbook-status role="status" aria-live="polite">No workbook imported for Registered Diploma.</p><p class="feature-workbook-status" data-feature-mapping-status></p><div class="feature-workbook-table" data-feature-workbook-table></div>
+            </div>
+          </article>
           <div class="view-content">
+            <div class="stats">
+              <article class="card stat-card"><div class="stat-top"><span class="stat-label">Programs in imported workbook</span><span class="stat-icon" aria-hidden="true">▧</span></div><div class="stat-number" data-diploma-registry-count>—</div><div class="stat-foot"><span>Records loaded into this Diploma feature</span></div></article>
+            </div>
             <article class="card panel diploma-report">
               <div class="panel-heading">
-                <div><h2 class="panel-title">Diploma registered monitoring report</h2><p class="panel-subtitle">Quarterly diploma program outcomes · 2026</p></div>
+                <div><h2 class="panel-title">Diploma registered monitoring report</h2><p class="panel-subtitle">Registered diploma records from the uploaded workbook</p></div>
                 <div class="chart-legend">
                   <div class="legend quarter-legend" aria-label="Quarter color legend">
                     <span><i class="dot quarter-color"></i><span>Q1</span></span><span><i class="dot quarter-color"></i><span>Q2</span></span>
@@ -747,16 +796,16 @@
               <div class="chart-wrap">
                 <svg class="chart-svg" data-live-chart="registered-diploma" viewBox="0 0 680 235" role="img" aria-labelledby="diploma-chart-title diploma-chart-desc">
                   <title id="diploma-chart-title">Quarterly diploma program outcomes</title>
-                  <desc id="diploma-chart-desc">Illustrative quarterly enrollment and graduation figures for registered diploma programs.</desc>
+                  <desc id="diploma-chart-desc">No dashboard data has been entered.</desc>
                   <line class="gridline" x1="48" y1="25" x2="660" y2="25"/><line class="gridline" x1="48" y1="67" x2="660" y2="67"/>
                   <line class="gridline" x1="48" y1="109" x2="660" y2="109"/><line class="gridline" x1="48" y1="151" x2="660" y2="151"/>
                   <line class="gridline" x1="48" y1="193" x2="660" y2="193"/>
-                  <text data-axis-label x="12" y="28">400</text><text data-axis-label x="12" y="70">300</text><text data-axis-label x="12" y="112">200</text><text data-axis-label x="12" y="154">100</text><text data-axis-label x="19" y="196">0</text>
+                  <text data-axis-label x="12" y="28"></text><text data-axis-label x="12" y="70"></text><text data-axis-label x="12" y="112"></text><text data-axis-label x="12" y="154"></text><text data-axis-label x="19" y="196"></text>
                   <g class="chart-bars" aria-hidden="true"></g>
                   <text class="quarter-label" x="124" y="218" text-anchor="middle">Q1</text><text class="quarter-label" x="284" y="218" text-anchor="middle">Q2</text><text class="quarter-label" x="444" y="218" text-anchor="middle">Q3</text><text class="quarter-label" x="604" y="218" text-anchor="middle">Q4</text>
                 </svg>
               </div>
-              <div class="report-footer"><span data-source-note>Sample figures · connect a file for automatic updates</span><span data-quarterly-note>Quarterly split estimated</span></div>
+              <div class="report-footer"><span data-source-note>No figures entered yet</span><span data-quarterly-note>No quarterly data</span></div>
             </article>
 
             <div class="diploma-detail-grid">
@@ -764,46 +813,75 @@
                 <div class="panel-heading"><div><h2 class="panel-title">Semester</h2><p class="panel-subtitle">Enrolled candidates by semester</p></div></div>
                 <div class="semester-list">
                   <div class="semester-row">
-                    <div class="semester-row-heading"><span>First semester</span><strong data-diploma-semester="first">142</strong></div>
-                    <div class="bar-track"><div class="bar-fill" style="width:58%"></div></div>
+                    <div class="semester-row-heading"><span>First semester</span><strong data-diploma-semester="first">—</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
                   </div>
                   <div class="semester-row">
-                    <div class="semester-row-heading"><span>Second semester</span><strong data-diploma-semester="second">104</strong></div>
-                    <div class="bar-track"><div class="bar-fill" style="width:42%"></div></div>
+                    <div class="semester-row-heading"><span>Second semester</span><strong data-diploma-semester="second">—</strong></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
                   </div>
                 </div>
-                <div class="report-footer"><span>Total enrolled</span><strong data-enrolled-total>246</strong></div>
+                <div class="report-footer"><span>Total enrolled</span><strong data-enrolled-total>—</strong></div>
               </article>
 
               <div class="diploma-counts" aria-label="Diploma outcome totals">
-                <article class="card diploma-count"><div><div class="diploma-count-label">Enrolled</div><div class="diploma-count-value" data-diploma-metric="enrolled">246</div></div><span class="diploma-count-icon" aria-hidden="true">▤</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Graduate</div><div class="diploma-count-value" data-diploma-metric="graduate">184</div></div><span class="diploma-count-icon" aria-hidden="true">◇</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Assessed</div><div class="diploma-count-value" data-diploma-metric="assessed">312</div></div><span class="diploma-count-icon" aria-hidden="true">✓</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Certified</div><div class="diploma-count-value" data-diploma-metric="certified">286</div></div><span class="diploma-count-icon" aria-hidden="true">▣</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Enrolled</div><div class="diploma-count-value" data-diploma-metric="enrolled">—</div></div><span class="diploma-count-icon" aria-hidden="true">▤</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Graduate</div><div class="diploma-count-value" data-diploma-metric="graduate">—</div></div><span class="diploma-count-icon" aria-hidden="true">◇</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Assessed</div><div class="diploma-count-value" data-diploma-metric="assessed">—</div></div><span class="diploma-count-icon" aria-hidden="true">✓</span></article>
+                <article class="card diploma-count"><div><div class="diploma-count-label">Certified candidates</div><div class="diploma-count-value" data-diploma-metric="certified">—</div></div><span class="diploma-count-icon" aria-hidden="true">▣</span></article>
               </div>
 
               <article class="card panel diploma-outcome diploma-enrolled">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Enrolled</h2><p class="diploma-outcome-period">Candidate enrollment by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="enrolled">246</strong></div>
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Enrolled</h2><p class="diploma-outcome-period">Candidate enrollment by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="enrolled">—</strong></div>
                 <div class="mini-bars" role="img" aria-label="Enrollment by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>↑ 8.4%</span></div>
+                <div class="report-footer"><span>Year to date</span><span>—</span></div>
               </article>
               <article class="card panel diploma-outcome diploma-graduate">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Graduate</h2><p class="diploma-outcome-period">Graduates by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="graduate">184</strong></div>
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Graduate</h2><p class="diploma-outcome-period">Graduates by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="graduate">—</strong></div>
                 <div class="mini-bars" role="img" aria-label="Graduation by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>↑ 6.1%</span></div>
+                <div class="report-footer"><span>Year to date</span><span>—</span></div>
               </article>
               <article class="card panel diploma-outcome diploma-assessed">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Assessed</h2><p class="diploma-outcome-period">Candidates assessed by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="assessed">312</strong></div>
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Assessed</h2><p class="diploma-outcome-period">Candidates assessed by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="assessed">—</strong></div>
                 <div class="mini-bars" role="img" aria-label="Assessment by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>↑ 9.2%</span></div>
+                <div class="report-footer"><span>Year to date</span><span>—</span></div>
               </article>
               <article class="card panel diploma-outcome diploma-certified">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Certified</h2><p class="diploma-outcome-period">Candidates certified by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="certified">286</strong></div>
+                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Certified candidates</h2><p class="diploma-outcome-period">Candidates certified by assessment quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="certified">—</strong></div>
                 <div class="mini-bars" role="img" aria-label="Certification by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>↑ 7.8%</span></div>
+                <div class="report-footer"><span>Year to date</span><span>—</span></div>
               </article>
             </div>
-            <p class="detail-note" data-source-note>Sample figures · connect a file for automatic updates.</p>
+            <p class="detail-note" data-source-note>No workbook data loaded.</p>
+          </div>
+        </section>
+
+        <section class="dashboard-view" id="excel-data" data-dashboard-view aria-labelledby="excel-data-title" hidden>
+          <div class="welcome">
+            <div>
+              <div class="eyebrow">Workbook records</div>
+              <h1 id="excel-data-title">Excel database</h1>
+              <p>Review and edit worksheet records from your training and assessment workbook.</p>
+            </div>
+          </div>
+          <div class="view-content">
+            <article class="card panel">
+              <div class="panel-heading">
+                <div><h2 class="panel-title">Workbook sheets</h2><p class="panel-subtitle">Changes are saved to the selected workbook when file access is available.</p></div>
+                <button type="button" class="feature-workbook-toggle" data-toggle-workbook-content="excel-database-workbook-content" aria-controls="excel-database-workbook-content" aria-expanded="true">Hide workbooks</button>
+              </div>
+              <div id="excel-database-workbook-content" data-workbook-content>
+                <div class="workbook-tools">
+                  <button type="button" class="live-data-connect" data-open-workbook>Open Excel workbook</button>
+                  <select id="workbook-sheet" aria-label="Workbook worksheet" disabled><option value="">Open a workbook to view its sheets</option></select>
+                  <button type="button" class="live-data-template" data-add-workbook-row disabled>Add row</button>
+                  <button type="button" class="workbook-save" data-save-workbook disabled>Save to Excel</button>
+                </div>
+                <p class="workbook-help" id="workbook-help">Select the workbook to load its worksheets. Scholarship and regular training rows update the training count; the duplicate copy and ongoing snapshot are excluded. Certified-candidate counts and quarters update from the 2026 assessment sheet. Other dashboard figures remain manually editable. Mapped values update as you edit workbook cells. When file access is available, changes saved externally are checked every 2 seconds. Choose Save to Excel to write worksheet edits to the selected workbook.</p>
+                <p class="live-data-status" data-workbook-status role="status" aria-live="polite">No workbook loaded</p>
+                <div id="workbook-table"></div>
+              </div>
+            </article>
           </div>
         </section>
       </div>
@@ -813,32 +891,29 @@
       <a class="active" href="#registered-programs" aria-current="page"><span aria-hidden="true">▤</span>Registered Programs</a>
       <a href="#mcc-rpl"><span aria-hidden="true">▣</span>MCC / RPL</a>
       <a href="#registered-diploma"><span aria-hidden="true">▧</span>Diploma</a>
+      <a href="#excel-data"><span aria-hidden="true">▦</span>Excel</a>
     </nav>
   </div>
   <script>
     (function () {
       var dateNode = document.getElementById("current-date");
       var period = document.getElementById("period");
-      var date = new Date();
-      dateNode.textContent = new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(date);
+      var reportYearManuallySelected = false;
+      function updateCurrentDate() {
+        dateNode.textContent = new Intl.DateTimeFormat("en-PH", {
+          month: "short", day: "numeric", year: "numeric", timeZone: "Asia/Manila"
+        }).format(new Date());
+        refreshReportingYears();
+      }
+      updateCurrentDate();
+      window.setInterval(updateCurrentDate, 60000);
 
-      var yearlyStats = {
-        "2026": { programs: "128", wtr: "74", ntr: "54" },
-        "2025": { programs: "118", wtr: "68", ntr: "50" },
-        "2024": { programs: "109", wtr: "61", ntr: "48" }
-      };
       period.addEventListener("change", function () {
-        var stats = yearlyStats[period.value];
-        Object.keys(stats).forEach(function (key) {
-          var stat = document.querySelector('[data-stat="' + key + '"]');
-          if (stat) {
-            stat.textContent = stats[key];
-          }
-        });
-        updateDashboardCharts();
+        reportYearManuallySelected = true;
+        applyImportedWorkbookMappings();
       });
 
-      var storageKey = "utpras-dashboard-panels-v1";
+      var storageKey = "utpras-dashboard-panels-v2";
       var dashboardState = {
         deleted: [],
         edits: {},
@@ -865,6 +940,7 @@
       }
 
       try {
+        window.localStorage.removeItem("utpras-dashboard-panels-v1");
         var savedState = window.localStorage.getItem(storageKey);
         if (savedState) {
           var parsedState = JSON.parse(savedState);
@@ -902,22 +978,33 @@
       var chartInputWarning = false;
       var customPanelCounter = 0;
       var activePanelDeleteDialog = null;
-      var quarterWeights = [0.18, 0.22, 0.27, 0.33];
       var liveDataset = null;
+      var liveWorkbook = null;
+      var workbookDashboardMetrics = null;
+      var workbookFileSignature = "";
+      var workbookEdits = {};
+      var workbookPage = 0;
+      var workbookPageSize = 30;
       var liveFileName = "";
       var liveFileError = "";
       var activeFileHandle = null;
       var liveFilePollTimer = null;
       var lastFileSignature = "";
       var liveFileInput = null;
+      var featureWorkbooks = {};
+      var featureWorkbookPages = {};
+      var sectorWorkbookData = null;
+      var featureWorkbookPollTimer = null;
+      var featureWorkbookPollBusy = false;
+      var featureWorkbookFallbackMode = {};
 
       function displayedNumber(node) {
         if (!node) {
           return 0;
         }
         var text = node.textContent.replace(/,/g, "").trim();
-        if (!text) {
-          return null;
+        if (!text || text === "—") {
+          return 0;
         }
         var value = Number(text);
         return isFinite(value) && value >= 0 ? value : null;
@@ -927,18 +1014,22 @@
         return displayedNumber(document.querySelector(selector));
       }
 
-      function quarterValues(total) {
-        return quarterWeights.map(function (weight) {
-          return total * weight;
-        });
-      }
-
-      function quarterSeries(section, key, total) {
+      function quarterSeries(section, key) {
+        if (section === "registeredDiploma" && key === "certified" &&
+            workbookDashboardMetrics && workbookDashboardMetrics.certifiedQuarterly &&
+            !workbookDashboardMetrics.certifiedOverride) {
+          return workbookDashboardMetrics.certifiedQuarterly.slice();
+        }
         var series = liveDataset && liveDataset[section] && liveDataset[section].quarterly[key];
-        return series ? series.slice() : quarterValues(total);
+        return series ? series.slice() : [0, 0, 0, 0];
       }
 
       function hasQuarterSeries(section, key) {
+        if (section === "registeredDiploma" && key === "certified" &&
+            workbookDashboardMetrics && workbookDashboardMetrics.certifiedQuarterly &&
+            !workbookDashboardMetrics.certifiedOverride) {
+          return true;
+        }
         return !!(liveDataset && liveDataset[section] && liveDataset[section].quarterly[key]);
       }
 
@@ -948,9 +1039,9 @@
           return "Quarterly counts loaded from " + liveFileName + ".";
         }
         if (available) {
-          return "Quarterly counts are partly from " + liveFileName + "; missing series are estimated from totals.";
+          return "Some quarterly data is missing from " + liveFileName + ".";
         }
-        return fallback;
+        return "No quarterly data has been entered.";
       }
 
       function renderBarChart(svg, firstSeries, secondSeries, firstLabel, secondLabel, description) {
@@ -964,11 +1055,21 @@
         var highest = Math.max.apply(null, firstSeries.concat(secondSeries));
         var axisMax = Math.max(4, Math.ceil(highest / 4) * 4);
         var bars = svg.querySelector(".chart-bars");
-        function displayValue(value) {
-          return Number(value.toFixed(1)).toString();
-        }
         while (bars.firstChild) {
           bars.removeChild(bars.firstChild);
+        }
+        if (!highest) {
+          Array.prototype.forEach.call(svg.querySelectorAll("[data-axis-label]"), function (label) {
+            label.textContent = "";
+          });
+          var emptyDescription = svg.querySelector("desc");
+          if (emptyDescription) {
+            emptyDescription.textContent = "No quarterly data has been entered.";
+          }
+          return;
+        }
+        function displayValue(value) {
+          return Number(value.toFixed(1)).toString();
         }
         [firstSeries, secondSeries].forEach(function (series, seriesIndex) {
           series.forEach(function (value, index) {
@@ -1006,6 +1107,227 @@
         }
       }
 
+      function featureWorkbookRecordCount(source) {
+        var sheet = source && source.workbook && source.workbook.sheets.filter(function (candidate) {
+          return cleanWorkbookRows(candidate).length > 1;
+        })[0];
+        return sheet ? countWorkbookRecords(sheet) : 0;
+      }
+
+      function importedMetric(selector) {
+        var node = document.querySelector(selector);
+        if (!node) { return null; }
+        var value = node.textContent.replace(/,/g, "").trim();
+        if (!/[0-9]/.test(value)) { return null; }
+        var number = Number(value);
+        return isFinite(number) && number >= 0 ? number : null;
+      }
+
+      function renderWorkbookCategoryChart(svg, categories, description) {
+        if (!svg) { return; }
+        var card = svg.closest(".card");
+        var legend = card && card.querySelector(".quarter-legend");
+        var note = card && card.querySelector(".series-color-note");
+        var labels = Array.prototype.slice.call(svg.querySelectorAll(".quarter-label"));
+        var bars = svg.querySelector(".chart-bars");
+        if (!categories || !categories.length) {
+          if (legend) { legend.hidden = false; }
+          if (note) { note.textContent = note.dataset.originalText || note.textContent; }
+          var defaultTitle = svg.querySelector("title");
+          if (defaultTitle && defaultTitle.dataset.originalText) {
+            defaultTitle.textContent = defaultTitle.dataset.originalText;
+            svg.setAttribute("aria-label", defaultTitle.textContent);
+          }
+          labels.forEach(function (label, index) {
+            label.textContent = "Q" + (index + 1);
+            label.style.display = "";
+          });
+          return;
+        }
+        if (legend) { legend.hidden = true; }
+        if (note) {
+          if (!note.dataset.originalText) { note.dataset.originalText = note.textContent; }
+          note.textContent = "Imported workbook totals";
+        }
+        bars.textContent = "";
+        Array.prototype.forEach.call(svg.querySelectorAll(".category-value-label"), function (label) { label.remove(); });
+        var values = categories.map(function (item) { return Math.max(0, Number(item.value) || 0); });
+        var highest = Math.max.apply(null, values);
+        var axisMax = Math.max(4, Math.ceil(highest / 4) * 4);
+        var left = 56;
+        var right = 652;
+        var top = 25;
+        var baseline = 193;
+        var slot = (right - left) / categories.length;
+        var barWidth = Math.min(72, slot * .42);
+        values.forEach(function (value, index) {
+          var center = left + slot * (index + .5);
+          var height = value / axisMax * (baseline - top);
+          var bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          bar.setAttribute("class", "chart-bar chart-bar-primary");
+          bar.style.fill = ["#2778df", "#df4a54", "#ee9b35", "#21966f"][index % 4];
+          bar.setAttribute("x", center - barWidth / 2);
+          bar.setAttribute("y", baseline - height);
+          bar.setAttribute("width", barWidth);
+          bar.setAttribute("height", height);
+          bar.setAttribute("rx", "4");
+          var title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          title.textContent = categories[index].name + ": " + value;
+          bar.appendChild(title);
+          bars.appendChild(bar);
+          var valueLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          valueLabel.setAttribute("class", "category-value-label");
+          valueLabel.setAttribute("x", center);
+          valueLabel.setAttribute("y", Math.max(top - 5, baseline - height - 7));
+          valueLabel.setAttribute("text-anchor", "middle");
+          valueLabel.textContent = String(value);
+          bars.appendChild(valueLabel);
+        });
+        Array.prototype.forEach.call(svg.querySelectorAll("[data-axis-label]"), function (label, index) {
+          label.textContent = String(Math.round(axisMax * (4 - index) / 4));
+        });
+        labels.forEach(function (label, index) {
+          if (index >= categories.length) {
+            label.style.display = "none";
+            return;
+          }
+          var center = left + slot * (index + .5);
+          var name = categories[index].name;
+          label.setAttribute("x", center);
+          label.setAttribute("text-anchor", "middle");
+          label.style.display = "";
+          var labelTitle = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          labelTitle.textContent = name;
+          label.textContent = name.length > 16 ? name.slice(0, 15) + "…" : name;
+          while (label.firstChild) { label.removeChild(label.firstChild); }
+          label.appendChild(labelTitle);
+          label.appendChild(document.createTextNode(name.length > 16 ? name.slice(0, 15) + "…" : name));
+        });
+        var chartTitle = svg.querySelector("title");
+        var chartDescription = svg.querySelector("desc");
+        if (chartTitle) {
+          if (!chartTitle.dataset.originalText) { chartTitle.dataset.originalText = chartTitle.textContent; }
+          chartTitle.textContent = description;
+        }
+        if (chartDescription) { chartDescription.textContent = description + ": " + categories.map(function (item) { return item.name + " " + item.value; }).join(", ") + "."; }
+        svg.setAttribute("aria-label", description + ": " + categories.map(function (item) { return item.name + " " + item.value; }).join(", "));
+        var footer = card && card.querySelector(".report-footer");
+        var sourceNote = footer && footer.querySelector("[data-source-note]");
+        var dataNote = footer && footer.querySelector("[data-quarterly-note]");
+        var view = svg.closest("[data-dashboard-view]");
+        var featureId = view && view.id === "registered-programs" ? "registered-programs" :
+          view && view.id === "mcc-rpl" ? "mcc-rpl" : "registered-diploma";
+        var sources = featureWorkbooks[featureId] || [];
+        if (sourceNote) { sourceNote.textContent = "Workbook totals from " + sources.map(function (source) { return source.fileName; }).join(", ") + " (all years)."; }
+        if (dataNote) { dataNote.textContent = "Workbook totals include every imported record; the reporting-year selector remains available for dated reports."; }
+      }
+
+      function renderWorkbookReportCharts() {
+        var registeredSources = featureWorkbooks["registered-programs"] || [];
+        var registeredCategories = [];
+        var hasProgramRecords = registeredSources.some(function (source) {
+          var name = String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+          return name.indexOf("ctpr") >= 0 || name.indexOf("allregisteredprograms") >= 0 || name.indexOf("registeredprograms") >= 0;
+        });
+        if (hasProgramRecords) {
+          var wtr = importedMetric('[data-stat="wtr"]');
+          var ntr = importedMetric('[data-stat="ntr"]');
+          if (wtr !== null || ntr !== null) {
+            registeredCategories = [{ name: "WTR", value: wtr || 0 }, { name: "NTR", value: ntr || 0 }];
+          } else {
+            registeredCategories = [{ name: "Programs", value: importedMetric('[data-stat="programs"]') || 0 }];
+          }
+        } else if (sectorWorkbookData && sectorWorkbookData.length) {
+          registeredCategories = sectorWorkbookData.slice().sort(function (left, right) { return right.count - left.count; })
+            .slice(0, 4).map(function (item) { return { name: item.name, value: item.count }; });
+        }
+        var registeredDescription = sectorWorkbookData && !hasProgramRecords
+          ? "Industry sector program counts"
+          : "Registered program workbook totals";
+        renderWorkbookCategoryChart(document.querySelector('[data-live-chart="registered-programs"]'), registeredCategories,
+          registeredDescription);
+
+        var mccSources = featureWorkbooks["mcc-rpl"] || [];
+        var mccCategories = [];
+        if (mccSources.length) {
+          var hasMcc = mccSources.some(function (source) { return String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "").indexOf("microcredentialrecognition") >= 0; });
+          var hasRpl = mccSources.some(function (source) { return String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "").indexOf("rpl") >= 0; });
+          if (hasMcc) { mccCategories.push({ name: "MCC", value: importedMetric('[data-mcc-metric="mcc"]') || 0 }); }
+          if (hasRpl) { mccCategories.push({ name: "RPL", value: importedMetric('[data-mcc-metric="rpl"]') || 0 }); }
+          if (!mccCategories.length) { mccCategories.push({ name: "Workbook records", value: featureWorkbookRecordCount(mccSources[mccSources.length - 1]) }); }
+        }
+        renderWorkbookCategoryChart(document.querySelector('[data-live-chart="mcc-rpl"]'), mccCategories,
+          "Micro-credential and RPL workbook totals");
+
+        var diplomaSources = featureWorkbooks["registered-diploma"] || [];
+        var diplomaCategories = diplomaSources.map(function (source) {
+          return { name: source.fileName.replace(/\.xlsx$/i, ""), value: featureWorkbookRecordCount(source) };
+        });
+        if (diplomaCategories.length > 4) {
+          var extra = diplomaCategories.splice(3);
+          diplomaCategories.push({ name: "Other workbooks", value: extra.reduce(function (sum, item) { return sum + item.value; }, 0) });
+        }
+        renderWorkbookCategoryChart(document.querySelector('[data-live-chart="registered-diploma"]'), diplomaCategories,
+          "Registered diploma workbook totals");
+      }
+
+      function hasDashboardFigures() {
+        return Array.prototype.some.call(document.querySelectorAll(
+          "[data-stat], .program-value, [data-mcc-metric], [data-rpl-area], [data-diploma-metric], [data-diploma-semester], [data-diploma-registry-count]"
+        ), function (node) {
+          var value = node.textContent.trim();
+          return value !== "" && value !== "—";
+        });
+      }
+
+      function clearDashboardCharts() {
+        Array.prototype.forEach.call(document.querySelectorAll("[data-live-chart]"), function (svg) {
+          var bars = svg.querySelector(".chart-bars");
+          if (bars) {
+            bars.textContent = "";
+          }
+          Array.prototype.forEach.call(svg.querySelectorAll("[data-axis-label]"), function (label) {
+            label.textContent = "";
+          });
+          var description = svg.querySelector("desc");
+          if (description) {
+            description.textContent = "No dashboard data has been entered.";
+          }
+        });
+        Array.prototype.forEach.call(document.querySelectorAll(".mini-bars"), function (node) {
+          node.textContent = "";
+        });
+        var donut = document.querySelector("#registered-programs .donut");
+        if (donut) {
+          donut.style.background = "conic-gradient(#dce7f4 0% 100%)";
+          donut.setAttribute("aria-label", "No industry sector data has been entered.");
+        }
+        var sectorTotal = document.querySelector("[data-sector-total]");
+        if (sectorTotal) {
+          sectorTotal.textContent = "—";
+        }
+        Array.prototype.forEach.call(document.querySelectorAll("#registered-programs .program-row"), function (row) {
+          var fill = row.querySelector(".bar-fill");
+          var percent = row.querySelector("[data-program-percent]");
+          if (fill) {
+            fill.style.width = "0%";
+          }
+          if (percent) {
+            percent.textContent = "";
+          }
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("#registered-programs .sector-row strong"), function (label) {
+          label.textContent = "—";
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("#registered-diploma .semester-row .bar-fill"), function (fill) {
+          fill.style.width = "0%";
+        });
+        var enrolledTotal = document.querySelector("[data-enrolled-total]");
+        if (enrolledTotal) {
+          enrolledTotal.textContent = "—";
+        }
+      }
+
       function updateDashboardCharts() {
         var programs = metricNumber('[data-stat="programs"]');
         var wtr = metricNumber('[data-stat="wtr"]');
@@ -1026,38 +1348,47 @@
         });
         var allValues = [programs, wtr, ntr, mcc, rpl, enrolled, graduate, assessed, certified]
           .concat(areaValues, semesterValues);
+        if (!hasDashboardFigures()) {
+          chartInputWarning = false;
+          clearDashboardCharts();
+          renderImportedSectorData(sectorWorkbookData);
+          updateLiveDataLabels();
+          renderWorkbookReportCharts();
+          return true;
+        }
         if (allValues.some(function (value) { return value === null; })) {
           if (!chartInputWarning) {
             showNotice("Charts need non-negative numbers. Correct the edited value to refresh them.");
             chartInputWarning = true;
           }
+          renderImportedSectorData(sectorWorkbookData);
           return false;
         }
         chartInputWarning = false;
 
         renderBarChart(
           document.querySelector('[data-live-chart="registered-programs"]'),
-          quarterSeries("registeredPrograms", "wtr", wtr),
-          quarterSeries("registeredPrograms", "ntr", ntr),
+          quarterSeries("registeredPrograms", "wtr"),
+          quarterSeries("registeredPrograms", "ntr"),
           "With TR",
           "Without TR",
-          chartDataDescription("registeredPrograms", ["wtr", "ntr"], "Estimated quarterly distribution based on the displayed totals for programs with and without training regulations.")
+          chartDataDescription("registeredPrograms", ["wtr", "ntr"], "No quarterly data has been entered.")
         );
         renderBarChart(
           document.querySelector('[data-live-chart="mcc-rpl"]'),
-          quarterSeries("mccRpl", "mcc", mcc),
-          quarterSeries("mccRpl", "rpl", rpl),
+          quarterSeries("mccRpl", "mcc"),
+          quarterSeries("mccRpl", "rpl"),
           "MCC",
           "RPL",
-          chartDataDescription("mccRpl", ["mcc", "rpl"], "Estimated quarterly distribution based on the displayed micro-credential and RPL program totals.")
+          chartDataDescription("mccRpl", ["mcc", "rpl"], "No quarterly data has been entered.")
         );
         renderBarChart(
           document.querySelector('[data-live-chart="registered-diploma"]'),
-          quarterSeries("registeredDiploma", "enrolled", enrolled),
-          quarterSeries("registeredDiploma", "graduate", graduate),
+          quarterSeries("registeredDiploma", "enrolled"),
+          quarterSeries("registeredDiploma", "graduate"),
           "Enrolled",
           "Graduated",
-          chartDataDescription("registeredDiploma", ["enrolled", "graduate"], "Estimated quarterly distribution based on the displayed diploma enrollment and graduate totals.")
+          chartDataDescription("registeredDiploma", ["enrolled", "graduate"], "No quarterly data has been entered.")
         );
 
         var maxAreaValue = Math.max.apply(null, areaValues);
@@ -1068,17 +1399,16 @@
           }
           var percentage = row.querySelector("[data-program-percent]");
           if (percentage) {
-            percentage.textContent = programs ? Math.round(areaValues[index] / programs * 100) + "%" : "0%";
+            percentage.textContent = programs ? Math.round(areaValues[index] / programs * 100) + "%" : "—";
           }
         });
 
-        var topSectorTotal = (areaValues[0] || 0) + (areaValues[1] || 0) + (areaValues[2] || 0);
         var otherAreaTotal = areaValues.slice(3).reduce(function (sum, value) { return sum + value; }, 0);
         var sectorValues = [
           areaValues[0] || 0,
           areaValues[1] || 0,
           areaValues[2] || 0,
-          Math.max(otherAreaTotal, programs - topSectorTotal)
+          otherAreaTotal
         ];
         var sectorTotal = sectorValues.reduce(function (sum, value) { return sum + value; }, 0);
         var sectorColors = ["#1769d2", "#49a1e2", "#86c3e9", "#f2b84b"];
@@ -1104,10 +1434,10 @@
         }
         var sectorTotalNode = document.querySelector("[data-sector-total]");
         if (sectorTotalNode) {
-          sectorTotalNode.textContent = sectorTotal;
+          sectorTotalNode.textContent = sectorTotal || "—";
         }
         Array.prototype.forEach.call(document.querySelectorAll("#registered-programs .sector-row strong"), function (label, index) {
-          label.textContent = sectorPercentages[index] + "%";
+          label.textContent = sectorTotal ? sectorPercentages[index] + "%" : "—";
         });
 
         var diplomaMetrics = { enrolled: enrolled, graduate: graduate, assessed: assessed, certified: certified };
@@ -1116,7 +1446,11 @@
           if (!outcome) {
             return;
           }
-          var values = quarterSeries("registeredDiploma", key, diplomaMetrics[key]);
+          var values = quarterSeries("registeredDiploma", key);
+          if (!values.some(function (value) { return value > 0; })) {
+            outcome.textContent = "";
+            return;
+          }
           var maxQuarter = Math.max.apply(null, values);
           var quarterTotal = values.reduce(function (sum, value) { return sum + value; }, 0);
           var percentages = values.map(function (value) {
@@ -1155,9 +1489,7 @@
             ? key + " quarterly values from " + liveFileName + ": " + values.map(function (value, index) {
               return "Q" + (index + 1) + " " + Math.round(value * 10) / 10 + " (" + percentages[index] + "%)";
             }).join(", ") + "."
-            : key + " quarterly distribution estimated from total " + diplomaMetrics[key] + ": " + values.map(function (value, index) {
-              return "Q" + (index + 1) + " " + Math.round(value * 10) / 10 + " (" + percentages[index] + "%)";
-            }).join(", ") + ".");
+            : key + " quarterly series is not available.");
         });
 
         var semesterTotal = semesterValues.reduce(function (sum, value) { return sum + value; }, 0);
@@ -1167,9 +1499,11 @@
         });
         var enrolledTotal = document.querySelector("[data-enrolled-total]");
         if (enrolledTotal) {
-          enrolledTotal.textContent = semesterTotal;
+          enrolledTotal.textContent = semesterTotal || "—";
         }
+        renderImportedSectorData(sectorWorkbookData);
         updateLiveDataLabels();
+        renderWorkbookReportCharts();
         return true;
       }
 
@@ -1233,36 +1567,36 @@
       }
 
       var liveBaseFields = [
-        ["registeredPrograms.programs", 128],
-        ["registeredPrograms.wtr", 74],
-        ["registeredPrograms.ntr", 54],
-        ["registeredPrograms.areas.tourism", 32],
-        ["registeredPrograms.areas.ict", 26],
-        ["registeredPrograms.areas.construction", 21],
-        ["registeredPrograms.areas.agriculture", 15],
-        ["registeredPrograms.areas.other", 11],
-        ["mccRpl.mcc", 18],
-        ["mccRpl.rpl", 32],
-        ["mccRpl.areas.tourism", 12],
-        ["mccRpl.areas.ict", 9],
-        ["mccRpl.areas.construction", 7],
-        ["mccRpl.areas.agriculture", 4],
-        ["registeredDiploma.enrolled", 246],
-        ["registeredDiploma.graduate", 184],
-        ["registeredDiploma.assessed", 312],
-        ["registeredDiploma.certified", 286],
-        ["registeredDiploma.semester.first", 142],
-        ["registeredDiploma.semester.second", 104]
+        ["registeredPrograms.programs", ""],
+        ["registeredPrograms.wtr", ""],
+        ["registeredPrograms.ntr", ""],
+        ["registeredPrograms.areas.tourism", ""],
+        ["registeredPrograms.areas.ict", ""],
+        ["registeredPrograms.areas.construction", ""],
+        ["registeredPrograms.areas.agriculture", ""],
+        ["registeredPrograms.areas.other", ""],
+        ["mccRpl.mcc", ""],
+        ["mccRpl.rpl", ""],
+        ["mccRpl.areas.tourism", ""],
+        ["mccRpl.areas.ict", ""],
+        ["mccRpl.areas.construction", ""],
+        ["mccRpl.areas.agriculture", ""],
+        ["registeredDiploma.enrolled", ""],
+        ["registeredDiploma.graduate", ""],
+        ["registeredDiploma.assessed", ""],
+        ["registeredDiploma.certified", ""],
+        ["registeredDiploma.semester.first", ""],
+        ["registeredDiploma.semester.second", ""]
       ];
       var liveSeriesDefaults = [
-        { path: "registeredPrograms.quarterly.wtr", values: [12, 16, 20, 26] },
-        { path: "registeredPrograms.quarterly.ntr", values: [8, 12, 15, 19] },
-        { path: "mccRpl.quarterly.mcc", values: [3, 4, 5, 6] },
-        { path: "mccRpl.quarterly.rpl", values: [5, 7, 9, 11] },
-        { path: "registeredDiploma.quarterly.enrolled", values: [40, 55, 67, 84] },
-        { path: "registeredDiploma.quarterly.graduate", values: [30, 39, 50, 65] },
-        { path: "registeredDiploma.quarterly.assessed", values: [60, 70, 82, 100] },
-        { path: "registeredDiploma.quarterly.certified", values: [52, 65, 78, 91] }
+        { path: "registeredPrograms.quarterly.wtr", values: ["", "", "", ""] },
+        { path: "registeredPrograms.quarterly.ntr", values: ["", "", "", ""] },
+        { path: "mccRpl.quarterly.mcc", values: ["", "", "", ""] },
+        { path: "mccRpl.quarterly.rpl", values: ["", "", "", ""] },
+        { path: "registeredDiploma.quarterly.enrolled", values: ["", "", "", ""] },
+        { path: "registeredDiploma.quarterly.graduate", values: ["", "", "", ""] },
+        { path: "registeredDiploma.quarterly.assessed", values: ["", "", "", ""] },
+        { path: "registeredDiploma.quarterly.certified", values: ["", "", "", ""] }
       ];
 
       function isDataObject(value) {
@@ -1466,9 +1800,6 @@
 
       function openXlsxArchive(buffer) {
         var bytes = new Uint8Array(buffer);
-        if (bytes.length > 20 * 1024 * 1024) {
-          throw new Error("Excel workbooks must be 20 MB or smaller.");
-        }
         var view = new DataView(buffer);
         var minimumOffset = Math.max(0, bytes.length - 22 - 65535);
         var endOffset = -1;
@@ -1515,7 +1846,13 @@
             compression: view.getUint16(cursor + 10, true),
             compressedSize: view.getUint32(cursor + 20, true),
             uncompressedSize: view.getUint32(cursor + 24, true),
-            localOffset: view.getUint32(cursor + 42, true)
+            localOffset: view.getUint32(cursor + 42, true),
+            crc: view.getUint32(cursor + 16, true),
+            modTime: view.getUint16(cursor + 12, true),
+            modDate: view.getUint16(cursor + 14, true),
+            versionMadeBy: view.getUint16(cursor + 4, true),
+            versionNeeded: view.getUint16(cursor + 6, true),
+            externalAttributes: view.getUint32(cursor + 38, true)
           };
           cursor = nameStart + nameLength + extraLength + commentLength;
         }
@@ -1529,9 +1866,6 @@
             return Promise.resolve(null);
           }
           return Promise.reject(new Error("The Excel workbook is missing " + path + "."));
-        }
-        if (entry.uncompressedSize > 20 * 1024 * 1024) {
-          return Promise.reject(new Error("The Excel workbook contains an oversized " + path + "."));
         }
         var offset = entry.localOffset;
         if (offset + 30 > archive.bytes.length || archive.view.getUint32(offset, true) !== 0x04034b50) {
@@ -1553,7 +1887,7 @@
           return Promise.reject(new Error("The Excel workbook uses an unsupported compression method."));
         }
         if (typeof DecompressionStream !== "function") {
-          return Promise.reject(new Error("This browser cannot decompress .xlsx files. Use the CSV template instead."));
+          return Promise.reject(new Error("This browser cannot decompress .xlsx files. Try opening the workbook in a recent browser."));
         }
         try {
           var stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
@@ -1630,95 +1964,964 @@
           readXlsxEntry(archive, "xl/workbook.xml", false),
           readXlsxEntry(archive, "xl/_rels/workbook.xml.rels", false)
         ]).then(function (parts) {
-          var workbook = parseXlsxXml(parts[0], "workbook XML");
+          var workbookDocument = parseXlsxXml(parts[0], "workbook XML");
           var relationships = parseXlsxXml(parts[1], "workbook relationships");
-          var sheets = workbook.getElementsByTagNameNS("*", "sheet");
-          if (!sheets.length) {
+          var sheetNodes = workbookDocument.getElementsByTagNameNS("*", "sheet");
+          if (!sheetNodes.length) {
             throw new Error("The Excel workbook has no worksheets.");
           }
-          var relationshipId = sheets[0].getAttribute("r:id") ||
-            sheets[0].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
           var relationshipNodes = relationships.getElementsByTagNameNS("*", "Relationship");
-          var target = "";
-          for (var index = 0; index < relationshipNodes.length; index += 1) {
-            if (relationshipNodes[index].getAttribute("Id") === relationshipId) {
-              if (relationshipNodes[index].getAttribute("TargetMode") === "External") {
-                throw new Error("External worksheets are not supported.");
-              }
-              target = relationshipNodes[index].getAttribute("Target");
-              break;
-            }
-          }
-          if (!target) {
-            throw new Error("Could not locate the first worksheet in the Excel workbook.");
-          }
-          var sheetPath = resolveXlsxTarget(target);
-          return Promise.all([
-            readXlsxEntry(archive, sheetPath, false),
-            readXlsxEntry(archive, "xl/sharedStrings.xml", true)
-          ]);
-        }).then(function (parts) {
-          var worksheet = parseXlsxXml(parts[0], "worksheet XML");
-          var sharedStrings = [];
-          if (parts[1]) {
-            var sharedDocument = parseXlsxXml(parts[1], "shared strings XML");
-            var stringNodes = sharedDocument.getElementsByTagNameNS("*", "si");
-            for (var stringIndex = 0; stringIndex < stringNodes.length; stringIndex += 1) {
-              var textNodes = stringNodes[stringIndex].getElementsByTagNameNS("*", "t");
-              var text = "";
-              for (var textIndex = 0; textIndex < textNodes.length; textIndex += 1) {
-                text += textNodes[textIndex].textContent;
-              }
-              sharedStrings.push(text);
-            }
-          }
-          var rowNodes = worksheet.getElementsByTagNameNS("*", "row");
-          var rows = [];
-          for (var rowIndex = 0; rowIndex < rowNodes.length; rowIndex += 1) {
-            var cells = rowNodes[rowIndex].getElementsByTagNameNS("*", "c");
-            var values = [];
-            for (var cellIndex = 0; cellIndex < cells.length; cellIndex += 1) {
-              var columnIndex = xlsxCellColumn(cells[cellIndex].getAttribute("r"));
-              if (columnIndex >= 0) {
-                values[columnIndex] = xlsxCellText(cells[cellIndex], sharedStrings);
+          var sheetFiles = Array.prototype.map.call(sheetNodes, function (sheetNode) {
+            var relationshipId = sheetNode.getAttribute("r:id") ||
+              sheetNode.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+            var target = "";
+            for (var relationIndex = 0; relationIndex < relationshipNodes.length; relationIndex += 1) {
+              if (relationshipNodes[relationIndex].getAttribute("Id") === relationshipId) {
+                if (relationshipNodes[relationIndex].getAttribute("TargetMode") === "External") {
+                  throw new Error("External worksheets are not supported.");
+                }
+                target = relationshipNodes[relationIndex].getAttribute("Target");
+                break;
               }
             }
-            rows.push({
-              number: Number(rowNodes[rowIndex].getAttribute("r")) || rowIndex + 1,
-              values: values
-            });
-          }
-          var headerIndex = -1;
-          var keyColumn = -1;
-          var valueColumn = -1;
-          rows.some(function (row, index) {
-            var normalized = row.values.map(function (value) { return String(value || "").trim().toLowerCase(); });
-            keyColumn = normalized.indexOf("key");
-            valueColumn = normalized.indexOf("value");
-            if (keyColumn !== -1 && valueColumn !== -1 && keyColumn !== valueColumn) {
-              headerIndex = index;
-              return true;
+            if (!target) {
+              throw new Error("Could not locate worksheet " + sheetNode.getAttribute("name") + ".");
             }
-            return false;
+            return { name: sheetNode.getAttribute("name"), path: resolveXlsxTarget(target) };
           });
-          if (headerIndex < 0) {
-            throw new Error("The first Excel worksheet must contain key and value columns. Start with the CSV template.");
-          }
-          var csvLines = ["key,value"];
-          for (var dataIndex = headerIndex + 1; dataIndex < rows.length; dataIndex += 1) {
-            var row = rows[dataIndex];
-            var key = String(row.values[keyColumn] || "").trim();
-            var value = String(row.values[valueColumn] || "").trim();
-            if (!key && !value) {
-              continue;
+          var reads = sheetFiles.map(function (sheet) {
+            return readXlsxEntry(archive, sheet.path, false);
+          });
+          reads.push(readXlsxEntry(archive, "xl/sharedStrings.xml", true));
+          return Promise.all(reads).then(function (loadedParts) {
+            var sharedStrings = [];
+            var sharedPart = loadedParts[sheetFiles.length];
+            if (sharedPart) {
+              var sharedDocument = parseXlsxXml(sharedPart, "shared strings XML");
+              var stringNodes = sharedDocument.getElementsByTagNameNS("*", "si");
+              for (var stringIndex = 0; stringIndex < stringNodes.length; stringIndex += 1) {
+                var textNodes = stringNodes[stringIndex].getElementsByTagNameNS("*", "t");
+                var text = "";
+                for (var textIndex = 0; textIndex < textNodes.length; textIndex += 1) {
+                  text += textNodes[textIndex].textContent;
+                }
+                sharedStrings.push(text);
+              }
             }
-            if (!key || !value) {
-              throw new Error("Excel worksheet row " + row.number + " must have both a key and a value.");
+            var sheets = sheetFiles.map(function (sheet, sheetIndex) {
+              var worksheet = parseXlsxXml(loadedParts[sheetIndex], "worksheet XML");
+              var rowNodes = worksheet.getElementsByTagNameNS("*", "row");
+              var rows = [];
+              for (var rowIndex = 0; rowIndex < rowNodes.length; rowIndex += 1) {
+                var cells = rowNodes[rowIndex].getElementsByTagNameNS("*", "c");
+                var values = [];
+                var types = [];
+                for (var cellIndex = 0; cellIndex < cells.length; cellIndex += 1) {
+                  var columnIndex = xlsxCellColumn(cells[cellIndex].getAttribute("r"));
+                  if (columnIndex >= 0) {
+                    values[columnIndex] = xlsxCellText(cells[cellIndex], sharedStrings);
+                    types[columnIndex] = cells[cellIndex].getAttribute("t") || "";
+                  }
+                }
+                rows.push({
+                  number: Number(rowNodes[rowIndex].getAttribute("r")) || rowIndex + 1,
+                  values: values,
+                  types: types
+                });
+              }
+              return { name: sheet.name, path: sheet.path, document: worksheet, rows: rows };
+            });
+            var result = { archive: archive, sheets: sheets, modified: {} };
+            var headerIndex = -1;
+            var keyColumn = -1;
+            var valueColumn = -1;
+            sheets[0].rows.some(function (row, index) {
+              var normalized = row.values.map(function (value) { return String(value || "").trim().toLowerCase(); });
+              keyColumn = normalized.indexOf("key");
+              valueColumn = normalized.indexOf("value");
+              if (keyColumn !== -1 && valueColumn !== -1 && keyColumn !== valueColumn) {
+                headerIndex = index;
+                return true;
+              }
+              return false;
+            });
+            if (headerIndex < 0) {
+              return { kind: "workbook", workbook: result };
             }
-            csvLines.push('"' + key.replace(/"/g, '""') + '","' + value.replace(/"/g, '""') + '"');
-          }
-          return parseLiveCsv(csvLines.join("\n"));
+            var csvLines = ["key,value"];
+            for (var dataIndex = headerIndex + 1; dataIndex < sheets[0].rows.length; dataIndex += 1) {
+              var row = sheets[0].rows[dataIndex];
+              var key = String(row.values[keyColumn] || "").trim();
+              var value = String(row.values[valueColumn] || "").trim();
+              if (!key && !value) {
+                continue;
+              }
+              if (!key || !value) {
+                throw new Error("Excel worksheet row " + row.number + " must have both a key and a value.");
+              }
+              csvLines.push('"' + key.replace(/"/g, '""') + '","' + value.replace(/"/g, '""') + '"');
+            }
+            return { kind: "metrics", data: parseLiveCsv(csvLines.join("\n")) };
+          });
         });
+      }
+
+      function renderFeatureWorkbook(featureId) {
+        var sources = featureWorkbooks[featureId] || [];
+        var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+        if (!panel || !sources.length) {
+          return;
+        }
+        var bookSelect = panel.querySelector("[data-feature-book]");
+        var select = panel.querySelector("[data-feature-sheet]");
+        var tableHost = panel.querySelector("[data-feature-workbook-table]");
+        var status = panel.querySelector("[data-feature-workbook-status]");
+        var sourceIndex = Number(bookSelect.value) || 0;
+        var source = sources[sourceIndex];
+        if (!source) { return; }
+        var removeButton = panel.querySelector("[data-remove-feature-workbook]");
+        if (removeButton) { removeButton.disabled = false; }
+        var sheetIndex = Number(select.value) || 0;
+        var sheet = source.workbook.sheets[sheetIndex];
+        var pageSize = 30;
+        var rows = sheet ? sheet.rows : [];
+        var headerRow = rows.length ? rows[0] : { values: [] };
+        var columnCount = rows.reduce(function (max, row) { return Math.max(max, row.values.length); }, 0);
+        var pageCount = Math.max(1, Math.ceil(Math.max(0, rows.length - 1) / pageSize));
+        var page = Math.max(0, Math.min(featureWorkbookPages[featureId] || 0, pageCount - 1));
+        featureWorkbookPages[featureId] = page;
+        status.textContent = sources.length + " workbook" + (sources.length === 1 ? "" : "s") + " loaded for this feature | showing " + source.fileName +
+          (source.handle ? " | live sync every 2 seconds" : featureWorkbookFallbackMode[featureId]
+            ? " | browser blocked live access; re-upload to refresh"
+            : " | saved preview; reselect with file access for live sync");
+        tableHost.textContent = "";
+        var table = document.createElement("table");
+        table.className = "registry-table";
+        var thead = document.createElement("thead");
+        var head = document.createElement("tr");
+        for (var col = 0; col < columnCount; col += 1) {
+          var th = document.createElement("th");
+          th.textContent = String(headerRow.values[col] || workbookColumnName(col));
+          head.appendChild(th);
+        }
+        thead.appendChild(head);
+        table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        var visibleRows = rows.slice(1 + page * pageSize, 1 + (page + 1) * pageSize);
+        visibleRows.forEach(function (row) {
+          var tr = document.createElement("tr");
+          for (var index = 0; index < columnCount; index += 1) {
+            var td = document.createElement("td");
+            td.textContent = String(row.values[index] === undefined || row.values[index] === null ? "" : row.values[index]);
+            tr.appendChild(td);
+          }
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        tableHost.appendChild(table);
+        var pagination = document.createElement("div");
+        pagination.className = "feature-workbook-pagination";
+        var previous = document.createElement("button");
+        previous.type = "button";
+        previous.dataset.featureWorkbookPage = "-1";
+        previous.dataset.featureId = featureId;
+        previous.textContent = "Previous";
+        previous.disabled = page === 0;
+        var pageLabel = document.createElement("span");
+        pageLabel.textContent = (rows.length > 1 ? rows.length - 1 : 0) + " records · page " + (page + 1) + " of " + pageCount;
+        var next = document.createElement("button");
+        next.type = "button";
+        next.dataset.featureWorkbookPage = "1";
+        next.dataset.featureId = featureId;
+        next.textContent = "Next";
+        next.disabled = page >= pageCount - 1;
+        pagination.appendChild(previous);
+        pagination.appendChild(pageLabel);
+        pagination.appendChild(next);
+        tableHost.appendChild(pagination);
+      }
+
+      function featureForWorkbookName(fileName) {
+        var name = String(fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (name.indexOf("industrysectors") >= 0 || name.indexOf("allregisteredprograms") >= 0 ||
+            name.indexOf("ctpr") >= 0 || name.indexOf("registeredprograms") >= 0) {
+          return "registered-programs";
+        }
+        if (name.indexOf("microcredentialrecognition") >= 0 || name.indexOf("rpl") >= 0) {
+          return "mcc-rpl";
+        }
+        if (name.indexOf("registereddiploma") >= 0 || name.indexOf("diploma") >= 0) {
+          return "registered-diploma";
+        }
+        return "";
+      }
+
+      function importFeatureWorkbook(featureId, files, handles) {
+        files = Array.prototype.slice.call(files || []);
+        if (!files.length) { return; }
+        var invalidFile = files.filter(function (file) {
+          return file.name.slice(file.name.lastIndexOf(".")).toLowerCase() !== ".xlsx";
+        })[0];
+        if (invalidFile) {
+          showNotice("Choose .xlsx workbooks for this feature.");
+          return;
+        }
+        var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+        var status = panel && panel.querySelector("[data-feature-workbook-status]");
+        if (status) { status.textContent = "Reading " + files.length + " workbook" + (files.length === 1 ? "" : "s") + "…"; }
+        files.reduce(function (queue, file, fileIndex) {
+          return queue.then(function (loaded) {
+            return readLiveFileContent(file).then(function (content) {
+              return parseLiveXlsx(content).then(function (parsed) {
+                if (!parsed || parsed.kind !== "workbook") {
+                  throw new Error(file.name + " does not contain a workbook suitable for this feature preview.");
+                }
+                loaded.push({
+                  fileName: file.name,
+                  handle: handles && handles[fileIndex] ? handles[fileIndex] : null,
+                  signature: file.lastModified + ":" + file.size,
+                  workbook: { sheets: parsed.workbook.sheets.map(function (sheet) {
+                    return { name: sheet.name, rows: sheet.rows.map(function (row) {
+                      return { number: row.number, values: row.values };
+                    }) };
+                  }) }
+                });
+                return loaded;
+              });
+            });
+          });
+        }, Promise.resolve([])).then(function (loaded) {
+          var destinations = {};
+          loaded.forEach(function (source) {
+            var normalizedName = source.fileName.toLowerCase().replace(/[^a-z0-9]/g, "");
+            var diplomaOverride = featureId === "registered-diploma" &&
+              (normalizedName.indexOf("registeredprograms") >= 0 || normalizedName.indexOf("allregisteredprograms") >= 0);
+            var destination = diplomaOverride ? featureId : featureForWorkbookName(source.fileName) || featureId;
+            if (!destinations[destination]) { destinations[destination] = []; }
+            destinations[destination].push(source);
+          });
+          var selectedWorkbookIndices = {};
+          Object.keys(destinations).forEach(function (destination) {
+            featureWorkbooks[destination] = featureWorkbooks[destination] || [];
+            destinations[destination].forEach(function (source) {
+              var existingIndex = featureWorkbooks[destination].findIndex(function (existing) {
+                return existing.fileName.toLowerCase() === source.fileName.toLowerCase();
+              });
+              if (existingIndex < 0) {
+                existingIndex = featureWorkbooks[destination].length;
+                featureWorkbooks[destination].push(source);
+              } else {
+                featureWorkbooks[destination][existingIndex] = source;
+              }
+              if (selectedWorkbookIndices[destination] === undefined) { selectedWorkbookIndices[destination] = existingIndex; }
+            });
+            var destinationPanel = document.querySelector('[data-feature-workbook="' + destination + '"]');
+            var bookSelect = destinationPanel.querySelector("[data-feature-book]");
+            bookSelect.textContent = "";
+            featureWorkbooks[destination].forEach(function (source, index) {
+              var option = document.createElement("option");
+              option.value = String(index);
+              option.textContent = source.fileName;
+              bookSelect.appendChild(option);
+            });
+            bookSelect.value = String(selectedWorkbookIndices[destination]);
+            bookSelect.disabled = false;
+            populateFeatureSheetOptions(destination);
+          });
+          if (!destinations[featureId] && status) {
+            var destinationLabels = {
+              "registered-programs": "Registered Programs",
+              "mcc-rpl": "MCC / RPL",
+              "registered-diploma": "Registered Diploma"
+            };
+            status.textContent = "Uploaded workbooks were routed by filename to " + Object.keys(destinations).map(function (destination) {
+              return destinationLabels[destination] || destination;
+            }).join(", ") + ". Their reports have been updated.";
+          }
+          refreshReportingYears();
+          applyImportedWorkbookMappings();
+          saveFeatureWorkbooks();
+          Object.keys(destinations).forEach(renderFeatureWorkbook);
+          startFeatureWorkbookPolling();
+        }).catch(function (error) {
+          if (status) { status.textContent = "Could not import workbook: " + error.message; }
+        });
+      }
+
+      function populateFeatureSheetOptions(featureId) {
+        var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+        var bookSelect = panel && panel.querySelector("[data-feature-book]");
+        var sheetSelect = panel && panel.querySelector("[data-feature-sheet]");
+        var source = featureWorkbooks[featureId] && featureWorkbooks[featureId][Number(bookSelect.value) || 0];
+        if (!source || !sheetSelect) { return; }
+        sheetSelect.textContent = "";
+        source.workbook.sheets.forEach(function (sheet, index) {
+          var option = document.createElement("option");
+          option.value = String(index);
+          option.textContent = sheet.name;
+          sheetSelect.appendChild(option);
+        });
+        sheetSelect.disabled = !source.workbook.sheets.length;
+      }
+
+      function startFeatureWorkbookPolling() {
+        if (featureWorkbookPollTimer === null) {
+          featureWorkbookPollTimer = window.setInterval(pollFeatureWorkbooks, 2000);
+        }
+      }
+
+      function pollFeatureWorkbooks() {
+        if (featureWorkbookPollBusy) { return; }
+        var watched = [];
+        Object.keys(featureWorkbooks).forEach(function (featureId) {
+          (featureWorkbooks[featureId] || []).forEach(function (source) {
+            if (source.handle) { watched.push({ featureId: featureId, source: source }); }
+          });
+        });
+        if (!watched.length) {
+          if (featureWorkbookPollTimer !== null) {
+            window.clearInterval(featureWorkbookPollTimer);
+            featureWorkbookPollTimer = null;
+          }
+          return;
+        }
+        featureWorkbookPollBusy = true;
+        var changedFeatures = {};
+        watched.reduce(function (queue, item) {
+          return queue.then(function () {
+            return item.source.handle.getFile().then(function (file) {
+              var signature = file.lastModified + ":" + file.size;
+              if (signature === item.source.signature) { return; }
+              return readLiveFileContent(file).then(function (content) {
+                return parseLiveXlsx(content);
+              }).then(function (parsed) {
+                if (!parsed || parsed.kind !== "workbook") {
+                  throw new Error("The updated file is not a readable Excel workbook.");
+                }
+                item.source.signature = signature;
+                item.source.workbook = { sheets: parsed.workbook.sheets.map(function (sheet) {
+                  return { name: sheet.name, rows: sheet.rows.map(function (row) {
+                    return { number: row.number, values: row.values };
+                  }) };
+                }) };
+                delete item.source.watchError;
+                changedFeatures[item.featureId] = true;
+              });
+            }).catch(function (error) {
+              item.source.watchError = error && error.message ? error.message : String(error);
+              item.source.handle = null;
+              changedFeatures[item.featureId] = true;
+            });
+          });
+        }, Promise.resolve()).then(function () {
+          if (!Object.keys(changedFeatures).length) { return; }
+          refreshReportingYears();
+          applyImportedWorkbookMappings();
+          saveFeatureWorkbooks();
+          Object.keys(changedFeatures).forEach(renderFeatureWorkbook);
+          Object.keys(changedFeatures).forEach(function (featureId) {
+            var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+            var status = panel && panel.querySelector("[data-feature-workbook-status]");
+            var failed = (featureWorkbooks[featureId] || []).filter(function (source) { return source.watchError; });
+            if (status && failed.length) {
+              status.textContent = "Live sync stopped for " + failed.map(function (source) { return source.fileName; }).join(", ") + ": " + failed[0].watchError;
+            }
+          });
+        }).finally(function () {
+          featureWorkbookPollBusy = false;
+        });
+      }
+
+      function connectFeatureWorkbookInput(featureId) {
+        var featureInput = document.createElement("input");
+        featureInput.type = "file";
+        featureInput.multiple = true;
+        featureInput.accept = ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        featureInput.hidden = true;
+        featureInput.addEventListener("change", function () {
+          importFeatureWorkbook(featureId, featureInput.files);
+          featureInput.remove();
+        });
+        document.body.appendChild(featureInput);
+        featureInput.click();
+      }
+
+      function connectFeatureWorkbooks(featureId) {
+        if (featureWorkbookFallbackMode[featureId]) {
+          connectFeatureWorkbookInput(featureId);
+          return;
+        }
+        if (typeof window.showOpenFilePicker === "function") {
+          window.showOpenFilePicker({
+            multiple: true,
+            types: [{
+              description: "Excel workbooks",
+              accept: { "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"] }
+            }]
+          }).then(function (handles) {
+            if (!handles || !handles.length) { return; }
+            return Promise.all(handles.map(function (handle) { return handle.getFile(); })).then(function (files) {
+              importFeatureWorkbook(featureId, files, handles);
+            });
+          }).catch(function (error) {
+            if (error && error.name === "AbortError") { return; }
+            var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+            var status = panel && panel.querySelector("[data-feature-workbook-status]");
+            featureWorkbookFallbackMode[featureId] = true;
+            if (status) { status.textContent = "Direct file access was blocked. If no upload window opened, click Add Excel workbook again to use standard upload."; }
+            connectFeatureWorkbookInput(featureId);
+          });
+          return;
+        }
+        featureWorkbookFallbackMode[featureId] = true;
+        connectFeatureWorkbookInput(featureId);
+      }
+
+      function setWorkbookPanelCollapsed(button, collapsed) {
+        var content = document.getElementById(button.dataset.toggleWorkbookContent);
+        if (!content) { return; }
+        content.hidden = collapsed;
+        button.setAttribute("aria-expanded", String(!collapsed));
+        button.textContent = collapsed ? "Show workbooks" : "Hide workbooks";
+        try {
+          window.localStorage.setItem("utpras-workbook-panel-hidden-" + content.id, collapsed ? "true" : "false");
+          if (content.id === "registered-programs-workbook-content") {
+            window.localStorage.setItem("utpras-registered-workbooks-hidden", collapsed ? "true" : "false");
+          }
+        } catch (error) {
+          // The panel still toggles for this page even when browser storage is unavailable.
+        }
+      }
+
+      function restoreWorkbookPanelVisibility() {
+        document.querySelectorAll("[data-toggle-workbook-content]").forEach(function (button) {
+          var contentId = button.dataset.toggleWorkbookContent;
+          var key = "utpras-workbook-panel-hidden-" + contentId;
+          try {
+            var isHidden = window.localStorage.getItem(key) === "true";
+            if (contentId === "registered-programs-workbook-content" && window.localStorage.getItem("utpras-registered-workbooks-hidden") === "true") {
+              isHidden = true;
+            }
+            setWorkbookPanelCollapsed(button, isHidden);
+          } catch (error) {
+            setWorkbookPanelCollapsed(button, false);
+          }
+        });
+      }
+
+      function cleanWorkbookRows(sheet) {
+        return sheet.rows.filter(function (row) {
+          return row.values.some(function (value) { return String(value || "").trim() !== ""; });
+        });
+      }
+
+      function workbookDataRows(sheet) {
+        var rows = cleanWorkbookRows(sheet);
+        return rows.length > 1 ? rows.slice(1) : [];
+      }
+
+      function countWorkbookRecords(sheet) {
+        return workbookDataRows(sheet).length;
+      }
+
+      function workbookDateColumn(sheet) {
+        var rows = cleanWorkbookRows(sheet);
+        if (!rows.length) { return -1; }
+        return rows[0].values.map(normalizedHeader).findIndex(function (value) {
+          return value === "dateissued" || value === "issueddate";
+        });
+      }
+
+      function workbookHasIssueDate(source) {
+        return !!(source && source.workbook && source.workbook.sheets.some(function (sheet) {
+          return workbookDateColumn(sheet) >= 0;
+        }));
+      }
+
+      function workbookDateYear(value) {
+        var text = String(value === undefined || value === null ? "" : value).trim();
+        if (!text) { return null; }
+        var numeric = Number(text);
+        if (isFinite(numeric) && numeric > 20000 && numeric < 100000) {
+          return new Date(Date.UTC(1899, 11, 30) + numeric * 86400000).getUTCFullYear();
+        }
+        if (/^(19|20)\d{2}$/.test(text)) { return Number(text); }
+        var parsed = new Date(text);
+        return isNaN(parsed.getTime()) ? null : parsed.getFullYear();
+      }
+
+      function workbookRowsForReportYear(sheet) {
+        var rows = cleanWorkbookRows(sheet);
+        if (rows.length < 2) { return []; }
+        var dateIndex = workbookDateColumn(sheet);
+        var dataRows = rows.slice(1);
+        if (dateIndex < 0) { return dataRows; }
+        var selectedYear = Number(period.value);
+        return dataRows.filter(function (row) {
+          return workbookDateYear(row.values[dateIndex]) === selectedYear;
+        });
+      }
+
+      function countWorkbookRecordsForReportYear(sheet) {
+        return workbookRowsForReportYear(sheet).length;
+      }
+
+      function refreshReportingYears() {
+        var currentYear = Number(new Intl.DateTimeFormat("en", { timeZone: "Asia/Manila", year: "numeric" }).format(new Date()));
+        var years = {};
+        for (var year = 2022; year <= 2035; year += 1) { years[year] = true; }
+        var selectedYear = reportYearManuallySelected && period.value ? period.value : String(currentYear);
+        var availableYears = Object.keys(years).map(Number).sort(function (left, right) { return right - left; });
+        period.textContent = "";
+        availableYears.forEach(function (year) {
+          var option = document.createElement("option");
+          option.value = String(year);
+          option.textContent = "Reporting year: " + year;
+          period.appendChild(option);
+        });
+        var defaultYear = Math.min(2035, Math.max(2022, currentYear));
+        period.value = years[selectedYear] ? selectedYear : String(defaultYear);
+      }
+
+      function normalizedHeader(value) {
+        return String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      }
+
+      function renderImportedSectorData(records) {
+        if (!records || !records.length) { return; }
+        var colors = ["#1769d2", "#3184ed", "#49a1e2", "#6cb9e8", "#86c3e9", "#148765", "#35a77f", "#21966f", "#f2b84b", "#ee9b35", "#da7840", "#a178c7"];
+        var total = records.reduce(function (sum, item) { return sum + item.count; }, 0);
+        var cumulative = 0;
+        var stops = records.map(function (item, index) {
+          var start = cumulative;
+          cumulative += total ? item.count / total * 100 : 0;
+          return colors[index % colors.length] + " " + start.toFixed(2) + "% " + cumulative.toFixed(2) + "%";
+        });
+        var donut = document.querySelector("#registered-programs .donut");
+        var totalNode = document.querySelector("[data-sector-total]");
+        var legend = document.querySelector("#registered-programs .sector-legend");
+        if (donut) {
+          donut.style.background = total ? "conic-gradient(" + stops.join(", ") + ")" : "conic-gradient(#dce7f4 0% 100%)";
+          donut.setAttribute("aria-label", "Industry sector distribution: " + records.map(function (item) {
+            return item.name + " " + item.count;
+          }).join(", "));
+        }
+        if (totalNode) { totalNode.textContent = total; }
+        if (legend) {
+          legend.textContent = "";
+          records.forEach(function (item, index) {
+            var row = document.createElement("div");
+            row.className = "sector-row";
+            var name = document.createElement("span");
+            name.className = "sector-name";
+            var key = document.createElement("i");
+            key.className = "sector-key";
+            key.style.background = colors[index % colors.length];
+            var label = document.createElement("span");
+            label.textContent = item.name;
+            name.appendChild(key);
+            name.appendChild(label);
+            var value = document.createElement("strong");
+            value.textContent = item.count + " / " + (total ? Math.round(item.count / total * 100) : 0) + "%";
+            row.appendChild(name);
+            row.appendChild(value);
+            legend.appendChild(row);
+          });
+        }
+      }
+
+      function renderImportedProgramRecords(records) {
+        var list = document.querySelector("#registered-programs .program-areas-panel .program-list");
+        if (!list) { return; }
+        Array.prototype.forEach.call(list.querySelectorAll(".imported-program-scroll"), function (container) { container.remove(); });
+        Array.prototype.forEach.call(list.querySelectorAll(".imported-program-summary"), function (summary) { summary.remove(); });
+        var emptyHint = list.querySelector("[data-empty-program-areas]");
+        if (emptyHint) { emptyHint.hidden = records.length > 0; }
+        if (!records.length) { return; }
+        var summary = document.createElement("p");
+        summary.className = "imported-program-summary";
+        summary.textContent = records.length.toLocaleString() + " registered programs loaded. Scroll the table to view every record.";
+        var scroll = document.createElement("div");
+        scroll.className = "imported-program-scroll";
+        var table = document.createElement("table");
+        table.className = "registry-table imported-program-table";
+        var thead = document.createElement("thead");
+        var heading = document.createElement("tr");
+        ["Program title", "Training regulation"].forEach(function (label) {
+          var th = document.createElement("th");
+          th.textContent = label;
+          heading.appendChild(th);
+        });
+        thead.appendChild(heading);
+        table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        records.forEach(function (record) {
+          var row = document.createElement("tr");
+          var title = document.createElement("td");
+          title.textContent = record.title;
+          var status = document.createElement("td");
+          status.textContent = record.status;
+          row.appendChild(title);
+          row.appendChild(status);
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        scroll.appendChild(table);
+        list.appendChild(summary);
+        list.appendChild(scroll);
+      }
+
+      function programRecordsFromSheet(sheet, titleColumn, statusColumn, defaultStatus, includeAllYears) {
+        var rows = cleanWorkbookRows(sheet);
+        if (rows.length < 2) { return []; }
+        var headers = rows[0].values.map(normalizedHeader);
+        var titleIndex = titleColumn === undefined ? headers.findIndex(function (value) { return value.indexOf("programtitle") >= 0 || value.indexOf("qualificationtitle") >= 0; }) : titleColumn;
+        var statusIndex = statusColumn === undefined ? headers.findIndex(function (value) { return value.indexOf("ctpr") >= 0 || value.indexOf("status") >= 0 || value === "wtr" || value === "ntr"; }) : statusColumn;
+        if (statusColumn === undefined) {
+          var bestStatusColumn = -1;
+          var bestStatusMatches = 0;
+          for (var colIndex = 0; colIndex < rows[0].values.length; colIndex += 1) {
+            var matches = rows.slice(1).filter(function (row) {
+              var value = String(row.values[colIndex] || "").trim().toUpperCase();
+              return value === "WTR" || value === "NTR";
+            }).length;
+            if (matches > bestStatusMatches) {
+              bestStatusColumn = colIndex;
+              bestStatusMatches = matches;
+            }
+          }
+          if (bestStatusMatches) { statusIndex = bestStatusColumn; }
+        }
+        if (titleIndex < 0) { titleIndex = 0; }
+        var dataRows = rows.slice(1);
+        var dateIndex = workbookDateColumn(sheet);
+        if (dateIndex >= 0 && !includeAllYears) {
+          var selectedYear = Number(period.value);
+          dataRows = dataRows.filter(function (row) { return workbookDateYear(row.values[dateIndex]) === selectedYear; });
+        }
+        return dataRows.map(function (row) {
+          return {
+            title: String(row.values[titleIndex] || "").trim(),
+            status: String(statusIndex >= 0 ? row.values[statusIndex] || "" : defaultStatus || "").trim() || defaultStatus || "Registered"
+          };
+        }).filter(function (record) { return !!record.title; });
+      }
+
+      function applyWorkbookToFeature(source, statuses, featureId) {
+        var filename = String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        var sheets = source.workbook.sheets;
+        if (featureId === "registered-programs") {
+          if (filename.indexOf("industrysectors") >= 0) {
+            var sectorSheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+            if (sectorSheet) {
+              var sectorRows = cleanWorkbookRows(sectorSheet);
+              var headers = sectorRows[0].values.map(normalizedHeader);
+              var sectorIndex = headers.findIndex(function (value) { return value === "sector" || value === "sectors" || value.indexOf("sector") >= 0; });
+              var countIndex = headers.findIndex(function (value) { return value.indexOf("program") >= 0 || value.indexOf("count") >= 0 || value.indexOf("number") >= 0; });
+              if (sectorIndex < 0) { sectorIndex = 0; }
+              if (countIndex < 0) {
+                countIndex = sectorRows[0].values.findIndex(function (_, index) {
+                  return index !== sectorIndex && sectorRows.slice(1).some(function (row) { return workbookNumber(row.values[index]) !== null; });
+                });
+              }
+              if (sectorIndex >= 0 && countIndex >= 0) {
+                sectorWorkbookData = sectorRows.slice(1).map(function (row) {
+                  return { name: String(row.values[sectorIndex] || "").trim(), count: workbookNumber(row.values[countIndex]) };
+                }).filter(function (item) { return item.name && isFinite(item.count) && item.count >= 0; });
+                renderImportedSectorData(sectorWorkbookData);
+                statuses.push("Industry sectors: " + sectorWorkbookData.length + " categories, " + sectorWorkbookData.reduce(function (sum, item) { return sum + item.count; }, 0) + " programs (all years; no issue dates in workbook).");
+              } else {
+                statuses.push("Industry sectors workbook loaded, but no sector and program-count columns were found.");
+              }
+            }
+            return;
+          }
+          if (filename.indexOf("ctpr") >= 0) {
+            var ctprSheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+            if (ctprSheet) {
+              var ctprRows = cleanWorkbookRows(ctprSheet);
+              var ctprHeaders = ctprRows[0].values.map(normalizedHeader);
+              var statusIndex = ctprHeaders.findIndex(function (value) { return value.indexOf("ctpr") >= 0 || value.indexOf("status") >= 0; });
+              var wtrCount = 0;
+              var ntrCount = 0;
+              ctprRows.slice(1).forEach(function (row) {
+                var statusValue = String(row.values[statusIndex >= 0 ? statusIndex : 1] || "").trim().toUpperCase();
+                if (statusValue === "WTR") { wtrCount += 1; }
+                if (statusValue === "NTR") { ntrCount += 1; }
+              });
+              renderImportedProgramRecords(programRecordsFromSheet(ctprSheet));
+              setDisplayedValues('[data-stat="programs"]', wtrCount + ntrCount);
+              setDisplayedValues('[data-stat="wtr"]', wtrCount);
+              setDisplayedValues('[data-stat="ntr"]', ntrCount);
+              statuses.push("CTPR: " + (wtrCount + ntrCount) + " programs, " + wtrCount + " WTR and " + ntrCount + " NTR (all years; no issue dates in workbook).");
+            }
+            return;
+          }
+          if (filename.indexOf("allregisteredprograms") >= 0) {
+            var listSheet = sheets.filter(function (sheet) { return normalizedHeader(sheet.name).indexOf("noofregisteredprograms") >= 0; })[0];
+            var wtrSheet = sheets.filter(function (sheet) { return normalizedHeader(sheet.name) === "wtr"; })[0];
+            var ntrSheet = sheets.filter(function (sheet) { return normalizedHeader(sheet.name) === "ntr"; })[0];
+            var totalCount = listSheet ? programRecordsFromSheet(listSheet, 1, -1, "Registered", true).length : 0;
+            var wtrCount = wtrSheet ? countWorkbookRecords(wtrSheet) : 0;
+            var ntrCount = ntrSheet ? countWorkbookRecords(ntrSheet) : 0;
+            if (!listSheet) { totalCount = wtrCount + ntrCount; }
+            var allProgramRecords = [];
+            if (wtrSheet) { allProgramRecords = allProgramRecords.concat(programRecordsFromSheet(wtrSheet, 0, -1, "WTR")); }
+            if (ntrSheet) { allProgramRecords = allProgramRecords.concat(programRecordsFromSheet(ntrSheet, 0, -1, "NTR")); }
+            renderImportedProgramRecords(allProgramRecords);
+            setDisplayedValues('[data-stat="programs"]', totalCount);
+            setDisplayedValues('[data-stat="wtr"]', wtrCount);
+            setDisplayedValues('[data-stat="ntr"]', ntrCount);
+            statuses.push("All Registered Programs: " + totalCount + " programs, " + wtrCount + " WTR and " + ntrCount + " NTR (all years; no issue dates in workbook).");
+            return;
+          }
+          if (filename.indexOf("registeredprograms") >= 0) {
+            var registrySheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+            var registryRecords = registrySheet ? programRecordsFromSheet(registrySheet, undefined, undefined, undefined, true) : [];
+            var registryCount = registryRecords.length;
+            if (registrySheet) { renderImportedProgramRecords(registryRecords); }
+            setDisplayedValues('[data-stat="programs"]', registryCount);
+            var registryWtr = registryRecords.filter(function (record) { return record.status.toUpperCase() === "WTR"; }).length;
+            var registryNtr = registryRecords.filter(function (record) { return record.status.toUpperCase() === "NTR"; }).length;
+            setDisplayedValues('[data-stat="wtr"]', registryWtr);
+            setDisplayedValues('[data-stat="ntr"]', registryNtr);
+            statuses.push("Registered Programs registry: " + registryCount + " total records, " + registryWtr + " WTR and " + registryNtr + " NTR (all workbook years).");
+          }
+          return;
+        }
+        if (featureId === "mcc-rpl" && filename.indexOf("microcredentialrecognition") >= 0) {
+          var mccSheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+          var mccCount = mccSheet ? countWorkbookRecords(mccSheet) : 0;
+          setDisplayedValues('[data-mcc-metric="mcc"]', mccCount);
+          statuses.push("Micro-credential recognition: " + mccCount + " total records in the workbook.");
+          return;
+        }
+        if (featureId === "mcc-rpl" && filename.indexOf("rpl") >= 0) {
+          var rplSheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+          var rplRows = rplSheet ? workbookDataRows(rplSheet) : [];
+          setDisplayedValues('[data-mcc-metric="rpl"]', rplRows.length);
+          var tbody = document.querySelector("#mcc-rpl .authority-table tbody");
+          if (tbody) {
+            Array.prototype.forEach.call(tbody.querySelectorAll(".imported-rpl-row"), function (row) { row.remove(); });
+            rplRows.forEach(function (dataRow) {
+              var tr = document.createElement("tr");
+              tr.className = "imported-rpl-row";
+              var title = document.createElement("td");
+              title.textContent = String(dataRow.values[1] || "").trim();
+              var authority = document.createElement("td");
+              authority.textContent = String(dataRow.values[2] || "").trim();
+              var statusCell = document.createElement("td");
+              var status = document.createElement("span");
+              status.className = "status-pill";
+              status.textContent = authority.textContent ? "Certificate recorded" : "No certificate number";
+              statusCell.appendChild(status);
+              tr.appendChild(title);
+              tr.appendChild(authority);
+              tr.appendChild(statusCell);
+              tbody.appendChild(tr);
+            });
+            updateRplAreaCount(document.getElementById("mcc-rpl"));
+          }
+          statuses.push("RPL: " + rplRows.length + " authority records (all years; no issue dates in workbook).");
+          return;
+        }
+        if (featureId === "registered-diploma") {
+          var diplomaSheet = sheets.filter(function (sheet) { return cleanWorkbookRows(sheet).length > 1; })[0];
+          var diplomaCount = diplomaSheet ? countWorkbookRecords(diplomaSheet) : 0;
+          var countNode = document.querySelector("[data-diploma-registry-count]");
+          if (countNode) { countNode.textContent = String(diplomaCount); }
+          statuses.push(source.fileName + ": " + diplomaCount + " total records loaded into Diploma.");
+        }
+      }
+
+      function applyImportedWorkbookMappings() {
+        var statuses = { "registered-programs": [], "mcc-rpl": [], "registered-diploma": [] };
+        sectorWorkbookData = null;
+        Object.keys(featureWorkbooks).forEach(function (featureId) {
+          (featureWorkbooks[featureId] || []).slice().sort(function (left, right) {
+            return Number(workbookHasIssueDate(left)) - Number(workbookHasIssueDate(right));
+          }).forEach(function (source) {
+            if (!statuses[featureId]) { statuses[featureId] = []; }
+            applyWorkbookToFeature(source, statuses[featureId], featureId);
+          });
+        });
+        Object.keys(statuses).forEach(function (featureId) {
+          var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+          var mappingStatus = panel && panel.querySelector("[data-feature-mapping-status]");
+          if (mappingStatus) { mappingStatus.textContent = statuses[featureId].join(" | "); }
+        });
+        updateDashboardCharts();
+      }
+
+      function saveFeatureWorkbooks() {
+        var saved = {};
+        Object.keys(featureWorkbooks).forEach(function (featureId) {
+          saved[featureId] = featureWorkbooks[featureId].map(function (source) {
+            return {
+              fileName: source.fileName,
+              sheets: source.workbook.sheets.map(function (sheet) {
+                return { name: sheet.name, rows: sheet.rows.map(function (row) {
+                  return { number: row.number, values: row.values };
+                }) };
+              })
+            };
+          });
+        });
+        try {
+          window.localStorage.setItem("utpras-feature-workbooks-v1", JSON.stringify(saved));
+        } catch (error) {
+          showNotice("Workbook previews could not be saved in this browser: " + error.message);
+        }
+      }
+
+      function removeWorkbookMapping(featureId, removedSource) {
+        var sources = featureWorkbooks[featureId] || [];
+        var name = String(removedSource.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (featureId === "registered-programs") {
+          var hasIndustryWorkbook = sources.some(function (source) {
+            return String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "").indexOf("industrysectors") >= 0;
+          });
+          if (name.indexOf("industrysectors") >= 0 && !hasIndustryWorkbook) {
+            var donut = document.querySelector("#registered-programs .donut");
+            var total = document.querySelector("[data-sector-total]");
+            var legend = document.querySelector("#registered-programs .sector-legend");
+            sectorWorkbookData = null;
+            if (donut) {
+              donut.style.background = "conic-gradient(#dce7f4 0% 100%)";
+              donut.setAttribute("aria-label", "No industry sector data has been entered.");
+            }
+            if (total) { total.textContent = "—"; }
+            if (legend) {
+              legend.textContent = "";
+              var empty = document.createElement("p");
+              empty.className = "empty-data-hint";
+              empty.textContent = "No sector data yet.";
+              legend.appendChild(empty);
+            }
+          }
+          var hasProgramWorkbook = sources.some(function (source) {
+            var sourceName = String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            return sourceName.indexOf("ctpr") >= 0 || sourceName.indexOf("allregisteredprograms") >= 0 ||
+              sourceName.indexOf("registeredprograms") >= 0;
+          });
+          var hasRegulationWorkbook = sources.some(function (source) {
+            var sourceName = String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            return sourceName.indexOf("ctpr") >= 0 || sourceName.indexOf("allregisteredprograms") >= 0;
+          });
+          if (!hasProgramWorkbook) {
+            setDisplayedValues('[data-stat="programs"]', "—");
+            renderImportedProgramRecords([]);
+          }
+          if (!hasRegulationWorkbook) {
+            setDisplayedValues('[data-stat="wtr"]', "—");
+            setDisplayedValues('[data-stat="ntr"]', "—");
+          }
+        } else if (featureId === "mcc-rpl") {
+          if (name.indexOf("microcredentialrecognition") >= 0 && !sources.some(function (source) {
+            return String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "").indexOf("microcredentialrecognition") >= 0;
+          })) {
+            setDisplayedValues('[data-mcc-metric="mcc"]', "—");
+          }
+          if (name.indexOf("rpl") >= 0 && !sources.some(function (source) {
+            return String(source.fileName || "").toLowerCase().replace(/[^a-z0-9]/g, "").indexOf("rpl") >= 0;
+          })) {
+            setDisplayedValues('[data-mcc-metric="rpl"]', "—");
+            var tbody = document.querySelector("#mcc-rpl .authority-table tbody");
+            if (tbody) {
+              Array.prototype.forEach.call(tbody.querySelectorAll(".imported-rpl-row"), function (row) { row.remove(); });
+              updateRplAreaCount(document.getElementById("mcc-rpl"));
+            }
+          }
+        } else if (featureId === "registered-diploma" && !sources.length) {
+          var countNode = document.querySelector("[data-diploma-registry-count]");
+          if (countNode) { countNode.textContent = "—"; }
+        }
+      }
+
+      function removeFeatureWorkbook(featureId) {
+        var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+        var select = panel && panel.querySelector("[data-feature-book]");
+        var sources = featureWorkbooks[featureId] || [];
+        var selectedIndex = select ? Number(select.value) || 0 : -1;
+        if (selectedIndex < 0 || selectedIndex >= sources.length) { return; }
+        var removedSource = sources.splice(selectedIndex, 1)[0];
+        var tableHost = panel.querySelector("[data-feature-workbook-table]");
+        var status = panel.querySelector("[data-feature-workbook-status]");
+        var mappingStatus = panel.querySelector("[data-feature-mapping-status]");
+        var sheetSelect = panel.querySelector("[data-feature-sheet]");
+        var removeButton = panel.querySelector("[data-remove-feature-workbook]");
+        if (sources.length) {
+          select.textContent = "";
+          sources.forEach(function (source, index) {
+            var option = document.createElement("option");
+            option.value = String(index);
+            option.textContent = source.fileName;
+            select.appendChild(option);
+          });
+          var nextIndex = Math.min(selectedIndex, sources.length - 1);
+          select.value = String(nextIndex);
+          populateFeatureSheetOptions(featureId);
+          featureWorkbookPages[featureId] = 0;
+          if (removeButton) { removeButton.disabled = false; }
+          renderFeatureWorkbook(featureId);
+        } else {
+          delete featureWorkbooks[featureId];
+          select.textContent = "";
+          var option = document.createElement("option");
+          option.value = "";
+          option.textContent = "No workbook loaded";
+          select.appendChild(option);
+          select.disabled = true;
+          sheetSelect.textContent = "";
+          var sheetOption = document.createElement("option");
+          sheetOption.value = "";
+          sheetOption.textContent = "Choose a workbook first";
+          sheetSelect.appendChild(sheetOption);
+          sheetSelect.disabled = true;
+          tableHost.textContent = "";
+          status.textContent = "No workbook imported for this feature.";
+          if (mappingStatus) { mappingStatus.textContent = ""; }
+          if (removeButton) { removeButton.disabled = true; }
+        }
+        removeWorkbookMapping(featureId, removedSource);
+        saveFeatureWorkbooks();
+        refreshReportingYears();
+        applyImportedWorkbookMappings();
+      }
+
+      function restoreFeatureWorkbooks() {
+        try {
+          var saved = JSON.parse(window.localStorage.getItem("utpras-feature-workbooks-v1") || "{}");
+          Object.keys(saved).forEach(function (featureId) {
+            if (!Array.isArray(saved[featureId])) { return; }
+            featureWorkbooks[featureId] = saved[featureId].map(function (source) {
+              return {
+                fileName: String(source.fileName || "Imported workbook"),
+                workbook: { sheets: (source.sheets || []).map(function (sheet) {
+                  return { name: String(sheet.name || "Worksheet"), rows: Array.isArray(sheet.rows) ? sheet.rows : [] };
+                }) }
+              };
+            });
+            var panel = document.querySelector('[data-feature-workbook="' + featureId + '"]');
+            var bookSelect = panel && panel.querySelector("[data-feature-book]");
+            if (bookSelect && featureWorkbooks[featureId].length) {
+              bookSelect.textContent = "";
+              featureWorkbooks[featureId].forEach(function (source, index) {
+                var option = document.createElement("option");
+                option.value = String(index);
+                option.textContent = source.fileName;
+                bookSelect.appendChild(option);
+              });
+              bookSelect.disabled = false;
+              var removeButton = panel.querySelector("[data-remove-feature-workbook]");
+              if (removeButton) { removeButton.disabled = false; }
+              populateFeatureSheetOptions(featureId);
+              renderFeatureWorkbook(featureId);
+            }
+          });
+        } catch (error) {
+          showNotice("Could not restore saved feature workbooks: " + error.message);
+        }
       }
 
       function parseLiveDataFile(fileName, content) {
@@ -1729,11 +2932,631 @@
         } else if (extension === ".json") {
           raw = JSON.parse(content.replace(/^\uFEFF/, ""));
         } else if (extension === ".xlsx") {
-          return parseLiveXlsx(content).then(normalizeLiveData);
+          return parseLiveXlsx(content).then(function (parsed) {
+            return parsed.kind === "workbook" ? parsed : normalizeLiveData(parsed.data);
+          });
         } else {
           throw new Error("Choose an .xlsx, .json, or .csv data file.");
         }
         return Promise.resolve(normalizeLiveData(raw));
+      }
+
+      function workbookCellKey(sheetIndex, rowNumber, columnIndex) {
+        return sheetIndex + ":" + rowNumber + ":" + columnIndex;
+      }
+
+      function workbookColumnName(index) {
+        var name = "";
+        var value = index + 1;
+        while (value > 0) {
+          value -= 1;
+          name = String.fromCharCode(65 + value % 26) + name;
+          value = Math.floor(value / 26);
+        }
+        return name;
+      }
+
+      function setWorkbookCell(sheetIndex, rowNumber, columnIndex, value) {
+        var sheet = liveWorkbook.sheets[sheetIndex];
+        var row = null;
+        sheet.rows.some(function (candidate) {
+          if (candidate.number === rowNumber) {
+            row = candidate;
+            return true;
+          }
+          return false;
+        });
+        if (!row) {
+          row = { number: rowNumber, values: [], types: [] };
+          sheet.rows.push(row);
+          sheet.rows.sort(function (left, right) { return left.number - right.number; });
+        }
+        row.values[columnIndex] = value;
+
+        var namespace = sheet.document.documentElement.namespaceURI;
+        var originalType = row.types[columnIndex] || "";
+        var numericValue = value.trim();
+        var isNumeric = numericValue !== "" &&
+          /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?$/.test(numericValue) &&
+          originalType !== "s" && originalType !== "inlineStr" && originalType !== "str";
+        row.types[columnIndex] = isNumeric ? "" : "inlineStr";
+        var sheetData = sheet.document.getElementsByTagNameNS("*", "sheetData")[0];
+        if (!sheetData) {
+          throw new Error("The worksheet " + sheet.name + " has no sheet data section.");
+        }
+        var rowNode = null;
+        Array.prototype.some.call(sheetData.getElementsByTagNameNS("*", "row"), function (candidate) {
+          if (Number(candidate.getAttribute("r")) === rowNumber) {
+            rowNode = candidate;
+            return true;
+          }
+          return false;
+        });
+        if (!rowNode) {
+          rowNode = sheet.document.createElementNS(namespace, "row");
+          rowNode.setAttribute("r", String(rowNumber));
+          var nextRow = Array.prototype.filter.call(sheetData.children, function (candidate) {
+            return candidate.localName === "row" && Number(candidate.getAttribute("r")) > rowNumber;
+          })[0];
+          sheetData.insertBefore(rowNode, nextRow || null);
+        }
+        var reference = workbookColumnName(columnIndex) + rowNumber;
+        var cell = null;
+        Array.prototype.some.call(rowNode.getElementsByTagNameNS("*", "c"), function (candidate) {
+          if (candidate.getAttribute("r") === reference) {
+            cell = candidate;
+            return true;
+          }
+          return false;
+        });
+        if (!cell) {
+          cell = sheet.document.createElementNS(namespace, "c");
+          cell.setAttribute("r", reference);
+          var targetColumn = xlsxCellColumn(reference);
+          var nextCell = Array.prototype.filter.call(rowNode.children, function (candidate) {
+            return candidate.localName === "c" && xlsxCellColumn(candidate.getAttribute("r")) > targetColumn;
+          })[0];
+          rowNode.insertBefore(cell, nextCell || null);
+        }
+        while (cell.firstChild) {
+          cell.removeChild(cell.firstChild);
+        }
+        if (isNumeric) {
+          cell.removeAttribute("t");
+          var numericNode = sheet.document.createElementNS(namespace, "v");
+          numericNode.textContent = numericValue;
+          cell.appendChild(numericNode);
+        } else {
+          cell.setAttribute("t", "inlineStr");
+          var inline = sheet.document.createElementNS(namespace, "is");
+          var textNode = sheet.document.createElementNS(namespace, "t");
+          textNode.textContent = value;
+          if (/^\s|\s$/.test(value)) {
+            textNode.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+          }
+          inline.appendChild(textNode);
+          cell.appendChild(inline);
+        }
+        liveWorkbook.modified[sheet.path] = true;
+      }
+
+      function saveWorkbookEdits() {
+        try {
+          window.localStorage.setItem("utpras-workbook-edits-v1", JSON.stringify({
+            signature: workbookFileSignature,
+            edits: workbookEdits
+          }));
+        } catch (error) {
+          showNotice("Could not save workbook edits in this browser: " + error.message);
+        }
+      }
+
+      function addWorkbookRowToSheet(sheetIndex, rowNumber) {
+        var sheet = liveWorkbook.sheets[sheetIndex];
+        var existing = sheet.rows.filter(function (row) { return row.number === rowNumber; })[0];
+        if (existing) {
+          existing.isNew = true;
+          return;
+        }
+        var row = { number: rowNumber, values: [], types: [], isNew: true };
+        sheet.rows.push(row);
+        sheet.rows.sort(function (left, right) { return left.number - right.number; });
+        var namespace = sheet.document.documentElement.namespaceURI;
+        var sheetData = sheet.document.getElementsByTagNameNS("*", "sheetData")[0];
+        if (!sheetData) {
+          throw new Error("The worksheet " + sheet.name + " has no sheet data section.");
+        }
+        var rowNode = sheet.document.createElementNS(namespace, "row");
+        rowNode.setAttribute("r", String(rowNumber));
+        var nextRow = Array.prototype.filter.call(sheetData.children, function (candidate) {
+          return candidate.localName === "row" && Number(candidate.getAttribute("r")) > rowNumber;
+        })[0];
+        sheetData.insertBefore(rowNode, nextRow || null);
+        liveWorkbook.modified[sheet.path] = true;
+      }
+
+      function renderWorkbookSheet() {
+        var container = document.getElementById("workbook-table");
+        var select = document.getElementById("workbook-sheet");
+        if (!liveWorkbook || !select.value) {
+          container.textContent = "Open the workbook to see worksheet records here.";
+          return;
+        }
+        var sheetIndex = Number(select.value);
+        var sheet = liveWorkbook.sheets[sheetIndex];
+        if (!sheet) {
+          container.textContent = "Select a worksheet to view its records.";
+          return;
+        }
+        var populatedRows = sheet.rows.filter(function (row) {
+          return row.isNew || row.values.some(function (value) { return value !== undefined && String(value).length > 0; });
+        });
+        var maxColumns = populatedRows.reduce(function (maximum, row) {
+          return Math.max(maximum, row.values.length);
+        }, 0);
+        if (populatedRows.length && !maxColumns) {
+          maxColumns = 1;
+        }
+        if (!populatedRows.length || !maxColumns) {
+          container.textContent = "This worksheet has no populated cells.";
+          return;
+        }
+        var pageCount = Math.max(1, Math.ceil(populatedRows.length / workbookPageSize));
+        workbookPage = Math.min(workbookPage, pageCount - 1);
+        var visibleRows = populatedRows.slice(workbookPage * workbookPageSize, (workbookPage + 1) * workbookPageSize);
+        var scroll = document.createElement("div");
+        scroll.className = "workbook-table-scroll";
+        var table = document.createElement("table");
+        table.className = "workbook-table";
+        var head = document.createElement("thead");
+        var headerRow = document.createElement("tr");
+        var rowHeader = document.createElement("th");
+        rowHeader.textContent = "Row";
+        headerRow.appendChild(rowHeader);
+        for (var column = 0; column < maxColumns; column += 1) {
+          var columnHeader = document.createElement("th");
+          columnHeader.textContent = workbookColumnName(column);
+          headerRow.appendChild(columnHeader);
+        }
+        head.appendChild(headerRow);
+        table.appendChild(head);
+        var body = document.createElement("tbody");
+        visibleRows.forEach(function (row) {
+          var tableRow = document.createElement("tr");
+          var rowNumber = document.createElement("th");
+          rowNumber.scope = "row";
+          rowNumber.textContent = String(row.number);
+          tableRow.appendChild(rowNumber);
+          for (var cellIndex = 0; cellIndex < maxColumns; cellIndex += 1) {
+            var tableCell = document.createElement("td");
+            var input = document.createElement("input");
+            input.type = "text";
+            input.value = row.values[cellIndex] === undefined ? "" : row.values[cellIndex];
+            input.setAttribute("aria-label", sheet.name + ", row " + row.number + ", column " + workbookColumnName(cellIndex));
+            input.dataset.workbookSheet = String(sheetIndex);
+            input.dataset.workbookRow = String(row.number);
+            input.dataset.workbookColumn = String(cellIndex);
+            tableCell.appendChild(input);
+            tableRow.appendChild(tableCell);
+          }
+          body.appendChild(tableRow);
+        });
+        table.appendChild(body);
+        scroll.appendChild(table);
+        var pagination = document.createElement("div");
+        pagination.className = "workbook-pagination";
+        var previous = document.createElement("button");
+        previous.type = "button";
+        previous.dataset.workbookPage = "-1";
+        previous.textContent = "Previous";
+        previous.disabled = workbookPage === 0;
+        var pageLabel = document.createElement("span");
+        pageLabel.textContent = "Rows " + (workbookPage * workbookPageSize + 1) + "–" +
+          Math.min((workbookPage + 1) * workbookPageSize, populatedRows.length) + " of " + populatedRows.length;
+        var next = document.createElement("button");
+        next.type = "button";
+        next.dataset.workbookPage = "1";
+        next.textContent = "Next";
+        next.disabled = workbookPage >= pageCount - 1;
+        pagination.appendChild(previous);
+        pagination.appendChild(pageLabel);
+        pagination.appendChild(next);
+        container.textContent = "";
+        container.appendChild(scroll);
+        container.appendChild(pagination);
+      }
+
+      function normalizedWorkbookHeader(value) {
+        return String(value || "").replace(/\s+/g, " ").trim().toLowerCase();
+      }
+
+      function workbookSummaryLabel(value) {
+        return /^(?:(?:grand\s+)?total|sub.?total|summary|regular training program|scholarship training program)$/i.test(
+          String(value || "").replace(/\s+/g, " ").trim()
+        );
+      }
+
+      function workbookTrainingRecordCount(workbook) {
+        var sheetNames = ["Training (Scholarship) 2026", "Training (Regular) 2026"];
+        var count = 0;
+        var found = false;
+        sheetNames.forEach(function (sheetName) {
+          var sheet = workbook.sheets.filter(function (candidate) {
+            return candidate.name.trim().toLowerCase() === sheetName.toLowerCase();
+          })[0];
+          if (!sheet) {
+            return;
+          }
+          var header = sheet.rows.filter(function (row) {
+            return row.values.some(function (value) {
+              return /program\s*\/\s*qualifications/i.test(normalizedWorkbookHeader(value));
+            });
+          })[0];
+          if (!header) {
+            return;
+          }
+          var programColumn = header.values.findIndex(function (value) {
+            return /program\s*\/\s*qualifications/i.test(normalizedWorkbookHeader(value));
+          });
+          found = true;
+          sheet.rows.forEach(function (row) {
+            if (row.number <= header.number) {
+              return;
+            }
+            var label = row.values[programColumn];
+            if (String(label || "").trim() && !workbookSummaryLabel(label)) {
+              count += 1;
+            }
+          });
+        });
+        return found ? count : null;
+      }
+
+      function workbookNumber(value) {
+        var text = String(value === undefined || value === null ? "" : value).replace(/,/g, "").trim();
+        if (!text) {
+          return null;
+        }
+        var number = Number(text);
+        return isFinite(number) && number >= 0 ? number : null;
+      }
+
+      function workbookDate(value) {
+        var text = String(value === undefined || value === null ? "" : value).trim();
+        if (!text) {
+          return null;
+        }
+        if (/^\d+(?:\.\d+)?$/.test(text)) {
+          var serial = Number(text);
+          if (serial < 1 || serial > 2958465) {
+            return null;
+          }
+          return new Date(Date.UTC(1899, 11, 30) + serial * 86400000);
+        }
+        var date = new Date(text);
+        return isFinite(date.getTime()) ? date : null;
+      }
+
+      function workbookAssessmentMetrics(workbook) {
+        var sheet = workbook.sheets.filter(function (candidate) {
+          return /^2026 monitoring of assessment/i.test(candidate.name.trim());
+        })[0];
+        if (!sheet) {
+          return null;
+        }
+        var header = sheet.rows.filter(function (row) {
+          var headers = row.values.map(normalizedWorkbookHeader);
+          return headers.some(function (value) { return /date of assessment/.test(value); }) &&
+            headers.some(function (value) { return /candidate.*certified/.test(value); });
+        })[0];
+        if (!header) {
+          return null;
+        }
+        var dateColumn = header.values.findIndex(function (value) {
+          return /date of assessment/.test(normalizedWorkbookHeader(value));
+        });
+        var programColumn = header.values.findIndex(function (value) {
+          return /program\s*\/\s*qualifications/.test(normalizedWorkbookHeader(value));
+        });
+        var certifiedColumn = header.values.findIndex(function (value) {
+          return /candidate.*certified/.test(normalizedWorkbookHeader(value));
+        });
+        var total = 0;
+        var hasCertifiedValues = false;
+        var quarterly = [0, 0, 0, 0];
+        var hasQuarterlyDates = false;
+        sheet.rows.forEach(function (row) {
+          if (row.number <= header.number) {
+            return;
+          }
+          var program = programColumn >= 0 ? String(row.values[programColumn] || "").trim() : "";
+          if (programColumn >= 0 && (!program || workbookSummaryLabel(program))) {
+            return;
+          }
+          var certified = workbookNumber(row.values[certifiedColumn]);
+          if (certified === null) {
+            return;
+          }
+          hasCertifiedValues = true;
+          total += certified;
+          var date = workbookDate(row.values[dateColumn]);
+          if (date && date.getUTCFullYear() === 2026) {
+            quarterly[Math.floor(date.getUTCMonth() / 3)] += certified;
+            hasQuarterlyDates = true;
+          }
+        });
+        return {
+          certifiedCandidates: hasCertifiedValues ? total : 0,
+          certifiedQuarterly: hasQuarterlyDates ? quarterly : null
+        };
+      }
+
+      function syncWorkbookDashboardMetrics() {
+        if (!liveWorkbook) {
+          return;
+        }
+        var previousMetrics = workbookDashboardMetrics;
+        var assessment = workbookAssessmentMetrics(liveWorkbook);
+        var trainingRecords = workbookTrainingRecordCount(liveWorkbook);
+        var certifiedCandidates = assessment ? assessment.certifiedCandidates : null;
+        workbookDashboardMetrics = {
+          trainingRecords: trainingRecords,
+          certifiedCandidates: certifiedCandidates,
+          certifiedQuarterly: assessment ? assessment.certifiedQuarterly : null,
+          trainingOverride: trainingRecords === null && previousMetrics ? previousMetrics.trainingOverride : false,
+          certifiedOverride: certifiedCandidates === null && previousMetrics ? previousMetrics.certifiedOverride : false
+        };
+        if (workbookDashboardMetrics.trainingRecords !== null) {
+          setDisplayedValues('[data-stat="programs"]', workbookDashboardMetrics.trainingRecords);
+        } else if (previousMetrics && previousMetrics.trainingRecords !== null && !previousMetrics.trainingOverride) {
+          setDisplayedValues('[data-stat="programs"]', "—");
+        }
+        if (workbookDashboardMetrics.certifiedCandidates !== null) {
+          setDisplayedValues('[data-diploma-metric="certified"]', workbookDashboardMetrics.certifiedCandidates);
+        } else if (previousMetrics && previousMetrics.certifiedCandidates !== null && !previousMetrics.certifiedOverride) {
+          setDisplayedValues('[data-diploma-metric="certified"]', "—");
+        }
+        updateDashboardCharts();
+      }
+
+      function persistWorkbook(workbook, fileName, file, navigateToWorkbook) {
+        liveWorkbook = workbook;
+        liveDataset = null;
+        liveFileName = fileName;
+        liveFileError = "";
+        workbookFileSignature = fileName + ":" + file.size + ":" + file.lastModified;
+        workbookEdits = {};
+        try {
+          var saved = JSON.parse(window.localStorage.getItem("utpras-workbook-edits-v1") || "null");
+          if (saved && saved.signature === workbookFileSignature && saved.edits && typeof saved.edits === "object") {
+            workbookEdits = saved.edits;
+            Object.keys(workbookEdits).filter(function (key) { return key.indexOf("row:") === 0; }).forEach(function (key) {
+              var rowParts = key.split(":").slice(1).map(Number);
+              if (rowParts.length === 2 && rowParts.every(function (part) { return isFinite(part); }) &&
+                  workbook.sheets[rowParts[0]]) {
+                addWorkbookRowToSheet(rowParts[0], rowParts[1]);
+              }
+            });
+            Object.keys(workbookEdits).filter(function (key) { return key.indexOf("row:") !== 0; }).forEach(function (key) {
+              var parts = key.split(":").map(Number);
+              if (parts.length === 3 && parts.every(function (part) { return isFinite(part); }) &&
+                  workbook.sheets[parts[0]]) {
+                setWorkbookCell(parts[0], parts[1], parts[2], String(workbookEdits[key]));
+              }
+            });
+          }
+        } catch (error) {
+          showNotice("Could not restore saved workbook edits: " + error.message);
+        }
+        syncWorkbookDashboardMetrics();
+        var select = document.getElementById("workbook-sheet");
+        select.textContent = "";
+        workbook.sheets.forEach(function (sheet, index) {
+          var option = document.createElement("option");
+          option.value = String(index);
+          option.textContent = sheet.name;
+          select.appendChild(option);
+        });
+        select.disabled = !workbook.sheets.length;
+        document.querySelector("[data-add-workbook-row]").disabled = !workbook.sheets.length;
+        document.querySelector("[data-save-workbook]").disabled = !Object.keys(workbookEdits).length;
+        workbookPage = 0;
+        renderWorkbookSheet();
+        updateLiveDataLabels();
+        if (navigateToWorkbook !== false) {
+          if (window.location.hash === "#excel-data") {
+            showDashboard("excel-data");
+          } else {
+            window.location.hash = "excel-data";
+          }
+          showNotice("Loaded " + workbook.sheets.length + " worksheets from " + fileName + ". Edit cells and save to write changes back.");
+        }
+      }
+
+      function workbookCrc32(bytes) {
+        var crc = 0xffffffff;
+        for (var index = 0; index < bytes.length; index += 1) {
+          crc ^= bytes[index];
+          for (var bit = 0; bit < 8; bit += 1) {
+            crc = crc & 1 ? (crc >>> 1) ^ 0xedb88320 : crc >>> 1;
+          }
+        }
+        return (crc ^ 0xffffffff) >>> 0;
+      }
+
+      function workbookZipBlob() {
+        var archive = liveWorkbook.archive;
+        var encoder = new TextEncoder();
+        var localParts = [];
+        var centralParts = [];
+        var localOffset = 0;
+        var entryNames = Object.keys(archive.entries);
+        if (entryNames.length > 65535) {
+          throw new Error("This workbook has too many ZIP entries to save.");
+        }
+        entryNames.forEach(function (path) {
+          var entry = archive.entries[path];
+          var name = encoder.encode(path);
+          var data;
+          var compression = entry.compression;
+          var uncompressedSize = entry.uncompressedSize;
+          var crc = entry.crc;
+          if (liveWorkbook.modified[path]) {
+            var sheet = liveWorkbook.sheets.filter(function (candidate) { return candidate.path === path; })[0];
+            if (!sheet) {
+              throw new Error("Could not locate edited worksheet " + path + ".");
+            }
+            data = encoder.encode(new XMLSerializer().serializeToString(sheet.document));
+            compression = 0;
+            uncompressedSize = data.length;
+            crc = workbookCrc32(data);
+          } else {
+            var dataOffset = entry.localOffset + 30 + archive.view.getUint16(entry.localOffset + 26, true) +
+              archive.view.getUint16(entry.localOffset + 28, true);
+            data = archive.bytes.slice(dataOffset, dataOffset + entry.compressedSize);
+          }
+          var compressedSize = data.length;
+          if (compressedSize > 0xffffffff || uncompressedSize > 0xffffffff || localOffset > 0xffffffff) {
+            throw new Error("This workbook is too large to save in the browser.");
+          }
+          var local = new Uint8Array(30 + name.length);
+          var localView = new DataView(local.buffer);
+          localView.setUint32(0, 0x04034b50, true);
+          localView.setUint16(4, entry.versionNeeded || 20, true);
+          localView.setUint16(6, 0x0800, true);
+          localView.setUint16(8, compression, true);
+          localView.setUint16(10, entry.modTime, true);
+          localView.setUint16(12, entry.modDate, true);
+          localView.setUint32(14, crc, true);
+          localView.setUint32(18, compressedSize, true);
+          localView.setUint32(22, uncompressedSize, true);
+          localView.setUint16(26, name.length, true);
+          localView.setUint16(28, 0, true);
+          local.set(name, 30);
+          localParts.push(local, data);
+
+          var central = new Uint8Array(46 + name.length);
+          var centralView = new DataView(central.buffer);
+          centralView.setUint32(0, 0x02014b50, true);
+          centralView.setUint16(4, entry.versionMadeBy || 0x0314, true);
+          centralView.setUint16(6, entry.versionNeeded || 20, true);
+          centralView.setUint16(8, 0x0800, true);
+          centralView.setUint16(10, compression, true);
+          centralView.setUint16(12, entry.modTime, true);
+          centralView.setUint16(14, entry.modDate, true);
+          centralView.setUint32(16, crc, true);
+          centralView.setUint32(20, compressedSize, true);
+          centralView.setUint32(24, uncompressedSize, true);
+          centralView.setUint16(28, name.length, true);
+          centralView.setUint16(30, 0, true);
+          centralView.setUint16(32, 0, true);
+          centralView.setUint16(34, 0, true);
+          centralView.setUint16(36, 0, true);
+          centralView.setUint32(38, entry.externalAttributes || 0, true);
+          centralView.setUint32(42, localOffset, true);
+          central.set(name, 46);
+          centralParts.push(central);
+          localOffset += local.length + compressedSize;
+        });
+        var centralSize = centralParts.reduce(function (sum, part) { return sum + part.length; }, 0);
+        if (localOffset > 0xffffffff || centralSize > 0xffffffff) {
+          throw new Error("This workbook exceeds the supported ZIP size.");
+        }
+        var end = new Uint8Array(22);
+        var endView = new DataView(end.buffer);
+        endView.setUint32(0, 0x06054b50, true);
+        endView.setUint16(4, 0, true);
+        endView.setUint16(6, 0, true);
+        endView.setUint16(8, entryNames.length, true);
+        endView.setUint16(10, entryNames.length, true);
+        endView.setUint32(12, centralSize, true);
+        endView.setUint32(16, localOffset, true);
+        endView.setUint16(20, 0, true);
+        return new Blob(localParts.concat(centralParts, [end]), {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+      }
+
+      function downloadWorkbookCopy(blob) {
+        var url = window.URL.createObjectURL(blob);
+        var link = document.createElement("a");
+        link.href = url;
+        link.download = liveFileName.replace(/\.xlsx$/i, "") + "-edited.xlsx";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function saveWorkbookToFile() {
+        if (!liveWorkbook || !Object.keys(workbookEdits).length) {
+          showNotice("There are no workbook edits to save.");
+          return;
+        }
+        var blob;
+        try {
+          blob = workbookZipBlob();
+        } catch (error) {
+          reportLiveFileError(error, false);
+          return;
+        }
+        if (!activeFileHandle || typeof activeFileHandle.createWritable !== "function") {
+          downloadWorkbookCopy(blob);
+          showNotice("Downloaded an edited workbook copy. The selected source file was not changed.");
+          return;
+        }
+        activeFileHandle.getFile().then(function (file) {
+          var currentSignature = file.name + ":" + file.size + ":" + file.lastModified;
+          if (currentSignature !== workbookFileSignature) {
+            throw new Error("The selected workbook changed outside the dashboard. Reopen it before saving to avoid overwriting newer edits.");
+          }
+          return activeFileHandle.createWritable().then(function (writer) {
+            return writer.write(blob).then(function () { return writer.close(); });
+          });
+        }).then(function () {
+          return activeFileHandle.getFile();
+        }).then(function (file) {
+          workbookFileSignature = file.name + ":" + file.size + ":" + file.lastModified;
+          lastFileSignature = file.lastModified + ":" + file.size;
+          workbookEdits = {};
+          window.localStorage.removeItem("utpras-workbook-edits-v1");
+          document.querySelector("[data-save-workbook]").disabled = true;
+          updateLiveDataLabels();
+          showNotice("Changes were saved to " + file.name + ".");
+        }).catch(function (error) {
+          reportLiveFileError(error, false);
+          downloadWorkbookCopy(blob);
+          showNotice("Could not save to the selected workbook. Downloaded an edited copy instead: " + error.message);
+        });
+      }
+
+      function addWorkbookRow() {
+        var select = document.getElementById("workbook-sheet");
+        if (!liveWorkbook || !select.value) {
+          showNotice("Open a workbook and select a worksheet before adding a row.");
+          return;
+        }
+        var sheetIndex = Number(select.value);
+        var sheet = liveWorkbook.sheets[sheetIndex];
+        var rowNumber = sheet.rows.reduce(function (maximum, row) { return Math.max(maximum, row.number); }, 0) + 1;
+        try {
+          addWorkbookRowToSheet(sheetIndex, rowNumber);
+          workbookEdits["row:" + sheetIndex + ":" + rowNumber] = true;
+          saveWorkbookEdits();
+          document.querySelector("[data-save-workbook]").disabled = false;
+          var rowCount = sheet.rows.filter(function (row) {
+            return row.isNew || row.values.some(function (value) { return value !== undefined && String(value).length > 0; });
+          }).length;
+          workbookPage = Math.max(0, Math.ceil(rowCount / workbookPageSize) - 1);
+          renderWorkbookSheet();
+          updateLiveDataLabels();
+          var firstCell = document.querySelector('#workbook-table input[data-workbook-row="' + rowNumber + '"][data-workbook-column="0"]');
+          if (firstCell) {
+            firstCell.focus();
+          }
+        } catch (error) {
+          reportLiveFileError(error, false);
+        }
       }
 
       function readFileText(file) {
@@ -1790,11 +3613,17 @@
       }
 
       function updateLiveDataLabels() {
-        var status = "Sample data · connect Excel (.xlsx), CSV, or JSON for live updates";
-        var state = "sample";
+        var status = "No dashboard figures yet";
+        var state = "empty";
         if (liveFileError) {
           status = "Data file issue · previous figures are unchanged";
           state = "error";
+        } else if (liveWorkbook && activeFileHandle) {
+          status = "Live Excel sync · watching " + liveFileName + " (checks every 2 seconds)";
+          state = "watching";
+        } else if (liveWorkbook) {
+          status = "Workbook loaded · mapped figures update as you edit; reopen to detect external changes";
+          state = "loaded";
         } else if (liveDataset && activeFileHandle) {
           status = "Live · watching " + liveFileName + " (checks every 2 seconds)";
           state = "watching";
@@ -1806,13 +3635,56 @@
           node.textContent = status;
           node.dataset.state = state;
         });
+        var workbookStatus = document.querySelector("[data-workbook-status]");
+        if (workbookStatus && liveWorkbook && !liveFileError) {
+          workbookStatus.textContent = Object.keys(workbookEdits).length
+            ? "Unsaved workbook edits · select Save to Excel"
+            : liveFileName + " · " + liveWorkbook.sheets.length + " worksheets loaded";
+          workbookStatus.dataset.state = Object.keys(workbookEdits).length ? "loaded" : state;
+        } else if (workbookStatus && !liveWorkbook && !liveFileError) {
+          workbookStatus.textContent = "No workbook loaded";
+          workbookStatus.dataset.state = "empty";
+        }
         Array.prototype.forEach.call(document.querySelectorAll("[data-source-note]"), function (node) {
-          node.textContent = liveDataset
-            ? activeFileHandle ? "Live file data · refreshed automatically" : "Imported file data · reconnect for automatic refresh"
-            : "Sample figures · connect a file for automatic updates";
+          var dashboard = node.closest("[data-dashboard-view]");
+          if (liveDataset) {
+            node.textContent = activeFileHandle
+              ? "Live file data · refreshed automatically"
+              : "Imported file data · reconnect for automatic refresh";
+          } else if (liveWorkbook && dashboard && dashboard.id === "registered-programs" &&
+              workbookDashboardMetrics && workbookDashboardMetrics.trainingRecords !== null) {
+            node.textContent = workbookDashboardMetrics.trainingOverride
+              ? "Training count manually edited · the next Excel update replaces it"
+              : "Scholarship and Regular Training 2026 rows · duplicate and ongoing sheets excluded";
+          } else if (liveWorkbook && dashboard && dashboard.id === "registered-diploma" &&
+              workbookDashboardMetrics && workbookDashboardMetrics.certifiedCandidates !== null) {
+            node.textContent = workbookDashboardMetrics.certifiedOverride
+              ? "Certified total manually edited · the next Excel update replaces it"
+              : "Certified candidates from the 2026 assessment register";
+          } else if (liveWorkbook) {
+            node.textContent = "No matching workbook fields · enter figures manually";
+          } else {
+            node.textContent = hasDashboardFigures() ? "Manually entered figures" : "No figures entered yet";
+          }
         });
         Array.prototype.forEach.call(document.querySelectorAll("[data-quarterly-note]"), function (node) {
           var view = node.closest("[data-dashboard-view]");
+          if (liveWorkbook && workbookDashboardMetrics && view && view.id === "registered-programs" &&
+              workbookDashboardMetrics.trainingRecords !== null) {
+            node.textContent = "Workbook has no WTR/NTR quarter split";
+            return;
+          }
+          if (liveWorkbook && workbookDashboardMetrics && view && view.id === "registered-diploma" &&
+              workbookDashboardMetrics.certifiedCandidates !== null) {
+            node.textContent = workbookDashboardMetrics.certifiedQuarterly && !workbookDashboardMetrics.certifiedOverride
+              ? "Certified counts by assessment quarter · other outcomes remain manual"
+              : "Certified total from workbook · no assessment-quarter dates available";
+            return;
+          }
+          if (liveWorkbook && view && view.id === "mcc-rpl") {
+            node.textContent = "No MCC/RPL fields in this workbook";
+            return;
+          }
           var series = view && view.id === "registered-programs" ? ["registeredPrograms:wtr", "registeredPrograms:ntr"]
             : view && view.id === "mcc-rpl" ? ["mccRpl:mcc", "mccRpl:rpl"]
               : ["registeredDiploma:enrolled", "registeredDiploma:graduate"];
@@ -1822,15 +3694,21 @@
           }).length;
           node.textContent = available === series.length && liveDataset
             ? activeFileHandle ? "Live quarterly data" : "Imported quarterly data"
-            : available ? "Some quarterly values estimated" : "Quarterly split estimated";
+            : available ? "Some quarterly values missing" : "No quarterly data entered";
         });
         period.disabled = !!liveDataset;
       }
 
       function persistLiveData(dataset, fileName) {
+        liveWorkbook = null;
         liveDataset = dataset;
         liveFileName = fileName;
         liveFileError = "";
+        document.getElementById("workbook-sheet").disabled = true;
+        document.getElementById("workbook-sheet").textContent = "";
+        document.querySelector("[data-add-workbook-row]").disabled = true;
+        document.querySelector("[data-save-workbook]").disabled = true;
+        document.getElementById("workbook-table").textContent = "Open an Excel workbook to see worksheet records here.";
         dashboardState.liveData = dataset;
         dashboardState.liveDataFileName = fileName;
         applyLiveDataToPage(dataset);
@@ -1868,11 +3746,21 @@
             updateLiveDataLabels();
             return false;
           }
+          if (liveWorkbook && Object.keys(workbookEdits).length) {
+            reportLiveFileError(new Error("The workbook changed outside the dashboard while you had unsaved edits. Save a copy or reopen the workbook before continuing."), true);
+            return false;
+          }
           lastFileSignature = signature;
+          var navigateToWorkbook = !liveWorkbook;
           return readLiveFileContent(file).then(function (content) {
             return parseLiveDataFile(file.name, content);
           }).then(function (data) {
-            persistLiveData(data, file.name);
+            if (data && data.workbook) {
+              persistWorkbook(data.workbook, file.name, file, navigateToWorkbook);
+              importFeatureWorkbook("registered-programs", [file]);
+            } else {
+              throw new Error("Choose a multi-sheet Excel workbook for the Excel Database. Dashboard figures are entered manually.");
+            }
             return true;
           }).catch(function (error) {
             reportLiveFileError(error, false);
@@ -1886,17 +3774,16 @@
 
       function connectLiveData() {
         if (typeof window.showOpenFilePicker !== "function") {
+          liveFileInput.accept = ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
           liveFileInput.click();
           return;
         }
         window.showOpenFilePicker({
           multiple: false,
           types: [{
-            description: "UTPRAS live data (Excel, JSON, or CSV)",
+            description: "Excel workbook",
             accept: {
-              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
-              "application/json": [".json"],
-              "text/csv": [".csv"]
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"]
             }
           }]
         }).then(function (handles) {
@@ -1919,26 +3806,6 @@
           }
           reportLiveFileError(error, false);
         });
-      }
-
-      function downloadLiveCsvTemplate() {
-        var lines = ["key,value"];
-        liveBaseFields.forEach(function (field) {
-          lines.push(field[0] + "," + field[1]);
-        });
-        liveSeriesDefaults.forEach(function (series) {
-          series.values.forEach(function (value, index) {
-            lines.push(series.path + ".q" + (index + 1) + "," + value);
-          });
-        });
-        var url = window.URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }));
-        var link = document.createElement("a");
-        link.href = url;
-        link.download = "utpras-live-data-template.csv";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
       }
 
       function editableTextNodes(container) {
@@ -2001,11 +3868,11 @@
         values.className = "program-value-wrap";
         var value = document.createElement("span");
         value.className = "program-value";
-        value.textContent = typeof area.value === "string" ? area.value : "0";
+        value.textContent = typeof area.value === "string" ? area.value : "—";
         var percent = document.createElement("span");
         percent.className = "program-percent";
         percent.setAttribute("data-program-percent", "");
-        percent.textContent = "0%";
+        percent.textContent = "—";
         values.appendChild(value);
         values.appendChild(percent);
         row.appendChild(label);
@@ -2023,11 +3890,11 @@
         label.textContent = area.label || "New program area";
         var value = document.createElement("td");
         value.className = "custom-rpl-area-value";
-        value.textContent = typeof area.value === "string" ? area.value : "0";
+        value.textContent = typeof area.value === "string" ? area.value : "—";
         var statusCell = document.createElement("td");
         var status = document.createElement("span");
         status.className = "status-pill custom-rpl-area-status";
-        status.textContent = area.status || "Active";
+        status.textContent = typeof area.status === "string" ? area.status : "—";
         statusCell.appendChild(status);
         row.appendChild(label);
         row.appendChild(value);
@@ -2046,13 +3913,22 @@
         dashboardState.customProgramAreas.forEach(function (area) {
           list.appendChild(createCustomProgramAreaRow(area));
         });
+        var emptyHint = dashboard.querySelector("[data-empty-program-areas]");
+        if (emptyHint) {
+          emptyHint.hidden = !!list.querySelector(".program-row");
+        }
       }
 
       function updateRplAreaCount(dashboard) {
         var body = dashboard.querySelector(".authority-table tbody");
         var count = dashboard.querySelector("[data-rpl-area-count]");
         if (body && count) {
-          count.textContent = body.querySelectorAll("tr").length + " program areas";
+          var areaCount = body.querySelectorAll("tr:not([data-empty-row])").length;
+          var emptyRow = body.querySelector("[data-empty-row]");
+          if (emptyRow) {
+            emptyRow.hidden = areaCount > 0;
+          }
+          count.textContent = areaCount ? areaCount + " program areas" : "No data yet";
         }
       }
 
@@ -2076,8 +3952,8 @@
         var area = {
           id: nextCustomAreaId(isRplArea ? "rpl" : "program"),
           label: "New program area",
-          value: "0",
-          status: "Active"
+          value: "—",
+          status: "—"
         };
         var row;
         var container;
@@ -2097,6 +3973,12 @@
         }
         areas.push(area);
         container.appendChild(row);
+        if (!isRplArea) {
+          var emptyHint = dashboard.querySelector("[data-empty-program-areas]");
+          if (emptyHint) {
+            emptyHint.hidden = true;
+          }
+        }
         if (!saveDashboardState()) {
           areas.pop();
           row.remove();
@@ -2138,55 +4020,10 @@
           var welcome = dashboard.querySelector(".welcome");
           var pageTools = document.createElement("div");
           pageTools.className = "dashboard-page-tools";
-          var editButton = document.createElement("button");
-          editButton.type = "button";
-          editButton.className = "dashboard-action dashboard-edit";
-          editButton.dataset.editDashboard = dashboardId;
-          editButton.textContent = "Edit all";
-          var cancelButton = document.createElement("button");
-          cancelButton.type = "button";
-          cancelButton.className = "dashboard-action dashboard-cancel";
-          cancelButton.dataset.cancelDashboardEdit = dashboardId;
-          cancelButton.textContent = "Cancel";
-          cancelButton.hidden = true;
-          var addButton = document.createElement("button");
-          addButton.type = "button";
-          addButton.className = "dashboard-action dashboard-add";
-          addButton.dataset.addPanel = dashboardId;
-          addButton.textContent = "Add panel";
-          var deleteButton = document.createElement("button");
-          deleteButton.type = "button";
-          deleteButton.className = "dashboard-action dashboard-delete";
-          deleteButton.dataset.openPanelDelete = dashboardId;
-          deleteButton.textContent = "Delete panel";
-          var connectButton = document.createElement("button");
-          connectButton.type = "button";
-          connectButton.className = "live-data-connect";
-          connectButton.dataset.connectLiveData = "true";
-          connectButton.textContent = "Connect live data";
-          connectButton.title = "Import an Excel workbook with key and value columns on its first worksheet, or choose CSV or JSON.";
-          var templateButton = document.createElement("button");
-          templateButton.type = "button";
-          templateButton.className = "live-data-template";
-          templateButton.dataset.downloadLiveTemplate = "true";
-          templateButton.textContent = "CSV template";
-          templateButton.title = "Open this template in Excel, update the values, and save it as .xlsx or .csv.";
-          var resetButton = document.createElement("button");
-          resetButton.type = "button";
-          resetButton.className = "dashboard-reset";
-          resetButton.dataset.resetDashboard = dashboardId;
-          resetButton.textContent = "Restore dashboard";
           var liveStatus = document.createElement("span");
           liveStatus.className = "live-data-status";
           liveStatus.setAttribute("role", "status");
           liveStatus.setAttribute("aria-live", "polite");
-          pageTools.appendChild(editButton);
-          pageTools.appendChild(cancelButton);
-          pageTools.appendChild(addButton);
-          pageTools.appendChild(deleteButton);
-          pageTools.appendChild(connectButton);
-          pageTools.appendChild(templateButton);
-          pageTools.appendChild(resetButton);
           pageTools.appendChild(liveStatus);
           welcome.appendChild(pageTools);
 
@@ -2213,9 +4050,7 @@
       }
 
       function updateDashboardEditControls(dashboard, editing) {
-        dashboard.querySelector("[data-edit-dashboard]").textContent = editing ? "Save changes" : "Edit all";
-        dashboard.querySelector("[data-cancel-dashboard-edit]").hidden = !editing;
-        ["[data-add-panel]", "[data-add-program-area]", "[data-open-panel-delete]", "[data-reset-dashboard]", "[data-connect-live-data]", "[data-download-live-template]"].forEach(function (selector) {
+        ["[data-add-panel]", "[data-open-panel-delete]", "[data-reset-dashboard]"].forEach(function (selector) {
           var control = dashboard.querySelector(selector);
           if (control) {
             control.disabled = editing;
@@ -2230,6 +4065,10 @@
         var nodes = editableTextNodes(dashboard);
         dashboard._editingNodes = nodes;
         dashboard._editBackup = nodes.map(function (node) { return node.textContent; });
+        dashboard._workbookMetricOverrideBackup = workbookDashboardMetrics ? {
+          trainingOverride: workbookDashboardMetrics.trainingOverride,
+          certifiedOverride: workbookDashboardMetrics.certifiedOverride
+        } : null;
         nodes.forEach(function (node) {
           node.contentEditable = "true";
           node.spellcheck = false;
@@ -2248,12 +4087,17 @@
             node.textContent = dashboard._editBackup[index];
             syncMetricPeers(node);
           });
+          if (workbookDashboardMetrics && dashboard._workbookMetricOverrideBackup) {
+            workbookDashboardMetrics.trainingOverride = dashboard._workbookMetricOverrideBackup.trainingOverride;
+            workbookDashboardMetrics.certifiedOverride = dashboard._workbookMetricOverrideBackup.certifiedOverride;
+          }
         }
         nodes.forEach(function (node) {
           node.removeAttribute("contenteditable");
         });
         delete dashboard._editingNodes;
         delete dashboard._editBackup;
+        delete dashboard._workbookMetricOverrideBackup;
         updateDashboardEditControls(dashboard, false);
         updateDashboardCharts();
       }
@@ -2423,14 +4267,18 @@
 
       liveFileInput = document.createElement("input");
       liveFileInput.type = "file";
-      liveFileInput.accept = ".xlsx,.json,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/json,text/csv";
+      liveFileInput.accept = ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
       liveFileInput.hidden = true;
       document.body.appendChild(liveFileInput);
 
+      restoreFeatureWorkbooks();
+      refreshReportingYears();
+      restoreWorkbookPanelVisibility();
       addPanelControls();
       if (liveDataset) {
         applyLiveDataToPage(liveDataset);
       }
+      applyImportedWorkbookMappings();
       updateDashboardCharts();
       liveFileInput.addEventListener("change", function () {
         var file = liveFileInput.files && liveFileInput.files[0];
@@ -2443,13 +4291,77 @@
         readLiveFileContent(file).then(function (content) {
           return parseLiveDataFile(file.name, content);
         }).then(function (dataset) {
-          persistLiveData(dataset, file.name);
+          if (dataset && dataset.workbook) {
+            persistWorkbook(dataset.workbook, file.name, file);
+            importFeatureWorkbook("registered-programs", [file]);
+          } else {
+            throw new Error("Choose a multi-sheet Excel workbook for the Excel Database. Dashboard figures are entered manually.");
+          }
         }).catch(function (error) {
           reportLiveFileError(error, false);
         });
         liveFileInput.value = "";
       });
 
+      document.getElementById("workbook-sheet").addEventListener("change", function () {
+        workbookPage = 0;
+        renderWorkbookSheet();
+      });
+      document.getElementById("workbook-table").addEventListener("input", function (event) {
+        var input = event.target;
+        if (!input.matches("input[data-workbook-sheet]")) {
+          return;
+        }
+        var sheetIndex = Number(input.dataset.workbookSheet);
+        var rowNumber = Number(input.dataset.workbookRow);
+        var columnIndex = Number(input.dataset.workbookColumn);
+        var sheet = liveWorkbook && liveWorkbook.sheets[sheetIndex];
+        var row = sheet && sheet.rows.filter(function (candidate) { return candidate.number === rowNumber; })[0];
+        var value = input.value;
+        if (!row || row.values[columnIndex] === value) {
+          return;
+        }
+        try {
+          setWorkbookCell(sheetIndex, rowNumber, columnIndex, value);
+          workbookEdits[workbookCellKey(sheetIndex, rowNumber, columnIndex)] = value;
+          saveWorkbookEdits();
+          document.querySelector("[data-save-workbook]").disabled = false;
+          syncWorkbookDashboardMetrics();
+          updateLiveDataLabels();
+        } catch (error) {
+          reportLiveFileError(error, false);
+        }
+      });
+      document.getElementById("workbook-table").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-workbook-page]");
+        if (!button) {
+          return;
+        }
+        workbookPage = Math.max(0, workbookPage + Number(button.dataset.workbookPage));
+        renderWorkbookSheet();
+      });
+      document.querySelectorAll("[data-feature-sheet]").forEach(function (select) {
+        select.addEventListener("change", function () {
+          var featurePanel = select.closest("[data-feature-workbook]");
+          if (featurePanel) {
+            featureWorkbookPages[featurePanel.dataset.featureWorkbook] = 0;
+            renderFeatureWorkbook(featurePanel.dataset.featureWorkbook);
+          }
+        });
+      });
+      document.querySelectorAll("[data-feature-book]").forEach(function (select) {
+        select.addEventListener("change", function () {
+          var featurePanel = select.closest("[data-feature-workbook]");
+          if (featurePanel) {
+            var featureId = featurePanel.dataset.featureWorkbook;
+            featureWorkbookPages[featureId] = 0;
+            var removeButton = featurePanel.querySelector("[data-remove-feature-workbook]");
+            if (removeButton) { removeButton.disabled = !(featureWorkbooks[featureId] || []).length; }
+            populateFeatureSheetOptions(featureId);
+            renderFeatureWorkbook(featureId);
+          }
+        });
+      });
       document.addEventListener("input", function (event) {
         var node = event.target;
         if (!node.isContentEditable) {
@@ -2464,20 +4376,54 @@
           delete dashboardState.liveDataFileName;
           showNotice("Manual edits paused live-file updates. Reconnect the file to resume.");
         }
+        if (workbookDashboardMetrics && node.matches('[data-stat="programs"]')) {
+          workbookDashboardMetrics.trainingOverride = true;
+        }
+        if (workbookDashboardMetrics && node.matches('[data-diploma-metric="certified"]')) {
+          workbookDashboardMetrics.certifiedOverride = true;
+        }
         syncMetricPeers(node);
         updateDashboardCharts();
       });
 
       document.addEventListener("click", function (event) {
         var target = event.target.closest ? event.target : event.target.parentElement;
-        var connectButton = target.closest("[data-connect-live-data]");
-        if (connectButton) {
-          connectLiveData();
+        var toggleWorkbookButton = target.closest("[data-toggle-workbook-content]");
+        if (toggleWorkbookButton) {
+          var workbookContent = document.getElementById(toggleWorkbookButton.dataset.toggleWorkbookContent);
+          setWorkbookPanelCollapsed(toggleWorkbookButton, workbookContent ? !workbookContent.hidden : true);
           return;
         }
-        var templateButton = target.closest("[data-download-live-template]");
-        if (templateButton) {
-          downloadLiveCsvTemplate();
+        var removeFeatureButton = target.closest("[data-remove-feature-workbook]");
+        if (removeFeatureButton) {
+          removeFeatureWorkbook(removeFeatureButton.dataset.removeFeatureWorkbook);
+          return;
+        }
+        var featureImportButton = target.closest("[data-import-feature-workbook]");
+        if (featureImportButton) {
+          connectFeatureWorkbooks(featureImportButton.dataset.importFeatureWorkbook);
+          return;
+        }
+        var featurePageButton = target.closest("[data-feature-workbook-page]");
+        if (featurePageButton) {
+          var pageFeatureId = featurePageButton.dataset.featureId;
+          featureWorkbookPages[pageFeatureId] = (featureWorkbookPages[pageFeatureId] || 0) + Number(featurePageButton.dataset.featureWorkbookPage);
+          renderFeatureWorkbook(pageFeatureId);
+          return;
+        }
+        var addWorkbookRowButton = target.closest("[data-add-workbook-row]");
+        if (addWorkbookRowButton) {
+          addWorkbookRow();
+          return;
+        }
+        var saveWorkbookButton = target.closest("[data-save-workbook]");
+        if (saveWorkbookButton) {
+          saveWorkbookToFile();
+          return;
+        }
+        var workbookButton = target.closest("[data-open-workbook]");
+        if (workbookButton) {
+          connectLiveData();
           return;
         }
         var resetButton = target.closest("[data-reset-dashboard]");
@@ -2532,12 +4478,6 @@
           return;
         }
 
-        var addProgramAreaButton = target.closest("[data-add-program-area]");
-        if (addProgramAreaButton) {
-          addProgramArea(addProgramAreaButton.dataset.addProgramArea);
-          return;
-        }
-
         var addPanelButton = target.closest("[data-add-panel]");
         if (addPanelButton) {
           addCustomPanel(addPanelButton.dataset.addPanel);
@@ -2553,8 +4493,8 @@
       var links = document.querySelectorAll(".nav-link, .mobile-nav a");
       var views = document.querySelectorAll("[data-dashboard-view]");
 
-      function showDashboard() {
-        var target = window.location.hash.slice(1) || "registered-programs";
+      function showDashboard(requestedTarget) {
+        var target = typeof requestedTarget === "string" ? requestedTarget : window.location.hash.slice(1) || "registered-programs";
         var selectedView = document.getElementById(target);
         if (!selectedView || !selectedView.hasAttribute("data-dashboard-view")) {
           target = "registered-programs";
