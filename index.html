@@ -166,32 +166,6 @@
     .authority-table { min-width: 560px; }
     .authority-table td:first-child { color: var(--navy); font-weight: 700; }
     .diploma-report { min-height: 300px; }
-    .diploma-detail-grid {
-      display: grid;
-      grid-template-columns: minmax(150px, .72fr) minmax(150px, .72fr) repeat(2, minmax(0, 1.15fr));
-      grid-template-areas: "semester counts enrolled graduate" "semester counts assessed certified";
-      gap: 14px;
-    }
-    .diploma-semester { grid-area: semester; }
-    .diploma-counts { grid-area: counts; display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .diploma-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 15px; }
-    .diploma-count-label { color: var(--navy); font-size: 10px; font-weight: 750; text-transform: uppercase; }
-    .diploma-count-value { margin-top: 5px; color: var(--blue); font-size: 22px; font-weight: 800; }
-    .diploma-count-icon { color: #8ca3c4; font-size: 17px; }
-    .semester-list { display: grid; gap: 22px; margin-top: 22px; }
-    .semester-row { display: grid; gap: 8px; }
-    .semester-row-heading { display: flex; justify-content: space-between; gap: 8px; color: #5b6d86; font-size: 10px; }
-    .semester-row-heading strong { color: var(--navy); }
-    .diploma-outcome { min-height: 178px; }
-    .diploma-enrolled { grid-area: enrolled; }
-    .diploma-graduate { grid-area: graduate; }
-    .diploma-assessed { grid-area: assessed; }
-    .diploma-certified { grid-area: certified; }
-    .diploma-outcome-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .diploma-outcome-title { color: var(--navy); font-size: 11px; font-weight: 780; text-transform: uppercase; }
-    .diploma-outcome-period { margin-top: 4px; color: var(--muted); font-size: 9px; }
-    .diploma-outcome-total { color: var(--navy); font-size: 25px; font-weight: 800; }
-    .mini-bars { display: flex; min-height: 83px; align-items: stretch; gap: 8px; margin-top: 12px; }
     .mini-bar-item { display: flex; min-width: 0; flex: 1; flex-direction: column; justify-content: flex-end; gap: 4px; }
     .mini-bar-track { display: flex; height: 49px; align-items: flex-end; border-bottom: 1px solid #e8edf4; }
     .mini-bar { display: block; width: 100%; min-height: 1px; border-radius: 4px 4px 0 0; transform-origin: center bottom; }
@@ -462,8 +436,6 @@
       .registered-program-layout { grid-template-columns: 1fr; grid-template-areas: "report" "metrics" "authority"; }
       .registered-program-layout > * { min-width: 0; }
       .registered-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
-      .diploma-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "semester counts" "enrolled graduate" "assessed certified"; }
-      .diploma-counts { grid-template-rows: repeat(2, minmax(0, 1fr)); }
     }
     @media (min-width: 1450px) {
       .content { padding-right: 48px; padding-left: 48px; }
@@ -520,10 +492,6 @@
       .registered-kpi-label { font-size: 10px; }
       .registered-kpi-number { font-size: 30px; }
       .authority-title { font-size: 14px; }
-      .diploma-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "semester counts" "enrolled graduate" "assessed certified"; }
-      .diploma-semester { min-height: 250px; }
-      .diploma-counts { grid-template-rows: repeat(2, minmax(0, 1fr)); }
-      .diploma-outcome { min-height: 160px; }
       .panel { padding: 18px; }
       .mobile-nav {
         position: fixed;
@@ -558,8 +526,6 @@
       .program-row { grid-template-columns: minmax(86px, 1fr) minmax(55px, 1.3fr) 48px; gap: 8px; }
       .registered-metrics { grid-template-columns: 1fr; }
       .registered-kpi { min-height: 110px; }
-      .diploma-detail-grid { grid-template-columns: 1fr; grid-template-areas: "semester" "counts" "enrolled" "graduate" "assessed" "certified"; }
-      .diploma-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
     }
     @media (max-width: 350px) {
       .topbar { padding-right: 12px; padding-left: 12px; }
@@ -808,51 +774,6 @@
               <div class="report-footer"><span data-source-note>No figures entered yet</span><span data-quarterly-note>No quarterly data</span></div>
             </article>
 
-            <div class="diploma-detail-grid">
-              <article class="card panel diploma-semester">
-                <div class="panel-heading"><div><h2 class="panel-title">Semester</h2><p class="panel-subtitle">Enrolled candidates by semester</p></div></div>
-                <div class="semester-list">
-                  <div class="semester-row">
-                    <div class="semester-row-heading"><span>First semester</span><strong data-diploma-semester="first">—</strong></div>
-                    <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
-                  </div>
-                  <div class="semester-row">
-                    <div class="semester-row-heading"><span>Second semester</span><strong data-diploma-semester="second">—</strong></div>
-                    <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
-                  </div>
-                </div>
-                <div class="report-footer"><span>Total enrolled</span><strong data-enrolled-total>—</strong></div>
-              </article>
-
-              <div class="diploma-counts" aria-label="Diploma outcome totals">
-                <article class="card diploma-count"><div><div class="diploma-count-label">Enrolled</div><div class="diploma-count-value" data-diploma-metric="enrolled">—</div></div><span class="diploma-count-icon" aria-hidden="true">▤</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Graduate</div><div class="diploma-count-value" data-diploma-metric="graduate">—</div></div><span class="diploma-count-icon" aria-hidden="true">◇</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Assessed</div><div class="diploma-count-value" data-diploma-metric="assessed">—</div></div><span class="diploma-count-icon" aria-hidden="true">✓</span></article>
-                <article class="card diploma-count"><div><div class="diploma-count-label">Certified candidates</div><div class="diploma-count-value" data-diploma-metric="certified">—</div></div><span class="diploma-count-icon" aria-hidden="true">▣</span></article>
-              </div>
-
-              <article class="card panel diploma-outcome diploma-enrolled">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Enrolled</h2><p class="diploma-outcome-period">Candidate enrollment by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="enrolled">—</strong></div>
-                <div class="mini-bars" role="img" aria-label="Enrollment by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>—</span></div>
-              </article>
-              <article class="card panel diploma-outcome diploma-graduate">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Graduate</h2><p class="diploma-outcome-period">Graduates by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="graduate">—</strong></div>
-                <div class="mini-bars" role="img" aria-label="Graduation by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>—</span></div>
-              </article>
-              <article class="card panel diploma-outcome diploma-assessed">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Assessed</h2><p class="diploma-outcome-period">Candidates assessed by quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="assessed">—</strong></div>
-                <div class="mini-bars" role="img" aria-label="Assessment by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>—</span></div>
-              </article>
-              <article class="card panel diploma-outcome diploma-certified">
-                <div class="diploma-outcome-top"><div><h2 class="diploma-outcome-title">Certified candidates</h2><p class="diploma-outcome-period">Candidates certified by assessment quarter</p></div><strong class="diploma-outcome-total" data-diploma-metric="certified">—</strong></div>
-                <div class="mini-bars" role="img" aria-label="Certification by quarter"></div>
-                <div class="report-footer"><span>Year to date</span><span>—</span></div>
-              </article>
-            </div>
-            <p class="detail-note" data-source-note>No workbook data loaded.</p>
           </div>
         </section>
 
